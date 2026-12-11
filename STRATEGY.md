@@ -153,6 +153,10 @@ Each task follows a published university rule, with every area's own NOAA frost 
 | Fall weed killer | Purdue: mid-September to early November, set as 38 days before to 7 days after first frost | Indianapolis Sep 20 – Nov 4. Minneapolis Sep 13 – Oct 28 (Minnesota: Sep 15 – Oct 15). Des Moines Sep 12 – Oct 27 (Iowa State: mid-September to early November). |
 | Dethatching | Clemson and Penn State: late summer to early fall for cool-season grass, after green-up to early summer for warm-season grass | Minneapolis Aug 17 – Sep 26 (Minnesota: mid-August through September). |
 | Dormant seeding | Minnesota: soil at 40°F or colder. The window opens 2 weeks after the normal daily mean falls below 40°F | Minneapolis Nov 23 – Mar 17 (Minnesota: early November to mid-March). Des Moines Dec 1 – Feb 26 (Iowa State: late November to early February). Not shown where the cold spell lasts under 5 weeks. |
+| Fall weed preventer (warm-season) | Georgia: when nights drop to 65–70°F. Set as the 4 weeks before the normal daily mean falls to 75°F | Atlanta Aug 13 – Sep 10 (Georgia: Aug 15 – Sep 15 in the north). Albany, GA from Sep 1 (Georgia: from Sep 1 in the south). Dallas Sep 5 – Oct 3 and Houston Sep 15 – Oct 13 (Texas A&M: September or October). Shown only where summer nights are warm. |
+| First mowing (cool-season) | Purdue and Nebraska: as soon as the lawn greens up, in April. Set as 4 weeks from a normal daily mean of 48°F | Indianapolis Mar 28 – Apr 25. Omaha Apr 2 – Apr 30. |
+| Last mowing (cool-season) | Iowa State: growth stops when highs stay below 50°F. Set as the normal high falling from 60°F to 50°F | Des Moines Oct 23 – Nov 16 (Iowa State: early to mid-November). Minneapolis Oct 13 – Nov 5 (Minnesota: around the end of October). Indianapolis Oct 29 – Nov 19 (Purdue: late October or early November). |
+| Raise mowing height (warm-season) | NC State: several weeks before first frost. Set as 57–37 days before | Raleigh Sep 13 – Oct 3 (piedmont: mid to late September). Wilmington Sep 24 – Oct 14 (coastal plain: late September to mid-October). Asheville Sep 3 – Sep 23 (mountains: early to mid-September). |
 
 The guide pages cite every source.
 

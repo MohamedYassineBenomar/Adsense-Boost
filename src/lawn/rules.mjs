@@ -2,7 +2,9 @@
 // Rule types (see schedule.mjs):
 //   gdd     growing degree days (°F) accumulated from `start`, window between `from` and `to`
 //   frost   days before/after the typical (median) first fall or last spring frost
-//   normal  when the smoothed daily normal temperature (max, min or mean) crosses `from` (and `to`)
+//   normal  when the smoothed daily normal temperature (max, min or mean) crosses `from` (and `to`);
+//           with `before`, the window is the `before` days leading up to the crossing;
+//           with `requireTo`, there is no window unless the `to` crossing also happens
 //   fixed   calendar dates
 //   cold    the cold season: after the normal daily mean falls to `below` in fall, until it rises back
 // Optional fields:
@@ -30,6 +32,10 @@ const JUL15 = 195;
 const coldestMean = (climate) => Math.min(...climate.normals.tmax.map((mx, i) => (mx + climate.normals.tmin[i]) / 2));
 const hasWinter = (climate) => coldestMean(climate) < 60;
 /** Cold winters and hot summers (a 35°F swing between the January and July means): the Midwest, Northeast, Plains, interior West. */
+/** Mild winters with a real cool season: the South and the transition zone, where warm-season lawns go dormant. */
+const southern = (climate) => hasWinter(climate) && meanAt(climate, JAN15) >= 36;
+/** Summer nights of 69°F or more without a desert-size day-night swing: the Southeast, the southern Plains and the low desert. */
+const warmNights = (climate) => Math.max(...climate.normals.tmin) >= 69 && climate.normals.tmax[JUL15] - climate.normals.tmin[JUL15] < 26;
 const continental = (climate) => meanAt(climate, JAN15) < 50 && meanAt(climate, JUL15) - meanAt(climate, JAN15) >= 35;
 
 /**
@@ -49,6 +55,15 @@ export function defaultGrass(climate) {
 }
 
 const SRC = {
+  ugaWeeds: { name: 'University of Georgia Extension, Weed Control in Home Lawns (B 978)', url: 'https://fieldreport.caes.uga.edu/wp-content/uploads/2025/08/B-978_3.pdf' },
+  ugaPoa: { name: 'University of Georgia Extension, annual bluegrass control in residential turfgrass', url: 'https://fieldreport.caes.uga.edu/publications/B1394/annual-bluegrass-control-in-residential-turfgrass/' },
+  tamuPre: { name: 'Texas A&M AgriLife Extension, preemergence herbicides for warm-season lawns', url: 'https://extension.scsc.tamu.edu/weeds/wp-content/uploads/sites/31/2025/02/Preemergence-Herbicides-for-Warm-Season-Turfgrass-Lawns.pdf' },
+  isuMow: { name: 'Iowa State University Extension, when to stop mowing in fall', url: 'https://yardandgarden.extension.iastate.edu/faq/when-can-i-stop-mowing-lawn-fall' },
+  umnMow: { name: 'University of Minnesota Extension, mowing practices for healthy lawns', url: 'https://extension.umn.edu/lawn-care/mowing-practices-healthy-lawns' },
+  purdueCal: { name: 'Purdue Extension, Maintenance Calendar for Indiana Lawns (AY-27)', url: 'https://www.extension.purdue.edu/extmedia/AY/AY-27-W.pdf' },
+  unlCal: { name: 'University of Nebraska-Lincoln Extension, cool-season lawn calendar (G2356)', url: 'https://extensionpubs.unl.edu/publication/g2356/2023/html/view' },
+  ncsuBermuda: { name: 'NC State Extension, bermudagrass lawn maintenance calendar', url: 'https://content.ces.ncsu.edu/bermudagrass-lawn-maintenance-calendar' },
+  uarkBermuda: { name: 'University of Arkansas Extension, lawn care calendar for bermudagrass (FSA6121)', url: 'https://uaex.uada.edu/publications/PDF/FSA-6121.pdf' },
   msu: { name: 'Michigan State University, GDD Tracker', url: 'https://gddtracker.msu.edu/about' },
   ncsuPre: { name: 'NC State TurfFiles, when to apply preemergents', url: 'https://www.turffiles.ncsu.edu/news/when-to-apply-preemergent-herbicides-for-turfgrasses/' },
   ufCrab: { name: 'University of Florida IFAS, crabgrass', url: 'https://gardeningsolutions.ifas.ufl.edu/care/weeds-and-invasive-plants/crabgrass' },
@@ -288,5 +303,81 @@ export const RULES = [
     guide: '/when-to-dethatch-your-lawn/',
     calendarNote: 'Only needed when the thatch layer is more than half an inch thick. Wait until the lawn has fully greened up and is growing fast; avoid hot, dry spells.',
     source: SRC.clemsonThatch,
+  },
+  {
+    // Georgia: apply "when temperatures drop to 65-70°F at night", Aug 15 - Sep 15 in north Georgia and
+    // from Sep 1 in south Georgia. In the Southeast the normal low reaches 65°F as the normal daily mean
+    // falls to 75°F; the mean is used because it also holds in dry climates with cool nights.
+    // The four weeks before that crossing: Atlanta Aug 13 - Sep 10, Albany (GA) Sep 1 - Sep 29.
+    id: 'preemergent-fall-warm',
+    question: 'When should I apply fall pre-emergent in {city}?',
+    title: 'Fall weed preventer (annual bluegrass)',
+    short: 'Fall weed preventer',
+    grass: 'warm',
+    when: { type: 'normal', measure: 'mean', from: 75, direction: 'down', before: 28 },
+    // Checked against Georgia and Texas dates. Where summer nights are cool (the mountains, California's
+    // valleys, the high desert) the mean falls to 75°F weeks before the soil cools, so no date is given.
+    applies: (climate) => southern(climate) && warmNights(climate),
+    naText: 'Not timed here: the rule was checked in the Southeast and Texas. Apply in early fall, before winter weeds sprout',
+    guide: '/fall-pre-emergent/',
+    calendarNote: 'Stops annual bluegrass and other winter weeds before they sprout. Water it in after spreading. Skip it where you plan to seed or sod this fall.',
+    source: SRC.ugaWeeds,
+    also: [SRC.ugaPoa, SRC.tamuPre],
+  },
+  {
+    // Purdue and Nebraska: begin mowing in April, as soon as the lawn greens up and grows.
+    id: 'mow-first-cool',
+    question: 'When should I start mowing my lawn in {city}?',
+    title: 'First mowing of spring',
+    short: 'First mowing',
+    grass: 'cool',
+    when: { type: 'normal', measure: 'mean', from: 48, days: 28 },
+    naText: 'Grass grows through winter here: mow whenever it is a third taller than your mowing height',
+    guide: '/when-to-start-mowing/',
+    calendarNote: 'Start as soon as the lawn greens up and is growing. Never cut more than a third of the blade at once.',
+    source: SRC.purdueCal,
+    also: [SRC.unlCal],
+  },
+  {
+    // Iowa State: cool-season grass stops growing when daytime highs stay below 50°F.
+    id: 'mow-last-cool',
+    question: 'When should I stop mowing my lawn in {city}?',
+    title: 'Last mowing of the year',
+    short: 'Last mowing',
+    grass: 'cool',
+    when: { type: 'normal', measure: 'max', from: 60, to: 50, direction: 'down', requireTo: true },
+    naText: 'Grass keeps growing through winter here: mow as needed',
+    guide: '/when-to-start-mowing/',
+    calendarNote: 'Keep mowing at your normal height until the grass stops growing. Do not cut it short for winter.',
+    source: SRC.isuMow,
+    also: [SRC.umnMow, SRC.purdueCal],
+  },
+  {
+    id: 'mow-first-warm',
+    question: 'When should I start mowing my lawn in {city}?',
+    title: 'First mowing (at green-up)',
+    short: 'First mowing',
+    grass: 'warm',
+    when: { type: 'normal', measure: 'mean', from: 60, days: 28 },
+    applies: hasWinter,
+    naText: 'Warm all year: the grass never fully stops, so mow as needed',
+    guide: '/when-to-start-mowing/',
+    calendarNote: 'Mow when the lawn first turns green, a little lower than normal but without scalping, to clear the dead winter growth.',
+    source: SRC.ncsuBermuda,
+    also: [SRC.uarkBermuda],
+  },
+  {
+    // NC State: raise the height several weeks before the first expected frost
+    // (mid to late September in the piedmont, late September to mid-October on the coastal plain).
+    id: 'mow-raise-warm',
+    question: 'When should I raise my mowing height for winter in {city}?',
+    title: 'Raise the mowing height for winter',
+    short: 'Raise mowing height',
+    grass: 'warm',
+    when: { type: 'frost', anchor: 'firstFall', fromDays: -57, toDays: -37 },
+    naText: 'Frost is rare here: keep your normal mowing height',
+    guide: '/when-to-start-mowing/',
+    calendarNote: 'Raise the mower by half an inch several weeks before the first frost, to protect the lawn from winter injury.',
+    source: SRC.ncsuBermuda,
   },
 ];

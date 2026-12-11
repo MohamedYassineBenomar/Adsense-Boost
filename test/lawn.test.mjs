@@ -197,6 +197,27 @@ test('model limits: the weed killer timer needs a continental climate, summer jo
   }
 });
 
+test('temperature rules: windows before a fall crossing, and none where the grass never stops', () => {
+  const south = summarize(syntheticRows({ meanJan: 44, meanJul: 82 }));
+  const pre = RULES.find((r) => r.id === 'preemergent-fall-warm');
+  const w = windowFor(pre, south, null);
+  assert.equal(w.end - w.start, 28, 'the four weeks before the crossing');
+  assert.ok(w.start > doy('08-01') && w.end < doy('10-31'), `${label(w.start)} – ${label(w.end)}`);
+  assert.equal(windowFor(pre, summarize(syntheticRows()), null), null, 'cold winters: not the climate the rule was built for');
+  assert.equal(windowFor(pre, summarize(syntheticRows({ meanJan: 40, meanJul: 75 })), null), null, 'cool summers: the crossing comes too early');
+
+  const last = RULES.find((r) => r.id === 'mow-last-cool');
+  const first = RULES.find((r) => r.id === 'mow-first-cool');
+  const north = summarize(syntheticRows());
+  const stop = windowFor(last, north, null);
+  const start = windowFor(first, north, null);
+  assert.ok(start.start > doy('03-01') && start.end < doy('05-31'), `first mowing ${label(start.start)} – ${label(start.end)}`);
+  assert.ok(stop.start > doy('09-15') && stop.end <= doy('12-15') && stop.end > stop.start, `last mowing ${label(stop.start)} – ${label(stop.end)}`);
+  const mild = summarize(syntheticRows({ meanJan: 52, meanJul: 80 }));
+  assert.equal(windowFor(last, mild, null), null, 'highs never stay below 50°F: no last mowing');
+  assert.equal(windowFor(first, mild, null), null, 'the mean never drops below 48°F: no first mowing');
+});
+
 test('status text counts down to the window and closes it', () => {
   const win = { start: 100, end: 120 };
   assert.deepEqual(statusOf(win, 90), { key: 'upcoming', days: 10, text: 'Opens in 10 days' });

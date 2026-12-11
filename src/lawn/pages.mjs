@@ -33,22 +33,29 @@ export const stateSlug = (state, names) => slugify(names[state]);
 /**
  * Guide shortcode: a line `{{lawn-table rule-id [rule-id…]}}` in an article becomes a table of typical
  * windows for the largest areas, one column per rule, linking each city to its live page.
+ * Add the word `dated` to list the largest areas where the first rule has a date (for regional rules).
  */
 export function expandLawnTables(body, lawn, { count = 20 } = {}) {
   if (!lawn || !body.includes('{{lawn-table')) return body;
-  const biggest = [...lawn.areas].sort((a, b) => b.population - a.population).slice(0, count);
+  const bySize = [...lawn.areas].sort((a, b) => b.population - a.population);
+  const dated = (r, a) => {
+    const w = a.climate ? windowFor(r, a.climate, null) : null;
+    return w && !w.tooWarm ? w : null;
+  };
   return body.replace(/^\{\{lawn-table ([a-z0-9 -]+)\}\}$/gm, (line, ids) => {
-    const rules = ids.trim().split(/\s+/).map((id) => {
+    const words = ids.trim().split(/\s+/);
+    const rules = words.filter((id) => id !== 'dated').map((id) => {
       const r = RULES.find((x) => x.id === id);
       if (!r) throw new Error(`lawn-table: unknown rule "${id}"`);
       return r;
     });
+    const biggest = (words.includes('dated') ? bySize.filter((a) => dated(rules[0], a)) : bySize).slice(0, count);
     const head = rules.map((r) => `<th scope="col">${esc(r.grass === 'all' ? r.short : `${r.short} (${GRASS[r.grass].name.toLowerCase()})`)}</th>`).join('');
     const rows = biggest
       .map((a) => {
         const cells = rules.map((r) => {
-          const w = windowFor(r, a.climate, null);
-          return `<td>${w && !w.tooWarm ? esc(rangeLabel(w)) : '—'}</td>`;
+          const w = dated(r, a);
+          return `<td>${w ? esc(rangeLabel(w)) : '—'}</td>`;
         });
         return `<tr><th scope="row"><a href="/${a.slug}/">${esc(a.name)}, ${esc(a.state)}</a></th>${cells.join('')}</tr>`;
       })

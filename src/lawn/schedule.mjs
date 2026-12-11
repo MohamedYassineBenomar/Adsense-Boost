@@ -105,9 +105,13 @@ function windowOf(w, climate, season, { live, today }) {
   if (w.type === 'normal') {
     const { tmax, tmin } = climate.normals;
     const series = w.measure === 'max' ? tmax : w.measure === 'min' ? tmin : tmax.map((mx, i) => (mx + tmin[i]) / 2);
-    const from = normalCrossing(series, w.from, w.direction || 'up');
+    const direction = w.direction || 'up';
+    // A falling crossing is the fall one: start looking in July, so a winter wobble cannot match.
+    const from = normalCrossing(series, w.from, direction, direction === 'down' ? 181 : 0);
     if (from == null) return null;
-    let end = w.to != null ? normalCrossing(series, w.to, w.direction || 'up', from) : null;
+    if (w.before) return { start: from - w.before, end: from, basis: 'typical' };
+    let end = w.to != null ? normalCrossing(series, w.to, direction, from) : null;
+    if (end == null && w.requireTo) return null;
     if (end == null) end = from + (w.days || 30);
     return { start: from, end: clampDay(end), basis: 'typical' };
   }
