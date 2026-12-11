@@ -5,7 +5,7 @@ import { esc, slugify, writeFile, isoDate } from '../lib/util.mjs';
 import { layout, crumbs, breadcrumbLd } from '../lib/templates.mjs';
 import { adUnit } from '../lib/ads.mjs';
 import { doy, label } from './model.mjs';
-import { schedule, seasonGdd, dateOf, windowFor, seasonOf } from './schedule.mjs';
+import { schedule, seasonGdd, dateOf, windowFor, seasonOf, gddSpread } from './schedule.mjs';
 import { ics, gddChart, rangeLabel } from './render-parts.mjs';
 import { RULES, GRASS, defaultGrass } from './rules.mjs';
 
@@ -139,6 +139,7 @@ export function areaPage(ctx, m, others, now) {
   const c = m.climate;
   const crab = RULES.find((r) => r.id === 'crabgrass-preventer');
   const crabWin = windowFor(crab, c, m.season?.year === year ? m.season : null, { today });
+  const spread = gddSpread(crab, c);
   const current = m.season?.year === year ? seasonGdd(c, m.season, 32, doy(crab.when.start), today) : null;
   const also = m.cities.slice(1);
   const station = c.station;
@@ -163,6 +164,7 @@ ${adUnit(cfg, 'inArticle', ctx)}
 <h2 id="crabgrass">Crabgrass preventer timing in ${esc(m.name)}</h2>
 <p>${crabWin && !crabWin.tooWarm ? `In a typical year the window runs <strong>${esc(rangeLabel(windowFor(crab, c, null)))}</strong>. ` : ''}${esc(crab.chartNote)}</p>
 ${crabWin?.early ? `<p>${esc(crab.earlyNote)}</p>` : ''}
+${spread ? `<p>The date moves with the weather. Over ${c.years} years of records the window opened by about <strong>${esc(label(spread.early))}</strong> in the earliest springs (1 year in 10) and not until about <strong>${esc(label(spread.late))}</strong> in the latest: a swing of ${spread.late - spread.early} days. <a href="/crabgrass-timing-by-year/">See how other cities compare</a>.</p>` : ''}
 ${gddChart({ climate: c, current, from: crab.when.from, to: crab.when.to, start: crab.when.start, year, today })}
 </section>
 <section>

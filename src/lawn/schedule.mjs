@@ -65,6 +65,23 @@ export function windowFor(rule, climate, season, { live = true, today = 364 } = 
   return windowOf(rule.fallback, climate, season, { live, today });
 }
 
+/**
+ * How far a degree-day window's opening day moves from year to year: the day by which the count had
+ * reached `from` in 1 year in 10 (an early spring), in half of the years, and in 9 years in 10 (a late
+ * spring). Base 32°F only, and only where the count is used as it stands: the warm-winter variants are
+ * cut short by the counting start date, so their spread would be understated.
+ */
+export function gddSpread(rule, climate) {
+  const w = rule.when;
+  if (w.type !== 'gdd' || w.base !== 32) return null;
+  const win = windowFor(rule, climate, null);
+  if (!win || win.tooWarm || win.early) return null;
+  const start = doy(w.start);
+  const [early, typical, late] = [climate.gdd32.p90, climate.gdd32.p50, climate.gdd32.p10].map((curve) => crossing(curve, w.from, start));
+  if (early == null || typical == null || late == null) return null;
+  return { early, typical, late };
+}
+
 /** Which `early` variant of a gdd rule fits this climate, if any. */
 export function earlyVariant(w, climate) {
   if (!w.early) return null;

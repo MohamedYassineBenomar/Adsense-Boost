@@ -1,0 +1,194 @@
+area,state,noaa_station,station_id,early_spring_mm_dd,typical_mm_dd,late_spring_mm_dd,swing_days,spring_2026_date,spring_2026_days_vs_typical
+Anchorage,AK,Anchorage Merrill Field,USW00026409,04-20,05-01,05-10,20,2026-05-10,9
+Flagstaff,AZ,Flagstaff AP,USW00003103,03-20,04-01,04-09,20,2026-03-14,-18
+Prescott Valley,AZ,Prescott Love Field,USW00023184,03-02,03-10,03-14,12,2026-03-02,-8
+Aurora,CO,Denver INTL AP,USW00003017,03-14,03-22,03-29,15,2026-03-08,-14
+Centennial,CO,Denver Centennial AP,USW00093067,03-15,03-23,03-30,15,2026-03-08,-15
+Colorado Springs,CO,Colorado Springs Municipal AP,USW00093037,03-13,03-21,03-30,17,2026-03-09,-12
+Commerce City,CO,Denver INTL AP,USW00003017,03-14,03-22,03-29,15,2026-03-08,-14
+Denver,CO,Denver INTL AP,USW00003017,03-14,03-22,03-29,15,2026-03-08,-14
+Fort Collins,CO,Fort Collins,KFCL,03-13,03-19,03-29,16,2026-03-05,-14
+Grand Junction,CO,Grand Junction Walker Field,USW00023066,03-10,03-16,03-25,15,2026-03-09,-7
+Pueblo,CO,Pueblo Memorial Airport,USW00093058,03-10,03-16,03-25,15,2026-03-07,-9
+Bridgeport,CT,Igor I Sikorsky Memorial Airport,USW00094702,03-14,03-25,04-05,22,2026-03-27,2
+Hartford,CT,Hartford-Brainard Airport,KHFD,03-15,03-28,04-06,22,2026-03-26,-2
+New Britain,CT,Hartford Brainard Field,USW00014752,03-15,03-28,04-06,22,2026-03-26,-2
+New Haven,CT,New Haven Tweed AP,USW00014758,03-15,03-26,04-07,23,2026-03-30,4
+Stamford,CT,Danbury Municipal AP,USW00054734,03-18,04-01,04-11,24,2026-03-23,-9
+Waterbury,CT,Meriden Markham Municipal AP,USW00054788,03-18,03-29,04-09,22,2026-03-26,-3
+Washington,DC,Washington Reagan National Airport,USW00013743,03-01,03-08,03-18,17,2026-03-08,0
+Wilmington,DE,Wilmington Airport,USW00013781,03-08,03-16,03-26,18,2026-03-11,-5
+Ames,IA,Ames Municipal AP,USW00094989,03-17,03-29,04-11,25,2026-03-19,-10
+Cedar Rapids,IA,Cedar Rapids Municipal AP,USW00014990,03-17,04-01,04-12,26,2026-03-19,-13
+Davenport,IA,Davenport Municipal AP,USW00094982,03-15,03-28,04-08,24,2026-03-14,-14
+Des Moines,IA,Des Moines INTL AP,USW00014933,03-12,03-24,04-05,24,2026-03-10,-14
+Dubuque,IA,Dubuque Regional AP,USW00094908,03-20,04-02,04-16,27,2026-03-21,-12
+Iowa City,IA,Iowa City Municipal AP,USW00014937,03-15,03-29,04-09,25,2026-03-15,-14
+Sioux City,IA,Sioux City AP,USW00014943,03-16,03-29,04-12,27,2026-03-19,-10
+Waterloo,IA,Waterloo Municipal AP,USW00094910,03-17,04-01,04-16,30,2026-03-21,-11
+Boise,ID,Boise Air Terminal,USW00024131,03-11,03-15,03-22,11,2026-03-08,-7
+Idaho Falls,ID,Idaho Falls FAA AP,USW00024145,03-24,04-07,04-15,22,2026-03-19,-19
+Pocatello,ID,Pocatello Regional Airport,USW00024156,03-19,04-01,04-11,23,2026-03-17,-15
+Twin Falls,ID,Twin Falls Sun Valley Regional AP,USW00094178,03-14,03-21,04-01,18,2026-03-12,-9
+Aurora,IL,Chicago West Chicago Dupage AP,USW00094892,03-16,03-31,04-10,25,2026-03-19,-12
+Champaign,IL,Champaign Urbana Willard AP,USW00094870,03-12,03-23,04-03,22,2026-03-09,-14
+Chicago,IL,Chicago Midway AP,KMDW,03-14,03-25,04-05,22,2026-03-10,-15
+Decatur,IL,Decatur AP,USW00003887,03-10,03-18,03-31,21,2026-03-08,-10
+Evanston,IL,Chicago Palwaukee AP,USW00004838,03-17,03-30,04-09,23,2026-03-19,-11
+Joliet,IL,Romeoville WFO,KLOT,03-15,03-27,04-06,22,2026-03-13,-14
+Naperville,IL,Romeoville WFO,KLOT,03-15,03-27,04-06,22,2026-03-13,-14
+Peoria,IL,General Wayne A. Downing International AP,USW00014842,03-13,03-21,04-02,20,2026-03-09,-12
+Rockford,IL,Rockford Greater Rockford AP,USW00094822,03-16,04-01,04-10,25,2026-03-20,-12
+Schaumburg,IL,Chicago Ohare INTL AP,USW00094846,03-15,03-27,04-08,24,2026-03-12,-15
+Springfield,IL,Springfield Abraham Lincoln Capital AP,USW00093822,03-09,03-17,03-30,21,2026-03-08,-9
+Waukegan,IL,Chicago Waukegan Regional AP,USW00014880,03-21,04-04,04-16,26,2026-03-21,-14
+Bloomington,IN,Bloomington Monroe County AP,USW00003893,03-05,03-14,03-27,22,2026-03-06,-8
+Columbus,IN,Shelbyville Municipal AP,USW00053866,03-04,03-18,03-30,26,2026-03-07,-11
+Elkhart,IN,Goshen Municipal AP,USW00014829,03-18,03-28,04-09,22,2026-03-13,-15
+Evansville,IN,Evansville Regional AP,USW00093817,03-01,03-11,03-20,19,2026-03-04,-7
+Fishers,IN,Indianapolis Eagle Creek AP,USW00053842,03-05,03-17,03-30,25,2026-03-07,-10
+Fort Wayne,IN,Fort Wayne INTL AP,USW00014827,03-15,03-27,04-07,23,2026-03-11,-16
+Gary,IN,Valparaiso Porter County Municipal AP,USW00004846,03-15,03-28,04-08,24,2026-03-12,-16
+Indianapolis,IN,Indianapolis INTL AP,USW00093819,03-06,03-16,03-30,24,2026-03-06,-10
+Kokomo,IN,Muncie Delaware County AP,USW00094895,03-06,03-21,04-03,28,2026-03-07,-14
+Lafayette,IN,Lafayette Purdue University AP,USW00014835,03-13,03-20,04-03,21,2026-03-08,-12
+Muncie,IN,Muncie Delaware County AP,USW00094895,03-06,03-21,04-03,28,2026-03-07,-14
+South Bend,IN,South Bend AP,USW00014848,03-17,03-28,04-10,24,2026-03-13,-15
+Terre Haute,IN,Terre Haute Hulman Regional AP,USW00093823,03-05,03-15,03-30,25,2026-03-06,-9
+Lawrence,KS,Lawrence Asos,USW00003997,03-07,03-14,03-25,18,2026-03-06,-8
+Manhattan,KS,Manhattan Asos,USW00003936,03-07,03-15,03-25,18,2026-03-07,-8
+Overland Park,KS,Olathe Johnson County Executive AP,USW00003967,03-06,03-13,03-24,18,2026-03-05,-8
+Topeka,KS,Topeka Asos,USW00013996,03-06,03-12,03-24,18,2026-03-06,-6
+Wichita,KS,Wichita Dwight D. Eisenhower National Airport,USW00003928,03-04,03-09,03-19,15,2026-03-03,-6
+Bowling Green,KY,Bowling Green Warren County AP,USW00093808,02-27,03-09,03-15,16,2026-03-01,-8
+Lexington,KY,Lexington Bluegrass AP,USW00093820,03-01,03-11,03-20,19,2026-03-05,-6
+Louisville,KY,Louisville Bowman Field,USW00093821,02-28,03-09,03-17,17,2026-03-03,-6
+Boston,MA,Boston Logan International Airport,USW00014739,03-14,03-27,04-06,23,2026-03-25,-2
+Brockton,MA,Norwood Memorial Airport,USW00054704,03-15,04-02,04-09,25,2026-03-31,-2
+Framingham,MA,Bedford Hanscom Field,USW00014702,03-19,04-02,04-12,24,2026-03-31,-2
+Lowell,MA,Lawrence Municipal AP,USW00094723,03-20,04-01,04-12,23,2026-03-31,-1
+Lynn,MA,Beverly Municipal AP,USW00054733,03-20,04-01,04-14,25,2026-03-31,-1
+New Bedford,MA,New Bedford Municipal AP,USW00094726,03-18,03-27,04-07,20,2026-03-31,4
+Springfield,MA,Westfield-Barnes Regional Airport,USW00014775,03-20,04-03,04-14,25,2026-03-31,-3
+Taunton,MA,Taunton Municipal AP,USW00054777,03-19,04-01,04-07,19,2026-03-31,-1
+Worcester,MA,Worcester Regional Airport,USW00094746,03-25,04-04,04-15,21,2026-03-31,-4
+Baltimore,MD,Maryland Science Center,USW00093784,03-01,03-11,03-20,19,2026-03-09,-2
+Frederick,MD,Hagerstown Regional Airport,USW00093706,03-07,03-15,03-29,22,2026-03-10,-5
+Rockville,MD,Baltimore-Washington International Airport,USW00093721,03-04,03-13,03-23,19,2026-03-10,-3
+Portland,ME,Portland Jetport,USW00014764,03-31,04-12,04-20,20,2026-04-11,-1
+Ann Arbor,MI,Ann Arbor Municipal AP,USW00094889,03-22,04-05,04-13,22,2026-03-21,-15
+Battle Creek,MI,Battle Creek Kellogg AP,KBTL,03-18,04-01,04-12,25,2026-03-20,-12
+Dearborn,MI,Detroit Metro Airport,USW00094847,03-16,03-31,04-09,24,2026-03-19,-12
+Detroit,MI,Detroit City AP,USW00014822,03-18,03-30,04-10,23,2026-03-20,-10
+Farmington Hills,MI,Pontiac Oakland County INTL AP,USW00094817,03-22,04-06,04-14,23,2026-03-29,-8
+Flint,MI,Flint Fcwos,USW00014826,03-18,04-06,04-12,25,2026-03-25,-12
+Grand Rapids,MI,Grand Rapids Gerald R Ford INTL AP,USW00094860,03-21,04-06,04-13,23,2026-03-22,-15
+Kalamazoo,MI,Kalamazoo Battle Creek INTL AP,USW00094815,03-17,03-31,04-11,25,2026-03-16,-15
+Lansing,MI,Lansing Capital City AP,USW00014836,03-21,04-05,04-13,23,2026-03-22,-14
+Sterling Heights,MI,Mt. Clemens Ang Base,USW00014804,03-24,04-05,04-12,19,2026-03-24,-12
+Brooklyn Park,MN,Minneapolis Crystal Airport,USW00094960,03-29,04-10,04-22,24,2026-03-30,-11
+Duluth,MN,Duluth INTL AP,USW00014913,04-11,04-26,05-08,27,2026-04-25,-1
+Eden Prairie,MN,Minneapolis Flying Cloud Airport,USW00094963,03-28,04-10,04-21,24,2026-03-29,-12
+Minneapolis,MN,Minneapolis-St. Paul International Airport,USW00014922,03-27,04-08,04-20,24,2026-03-26,-13
+Rochester,MN,Rochester International Airport,USW00014925,03-29,04-11,04-21,23,2026-03-29,-13
+St. Cloud,MN,St. Cloud Regional Airport,USW00014926,04-03,04-16,04-27,24,2026-04-12,-4
+St. Paul,MN,St. Paul Downtown Airport,USW00014927,03-27,04-09,04-21,25,2026-03-29,-11
+Columbia,MO,Columbia Regional Airport,USW00003945,03-06,03-13,03-23,17,2026-03-06,-7
+Kansas City,MO,Kansas City Downtown AP,USW00013988,03-05,03-11,03-22,17,2026-03-05,-6
+Lee's Summit,MO,Pleasant Hill WFO,KEAX,03-06,03-14,03-25,19,2026-03-06,-8
+O'Fallon,MO,St Louis Spirit Of St Louis AP,USW00003966,03-06,03-12,03-21,15,2026-03-06,-6
+Springfield,MO,Springfield WSO AP,USW00013995,03-03,03-10,03-19,16,2026-03-03,-7
+St. Joseph,MO,St Joseph Rosecrans Memorial AP,USW00013993,03-08,03-18,03-29,21,2026-03-08,-10
+St. Louis,MO,St Louis Lambert INTL Airport,USW00013994,03-04,03-09,03-21,17,2026-03-05,-4
+Billings,MT,Billings International Airport,USW00024033,03-17,03-26,04-09,23,2026-03-18,-8
+Bozeman,MT,Bozeman Gallatin Field AP,USW00024132,03-26,04-10,04-22,27,2026-03-20,-21
+Great Falls,MT,Great Falls Airport,USW00024143,03-21,04-03,04-18,28,2026-03-20,-14
+Missoula,MT,Missoula International AP,USW00024153,03-24,04-02,04-13,20,2026-03-22,-11
+Asheville,NC,Asheville,USW00013872,02-28,03-08,03-13,13,2026-02-28,-8
+Bismarck,ND,Bismarck Municipal AP,USW00024011,04-01,04-12,04-29,28,2026-04-11,-1
+Fargo,ND,Fargo Hector INTL AP,USW00014914,04-04,04-17,05-03,29,2026-04-20,3
+Grand Forks,ND,Grand Forks INTL AP,USW00014916,04-10,04-26,05-05,25,2026-04-25,-1
+Bellevue,NE,Omaha Eppley Airfield,USW00014942,03-12,03-23,04-04,23,2026-03-10,-13
+Grand Island,NE,Grand Island Central Ne Regional AP,USW00014935,03-12,03-21,04-03,22,2026-03-10,-11
+Lincoln,NE,Lincoln Airport,USW00014939,03-12,03-21,04-01,20,2026-03-09,-12
+Omaha,NE,Omaha Eppley Airfield,USW00014942,03-12,03-23,04-04,23,2026-03-10,-13
+Manchester,NH,Manchester Airport,USW00014710,03-20,04-03,04-12,23,2026-04-01,-2
+New Brunswick,NJ,Somerset Airport,USW00054785,03-13,03-22,04-04,22,2026-03-19,-3
+Newark,NJ,Newark Liberty INTL AP,USW00014734,03-09,03-16,03-28,19,2026-03-12,-4
+Paterson,NJ,Teterboro Airport,USW00094741,03-10,03-20,03-30,20,2026-03-15,-5
+Trenton,NJ,Trenton-Mercer Airport,USW00014792,03-09,03-18,03-31,22,2026-03-16,-2
+Vineland,NJ,Millville Municipal Airport,USW00013735,03-10,03-18,03-30,20,2026-03-12,-6
+Albuquerque,NM,Albuquerque INTL AP,USW00023050,03-02,03-08,03-10,8,2026-02-28,-8
+Santa Fe,NM,Santa Fe County Municipal AP,USW00023049,03-10,03-18,03-23,13,2026-03-07,-11
+Reno,NV,Reno Airport,USW00023185,03-06,03-13,03-22,16,2026-03-08,-5
+Albany,NY,Albany International Airport,USW00014735,03-19,04-03,04-14,26,2026-03-31,-3
+Buffalo,NY,Buffalo Niagara International Airpor,USW00014733,03-24,04-03,04-14,21,2026-03-31,-3
+Hempstead,NY,Jfk International Airport,USW00094789,03-11,03-20,03-30,19,2026-03-21,1
+New Rochelle,NY,Westchester Co AP,USW00094745,03-15,03-26,04-06,22,2026-03-22,-4
+New York,NY,NY City Central Park,USW00094728,03-09,03-16,03-28,19,2026-03-12,-4
+Rochester,NY,Frederick Douglass Greater Rochester International Airport,USW00014768,03-22,04-02,04-13,22,2026-03-29,-4
+Syracuse,NY,Syracuse Hancock INTL AP,USW00014771,03-24,04-03,04-15,22,2026-03-30,-4
+Yonkers,NY,Laguardia Airport,USW00014732,03-08,03-15,03-29,21,2026-03-15,0
+Akron,OH,Akron Fulton International AP,USW00014813,03-11,03-26,04-07,27,2026-03-10,-16
+Canton,OH,Akron Canton AP,USW00014895,03-14,03-26,04-07,24,2026-03-10,-16
+Cincinnati,OH,Cincinnati Municipal AP Lunken Field,USW00093812,03-05,03-13,03-26,21,2026-03-06,-7
+Cleveland,OH,Cleveland Burke Lakefront AP,USW00004853,03-14,03-24,04-08,25,2026-03-11,-13
+Columbus,OH,John Glenn International Airport,USW00014821,03-05,03-18,03-30,25,2026-03-07,-11
+Dayton,OH,Dayton International Airport,USW00093815,03-06,03-18,04-01,26,2026-03-07,-11
+Hamilton,OH,Hamilton Butler County Regional AP,USW00053855,03-05,03-15,03-27,22,2026-03-06,-9
+Kettering,OH,Dayton Wright Brothers AP,USW00053859,03-05,03-16,03-30,25,2026-03-07,-9
+Lorain,OH,Elyria Lorain County AP,USW00004849,03-15,03-27,04-08,24,2026-03-10,-17
+Newark,OH,Newark Heath Airport,USW00004858,03-09,03-22,04-03,25,2026-03-09,-13
+Parma,OH,Cleveland-Hopkins INTL AP,USW00014820,03-15,03-26,04-07,23,2026-03-10,-16
+Springfield,OH,Dayton International Airport,USW00093815,03-06,03-18,04-01,26,2026-03-07,-11
+Toledo,OH,Toledo Executive Airport,USW00014849,03-16,03-29,04-08,23,2026-03-14,-15
+Youngstown,OH,Youngstown-Warren Rgnl AP,USW00014852,03-15,03-27,04-08,24,2026-03-10,-17
+Bend,OR,Redmond Airport,USW00024230,03-14,03-24,04-03,20,2026-03-16,-8
+Hillsboro,OR,Portland-Hillsboro AP,USW00094261,03-04,03-09,03-16,12,2026-03-07,-2
+Salem,OR,Salem AP (McNary Field),USW00024232,03-03,03-08,03-14,11,2026-03-07,-1
+Allentown,PA,Allentown Lehigh Valley International Airport,USW00014737,03-13,03-26,04-06,24,2026-03-20,-6
+Erie,PA,Erie INTL AP,USW00014860,03-17,03-31,04-11,25,2026-03-15,-16
+Harrisburg,PA,Harrisburg Capital City AP,USW00014751,03-08,03-17,03-31,23,2026-03-14,-3
+Lancaster,PA,Lancaster Airport,USW00054737,03-12,03-21,04-02,21,2026-03-16,-5
+Philadelphia,PA,Northeast Philadelphia Airport,USW00094732,03-09,03-15,03-27,18,2026-03-12,-3
+Pittsburgh,PA,Pittsburgh Allegheny County AP,USW00014762,03-08,03-19,04-02,25,2026-03-08,-11
+Reading,PA,Reading Regional Airport,USW00014712,03-11,03-22,04-02,22,2026-03-11,-11
+Scranton,PA,Wilkes-Barre/Scranton International Airport,USW00014777,03-14,03-29,04-09,26,2026-03-19,-10
+Providence,RI,Rhode Island T.F. Green International Airport,USW00014765,03-15,03-27,04-06,22,2026-03-27,0
+Rapid City,SD,Rapid City Regional AP,USW00024090,03-18,04-03,04-15,28,2026-03-18,-16
+Sioux Falls,SD,Sioux Falls Foss Field,USW00014944,03-20,04-05,04-19,30,2026-03-25,-11
+Clarksville,TN,Clarksville Outlaw AP,USW00003894,02-27,03-08,03-14,15,2026-03-01,-7
+Johnson City,TN,Bristol AP,USW00013877,03-02,03-09,03-16,14,2026-03-03,-6
+Layton,UT,Ogden Hinkley Airport,USW00024126,03-13,03-21,03-27,14,2026-03-11,-10
+Logan,UT,Logan Cache AP,USW00094128,03-20,03-31,04-13,24,2026-03-18,-13
+Ogden,UT,Ogden Hinkley Airport,USW00024126,03-13,03-21,03-27,14,2026-03-11,-10
+Provo,UT,Salt Lake City INTL Arpt,USW00024127,03-12,03-16,03-23,11,2026-03-08,-8
+Salt Lake City,UT,Salt Lake City INTL Arpt,USW00024127,03-12,03-16,03-23,11,2026-03-08,-8
+Lynchburg,VA,Lynchburg Regional Airport,USW00013733,03-02,03-11,03-16,14,2026-03-05,-6
+Newport News,VA,Newport News INTL AP,USW00093741,02-28,03-08,03-11,11,2026-03-05,-3
+Richmond,VA,Richmond International AP,USW00013740,02-28,03-08,03-13,13,2026-03-05,-3
+Roanoke,VA,Roanoke-Blacksburg Rgnl AP,USW00013741,02-28,03-09,03-14,14,2026-03-04,-5
+Burlington,VT,Burlington International Airport,USW00014742,03-31,04-11,04-18,18,2026-04-03,-8
+Bellevue,WA,Renton Municipal AP,USW00094248,03-04,03-08,03-14,10,2026-03-07,-1
+Bellingham,WA,Bellingham INTL AP,USW00024217,03-05,03-13,03-19,14,2026-03-12,-1
+Everett,WA,Everett Snohomish County AP,USW00024222,03-04,03-10,03-17,13,2026-03-10,0
+Kennewick,WA,Pasco Tri Cities Airport,USW00024163,03-09,03-11,03-18,9,2026-03-08,-3
+Kent,WA,Seattle Tacoma Airport,USW00024233,03-03,03-09,03-15,12,2026-03-07,-2
+Lacey,WA,Olympia AP,USW00024227,03-08,03-13,03-20,12,2026-03-14,1
+Lakewood,WA,Tacoma Narrows AP,USW00094274,03-04,03-09,03-16,12,2026-03-07,-2
+Seattle,WA,Seattle Boeing Field,USW00024234,03-02,03-08,03-14,12,2026-03-07,-1
+Spokane,WA,Spokane Felts Field,USW00094176,03-15,03-22,04-02,18,2026-03-18,-4
+Tacoma,WA,Tacoma Narrows AP,USW00094274,03-04,03-09,03-16,12,2026-03-07,-2
+Vancouver,WA,Vancouver Pearson AP,USW00094298,03-03,03-08,03-14,11,2026-03-07,-1
+Yakima,WA,Yakima Airport,USW00024243,03-12,03-17,03-25,13,2026-03-16,-1
+Eau Claire,WI,Chippewa Valley Regional Airport,USW00014991,03-30,04-11,04-23,24,2026-04-01,-10
+Green Bay,WI,Green Bay A S INTL AP,USW00014898,04-01,04-12,04-22,21,2026-04-09,-3
+Kenosha,WI,Kenosha Regional AP,USW00004845,03-20,04-04,04-15,26,,
+La Crosse,WI,La Crosse Regional Airport,USW00014920,03-18,04-06,04-16,29,2026-03-25,-12
+Madison,WI,Madison Dane County Regional AP,USW00014837,03-22,04-08,04-16,25,2026-03-25,-14
+Milwaukee,WI,Milwaukee Mitchell Airport,USW00014839,03-19,04-05,04-15,27,2026-03-22,-14
+Oshkosh,WI,Oshkosh Wittman Regional AP,USW00094855,03-30,04-11,04-20,21,2026-03-31,-11
+Racine,WI,Racine Batten Airport,USW00094818,03-22,04-06,04-16,25,2026-03-25,-12
+Charleston,WV,Charleston - West Virginia International Yeager Airport,USW00013866,03-02,03-12,03-19,17,2026-03-05,-7
+Casper,WY,Casper-Natrona County AP,USW00024089,03-22,04-04,04-15,24,2026-03-18,-17
+Cheyenne,WY,Cheyenne Wsfo AP,USW00024018,03-21,04-01,04-11,21,2026-03-13,-19

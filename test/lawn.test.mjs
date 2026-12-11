@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { doy, mmdd, label, gdd, cumulative, crossing, percentile, lastFrost, firstFrost, byYear } from '../src/lawn/model.mjs';
 import { summarize } from '../src/lawn/climate.mjs';
-import { windowFor, statusOf, seasonGdd, schedule, seasonOf, dateOf } from '../src/lawn/schedule.mjs';
+import { windowFor, statusOf, seasonGdd, schedule, seasonOf, dateOf, gddSpread } from '../src/lawn/schedule.mjs';
 import { forecastDays } from '../src/lawn/season.mjs';
 import { ics } from '../src/lawn/render-parts.mjs';
 import { cleanPlaceName, haversineKm, unzipFirst } from '../src/lawn/lib.mjs';
@@ -216,6 +216,16 @@ test('temperature rules: windows before a fall crossing, and none where the gras
   const mild = summarize(syntheticRows({ meanJan: 52, meanJul: 80 }));
   assert.equal(windowFor(last, mild, null), null, 'highs never stay below 50°F: no last mowing');
   assert.equal(windowFor(first, mild, null), null, 'the mean never drops below 48°F: no first mowing');
+});
+
+test('year-to-year spread: early, typical and late opening days of the crabgrass window', () => {
+  const crab = RULES.find((r) => r.id === 'crabgrass-preventer');
+  const c = summarize(syntheticRows());
+  const s = gddSpread(crab, c);
+  assert.ok(s.early <= s.typical && s.typical <= s.late, JSON.stringify(s));
+  assert.equal(s.typical, windowFor(crab, c, null).start, 'the typical day is the window start');
+  assert.equal(gddSpread(crab, summarize(syntheticRows({ meanJan: 66, meanJul: 84 }))), null, 'no spread where the count is cut short');
+  assert.equal(gddSpread(RULES.find((r) => r.id === 'seed-cool'), c), null, 'degree-day rules only');
 });
 
 test('status text counts down to the window and closes it', () => {

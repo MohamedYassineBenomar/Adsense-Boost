@@ -34,7 +34,7 @@ Because a preventer has to be watered into the soil before that point, the pract
 
 Soil thermometers are not something most homeowners check every morning. Michigan State University's turfgrass program uses **growing degree days (GDD)** instead: each day adds its average temperature above 32°F, counted from February 15. MSU's research found the best time to apply crabgrass preventer is **between 250 and 500 GDD**, which in mid-Michigan typically falls around mid-April.
 
-A warm March pushes the count up early and opens the window sooner; a cold spring holds it back. That is why a fixed calendar date, or advice like "when the forsythia blooms", can be weeks off in a given year.
+A warm March pushes the count up early and opens the window sooner; a cold spring holds it back. That is why a fixed calendar date, or advice like "when the forsythia blooms", can be weeks off in a given year. Over 25 years the opening date moved by a median of 22 days between early and late springs ([see the data for 193 areas](/crabgrass-timing-by-year/)).
 
 The model was developed and checked around the Great Lakes. We compared it with published state calendars and it matches Michigan and southeastern Pennsylvania closely. In colder parts of Pennsylvania and Minnesota it opens a week or two before the state calendars, which is the safe side for a preventer.
 
