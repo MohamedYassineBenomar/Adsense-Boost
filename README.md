@@ -21,7 +21,7 @@ The repository is set up as **LawnWindow**: lawn care dates for every US city. F
 
 Sources: US Census (cities, ZIP areas), NOAA station records through the Regional Climate Centers' ACIS service, and the National Weather Service API. All are public and free to reuse. Timing rules are in `src/lawn/rules.mjs`, each with its source.
 
-**Deploy (Cloudflare Pages):** build command `npm run build:live`, output directory `dist`, Node 22. Make the Cloudflare production branch the repository's default branch; `.github/workflows/daily-rebuild.yml` then pushes a one-line commit to it every morning, which starts a fresh build. No secret or deploy hook is needed.
+**Deploy (Cloudflare Pages):** build command `npm run build:live`, output directory `dist`, Node 22. `.github/workflows/daily-rebuild.yml` pushes a one-line commit to the Cloudflare production branch every morning, which starts a fresh build; set `PRODUCTION_BRANCH` in that file to match. No secret or deploy hook is needed. GitHub runs the schedule from the default branch, so the workflow file must be on it.
 
 The generic starter (a finance calculator example) lives on in `test/fixtures/` and is what the build tests use.
 

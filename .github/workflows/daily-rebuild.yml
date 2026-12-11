@@ -2,12 +2,15 @@
 # and the latest National Weather Service forecast.
 #
 # How it works: Cloudflare Pages builds the site on every push to its production branch. This job
-# writes the time to `.last-rebuild` and pushes that one-line commit to the branch it runs from,
-# which starts a fresh build. It needs no secrets and no deploy hook.
+# writes the time to `.last-rebuild` and pushes that one-line commit to PRODUCTION_BRANCH, which
+# starts a fresh build. It needs no secrets and no deploy hook.
 #
-# Requirements: the branch this file lives on must be both the repository's default branch (GitHub
-# only runs schedules from the default branch) and the Cloudflare Pages production branch, with
-# build command `npm run build:live` and output directory `dist`.
+# GitHub only runs schedules from the repository's default branch, so this file must be there too.
+# After each run the job moves the branch it ran from up to the production branch, so the default
+# branch always holds the code that is live. GitHub does not let the job move a branch across a
+# change to a workflow file: after editing this file, push it to both branches yourself.
+#
+# Cloudflare Pages settings: build command `npm run build:live`, output directory `dist`.
 name: Daily rebuild
 
 on:
@@ -21,6 +24,9 @@ concurrency:
   group: daily-rebuild
   cancel-in-progress: false
 
+env:
+  PRODUCTION_BRANCH: ccr-0d7aaa7e-vtavy3 # the branch Cloudflare Pages builds as production
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
@@ -31,20 +37,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          BRANCH: ${{ github.ref_name }}
+          RUN_BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          git clone --quiet --depth 1 --branch "$BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" site
+          git clone --quiet --depth 1 --branch "$PRODUCTION_BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" site
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           date -u +%FT%TZ > .last-rebuild
           git add .last-rebuild
           git commit --quiet -m "Daily rebuild $(date -u +%F)"
+          pushed=no
           for attempt in 1 2 3; do
-            if git push --quiet origin "HEAD:$BRANCH"; then echo "Build triggered"; exit 0; fi
+            if git push --quiet origin "HEAD:$PRODUCTION_BRANCH"; then pushed=yes; break; fi
             sleep 10
-            git pull --quiet --rebase origin "$BRANCH"
+            git pull --quiet --rebase origin "$PRODUCTION_BRANCH"
           done
-          echo "Could not push after 3 attempts"
-          exit 1
+          if [ "$pushed" != yes ]; then echo "Could not push after 3 attempts"; exit 1; fi
+          echo "Build triggered on $PRODUCTION_BRANCH"
+
+          # Keep the branch this job ran from level with production. Fast-forward only.
+          if [ "$RUN_BRANCH" != "$PRODUCTION_BRANCH" ]; then
+            if gh api --silent -X PATCH "repos/$REPO/git/refs/heads/$RUN_BRANCH" -f sha="$(git rev-parse HEAD)" -F force=false; then
+              echo "$RUN_BRANCH is level with $PRODUCTION_BRANCH"
+            else
+              echo "::warning::$RUN_BRANCH was not moved up to $PRODUCTION_BRANCH. The site was still rebuilt."
+            fi
+          fi
