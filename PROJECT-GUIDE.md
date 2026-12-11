@@ -161,6 +161,7 @@ dist/                     build output (NOT committed)
 | **PLAYBOOK.md** | General AdSense playbook: niches, launch plan, ad optimization after approval, what gets accounts banned. |
 | **ADSENSE-SETUP.md** | How the AdSense account was created and connected. |
 | **OUTREACH.md** | How to earn links: who to write to, when, three email templates, a log table. |
+| **PLAN-2027.md** | The dated growth plan for Dec 2026–Sep 2027, built from outside research: phases A–F (owner tasks vs code tasks), decision gates, scorecard, sources. |
 
 ---
 
@@ -318,6 +319,8 @@ Then check the Cloudflare Pages check-run on the commit (`gh api repos/<owner>/<
 ---
 
 ## 9. Status and next steps (as of 11 December 2026)
+
+**The working plan is `PLAN-2027.md`.** Follow its phases and decision gates; the lists below are the short version.
 
 ### Waiting on others
 
