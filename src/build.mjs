@@ -11,7 +11,7 @@ import { renderTool } from './lib/tools.mjs';
 import { adUnit, adsTxt } from './lib/ads.mjs';
 import { articlePage, homePage, categoryPage, staticPage, notFoundPage } from './lib/templates.mjs';
 import { writeFile, copyDir, esc, isoDate } from './lib/util.mjs';
-import { loadLawn, buildLawn } from './lawn/pages.mjs';
+import { loadLawn, buildLawn, expandLawnTables } from './lawn/pages.mjs';
 import { STATES } from './lawn/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,7 +75,7 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   const stats = { articles: articles.length, pages: pages.length, inArticleAds: 0, words: 0, areas: lawn ? lawn.areas.length : 0 };
 
   for (const a of articles) {
-    const rendered = renderMarkdown(a.body, {
+    const rendered = renderMarkdown(expandLawnTables(a.body, lawn), {
       ad: a.noads ? null : () => adUnit(cfg, 'inArticle', ctx),
       rules: cfg.adsense.inArticle,
       siteUrl: cfg.site.url,

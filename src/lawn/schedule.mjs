@@ -57,7 +57,25 @@ export function normalCrossing(values, value, direction, from = 0, to = 364) {
  * Returns null when the rule does not apply to this climate (e.g. a frost rule where frost is rare).
  */
 export function windowFor(rule, climate, season, { live = true, today = 364 } = {}) {
-  const w = rule.when;
+  if (rule.applies && !rule.applies(climate)) return null;
+  const win = windowOf(rule.when, climate, season, { live, today });
+  if (win || !rule.fallback) return win;
+  return windowOf(rule.fallback, climate, season, { live, today });
+}
+
+/** Which `early` variant of a gdd rule fits this climate, if any. */
+export function earlyVariant(w, climate) {
+  if (!w.early) return null;
+  const mean = climate.normals.tmax.map((mx, i) => (mx + climate.normals.tmin[i]) / 2);
+  const typical = crossing(w.base === 32 ? climate.gdd32.p50 : climate.gdd50.p50, w.from, doy(w.start));
+  for (const e of w.early) {
+    if (e.minMean != null && Math.min(...mean) >= e.minMean) return e;
+    if (e.typicalBy != null && typical != null && typical <= doy(e.typicalBy)) return e;
+  }
+  return null;
+}
+
+function windowOf(w, climate, season, { live, today }) {
   if (w.type === 'gdd') {
     const start = doy(w.start);
     const { series, observedTo, forecastTo } = seasonGdd(climate, live ? season : null, w.base, start, today);
@@ -65,6 +83,11 @@ export function windowFor(rule, climate, season, { live = true, today = 364 } = 
     const b = crossing(series, w.to, start);
     if (a == null) return null;
     const basisOf = (i) => (i == null ? 'typical' : i <= observedTo ? 'observed' : i <= forecastTo ? 'forecast' : 'typical');
+    const early = earlyVariant(w, climate);
+    if (early) {
+      // Warm winters: the window is the weeks before the count reaches `from`, which still moves with this season.
+      return { start: clampDay(a - early.fromLead), end: clampDay(a - early.toLead), basis: basisOf(a), endBasis: basisOf(a), early: true };
+    }
     // A window that opens on the very first counting day means the threshold is usually met earlier
     // than the model's start: the model does not fit this climate.
     if (a <= start + 1) return { start: a, end: b ?? 364, basis: basisOf(a), endBasis: basisOf(b), tooWarm: true };
@@ -93,8 +116,8 @@ export function windowFor(rule, climate, season, { live = true, today = 364 } = 
 const clampDay = (d) => Math.max(0, Math.min(364, Math.round(d)));
 
 /** Status of a window relative to today's day of year. */
-export function statusOf(win, today) {
-  if (!win) return { key: 'na', text: 'Not usually needed here' };
+export function statusOf(win, today, naText = 'Not usually needed here') {
+  if (!win) return { key: 'na', text: naText };
   if (today < win.start) {
     const days = win.start - today;
     return { key: 'upcoming', days, text: days <= 14 ? `Opens in ${days} day${days === 1 ? '' : 's'}` : `Opens around ${label(win.start)}` };
@@ -106,16 +129,25 @@ export function statusOf(win, today) {
   return { key: 'passed', text: 'Done for this year' };
 }
 
+/**
+ * The lawn season a date belongs to. Every window has closed by December, so from December 1 the
+ * pages show next year's season: `today` is then negative (days before Jan 1 of that year).
+ */
+export function seasonOf(now) {
+  const y = now.getUTCFullYear();
+  if (now.getUTCMonth() === 11) return { year: y + 1, today: doy(now) - 365 };
+  return { year: y, today: doy(now) };
+}
+
 /** All rules for one area and grass type, for the season containing `now`. */
 export function schedule(rules, climate, season, now, grass) {
-  const today = doy(now);
-  const year = now.getUTCFullYear();
+  const { year, today } = seasonOf(now);
   const live = !!season && season.year === year;
   return rules
     .filter((r) => r.grass === 'all' || r.grass === grass)
     .map((r) => {
       const win = windowFor(r, climate, live ? season : null, { live, today });
-      return { rule: r, win, status: statusOf(win, today), year };
+      return { rule: r, win, status: statusOf(win, today, r.naText), year };
     })
     .sort((a, b) => (a.win?.start ?? 999) - (b.win?.start ?? 999));
 }

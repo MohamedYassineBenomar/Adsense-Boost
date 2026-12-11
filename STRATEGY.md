@@ -139,6 +139,19 @@ Each list of obvious brand names was written first and looked up afterwards.
 - **The cause is the data itself.** Google publishes which category pays best (1), so everyone who asks the same question gets the same answer.
 - A registered name is not proof of traffic. It shows how many people are attempting the same site.
 
+## How the dates were checked
+
+Each task follows a published university rule, with every area's own NOAA frost dates and temperatures. The rules were compared with state extension calendars:
+
+| Task | Rule used | Check against state calendars |
+|---|---|---|
+| Crabgrass preventer | Michigan State: 250–500 degree days (base 32°F) from Feb 15 | Matches Michigan, SE Pennsylvania and Georgia. In warm-winter areas the southern calendars (NC State, Clemson, UF) are 1–3 weeks earlier, so the window opens 2 weeks before 250 there (5 weeks in south Florida). |
+| Cool-season seeding | Illinois: done 45+ days before first frost; window 75–45 days before | Within about 8 days of Purdue, Minnesota, UMass, Penn State, NC State and UGA windows on average. |
+| Warm-season feeding | Texas A&M: first ~6 weeks after last frost, last 6+ weeks before first frost | Last-feeding deadline: Amarillo Sep 15 (Texas A&M: Sep 15), Austin Oct 20 (Oct 15), Dallas Oct 19 (Oct 1: the airport station's frost comes later; the window opens Sep 28). |
+| Grub control | Iowa State: Japanese beetle emergence, 1,030–2,150 degree days (base 50°F) from Jan 1 | Covers Purdue's early–mid July and UMass's mid-June–early August. Not shown where winters are too warm for the model. |
+
+The guide pages cite every source.
+
 ## Risks that remain
 
 - **Copying:** any niche chosen from public data can fill up the same way, and a soil-temperature site already covers part of this one. Speed and completeness are the defence: launch before the spring season.

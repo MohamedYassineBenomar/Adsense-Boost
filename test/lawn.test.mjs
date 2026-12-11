@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { doy, mmdd, label, gdd, cumulative, crossing, percentile, lastFrost, firstFrost, byYear } from '../src/lawn/model.mjs';
 import { summarize } from '../src/lawn/climate.mjs';
-import { windowFor, statusOf, seasonGdd, schedule } from '../src/lawn/schedule.mjs';
+import { windowFor, statusOf, seasonGdd, schedule, seasonOf } from '../src/lawn/schedule.mjs';
 import { forecastDays } from '../src/lawn/season.mjs';
 import { ics } from '../src/lawn/render-parts.mjs';
 import { cleanPlaceName, haversineKm, unzipFirst } from '../src/lawn/lib.mjs';
@@ -105,6 +105,46 @@ test('GDD windows use observed days, then the forecast, then typical days', () =
   // Observed days on or after "today" are ignored (data can arrive early in a simulation).
   const g = seasonGdd(c, season, 32, doy('02-15'), doy('02-20'));
   assert.equal(g.observedTo, doy('02-19'));
+});
+
+test('warm winters move the crabgrass window ahead of the Michigan count', () => {
+  const rule = RULES.find((r) => r.id === 'crabgrass-preventer');
+  const typicalAt = (c) => crossing(c.gdd32.p50, rule.when.from, doy(rule.when.start));
+
+  const north = summarize(syntheticRows());
+  assert.equal(windowFor(rule, north, null).early, undefined, 'a cold winter keeps the 250–500 window');
+
+  const south = summarize(syntheticRows({ meanJan: 50, meanJul: 82 }));
+  const s = windowFor(rule, south, null);
+  assert.equal(s.early, true);
+  assert.deepEqual([s.start, s.end], [typicalAt(south) - 14, typicalAt(south) + 7]);
+
+  const tropical = summarize(syntheticRows({ meanJan: 68, meanJul: 84, swing: 14 }));
+  const t = windowFor(rule, tropical, null);
+  assert.deepEqual([t.start, t.end], [typicalAt(tropical) - 35, typicalAt(tropical) - 14]);
+});
+
+test('fallbacks, limits and no-window text where a rule does not fit the climate', () => {
+  const tropical = summarize(syntheticRows({ meanJan: 68, meanJul: 84, swing: 14 }));
+  const byId = (id) => RULES.find((r) => r.id === id);
+  // No frost: the cool-season seeding rule falls back to fixed fall dates.
+  assert.deepEqual(windowFor(byId('seed-cool'), tropical, null), { start: doy('09-15'), end: doy('10-31'), basis: 'typical' });
+  // No winter: the beetle model does not apply, and the plan says why.
+  assert.equal(windowFor(byId('grub-preventive'), tropical, null), null);
+  const plan = schedule(RULES, tropical, null, new Date(Date.UTC(2027, 5, 1)), 'warm');
+  const grub = plan.find((p) => p.rule.id === 'grub-preventive');
+  assert.equal(grub.status.key, 'na');
+  assert.equal(grub.status.text, byId('grub-preventive').naText);
+  // Base-50 degree days count from Jan 1, so a warm January already has some.
+  assert.ok(tropical.gdd50.p50[doy('01-31')] > 0);
+});
+
+test('from December the schedule shows next year', () => {
+  assert.deepEqual(seasonOf(new Date(Date.UTC(2026, 10, 30))), { year: 2026, today: doy('11-30') });
+  assert.deepEqual(seasonOf(new Date(Date.UTC(2026, 11, 11))), { year: 2027, today: doy('12-11') - 365 });
+  const c = summarize(syntheticRows());
+  const plan = schedule(RULES, c, null, new Date(Date.UTC(2026, 11, 11)), 'cool');
+  assert.ok(plan.every((p) => p.year === 2027 && ['upcoming', 'na'].includes(p.status.key)));
 });
 
 test('status text counts down to the window and closes it', () => {

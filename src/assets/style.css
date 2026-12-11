@@ -157,3 +157,10 @@ th { background: var(--soft); font-weight: 600; }
 .chips span { display: inline-block; margin: 0 .5rem .5rem 0; padding: .3rem .8rem; border-radius: 999px; background: var(--soft); }
 .opennow { columns: 2 260px; padding-left: 1.1rem; }
 .method ul { padding-left: 1.1rem; }
+@media (max-width: 560px) {
+  .plan thead { display: none; }
+  .plan tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .plan th, .plan td { display: block; border: 0; padding: 0; background: none; }
+  .plan th[scope="row"] { grid-column: 1 / -1; }
+  .gdd text { font-size: 18px; }
+}

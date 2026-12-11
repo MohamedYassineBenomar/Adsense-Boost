@@ -8,7 +8,7 @@
 //   frost      typical last spring frost and first fall frost (32°F), from the station's own record
 //   normals    smoothed daily normal max/min temperatures (°F)
 //   gdd32      growing degree days, base 32°F, accumulated from Feb 15: 10th/50th/90th percentile curves
-//   gdd50      the same with base 50°F (50th percentile)
+//   gdd50      growing degree days, base 50°F, accumulated from Jan 1 (insect models count from Jan 1): 50th percentile
 // Raw station data is cached in .cache/acis/ so the summary can be recomputed without downloading again.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +22,7 @@ const OUT = path.join(ROOT, 'data', 'lawn', 'climate');
 export const FIRST_YEAR = 2001;
 export const LAST_YEAR = 2025;
 export const GDD_START = doy('02-15');
+export const GDD50_START = 0; // Jan 1
 const MIN_COMPLETE = 0.9; // a year needs 90% of its days to count
 
 async function stationRows(id) {
@@ -61,13 +62,13 @@ export function summarize(rows) {
   const falls = years.map((d) => firstFrost(d.min, doy('08-01'), 364));
   const frostYears = springs.filter((x) => x != null).length;
 
-  // GDD curves from Feb 15; missing days are filled with the normal day's GDD.
-  const curve = (d, base) => {
+  // GDD curves (base 32 from Feb 15, base 50 from Jan 1); missing days are filled with the normal day's GDD.
+  const curve = (d, base, start) => {
     const daily = d.max.map((mx, i) => gdd(mx, d.min[i], base));
-    return cumulative(daily, GDD_START, (i) => gdd(tmax[i], tmin[i], base) ?? 0);
+    return cumulative(daily, start, (i) => gdd(tmax[i], tmin[i], base) ?? 0);
   };
-  const g32 = years.map((d) => curve(d, 32));
-  const g50 = years.map((d) => curve(d, 50));
+  const g32 = years.map((d) => curve(d, 32, GDD_START));
+  const g50 = years.map((d) => curve(d, 50, GDD50_START));
 
   const frostDate = (list, p) => {
     const v = percentile(list.filter((x) => x != null), p);

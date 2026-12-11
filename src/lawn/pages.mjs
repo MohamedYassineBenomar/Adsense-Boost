@@ -5,7 +5,7 @@ import { esc, slugify, writeFile, isoDate } from '../lib/util.mjs';
 import { layout, crumbs, breadcrumbLd } from '../lib/templates.mjs';
 import { adUnit } from '../lib/ads.mjs';
 import { doy, label } from './model.mjs';
-import { schedule, seasonGdd, dateOf, windowFor } from './schedule.mjs';
+import { schedule, seasonGdd, dateOf, windowFor, seasonOf } from './schedule.mjs';
 import { ics, gddChart, rangeLabel } from './render-parts.mjs';
 import { RULES, GRASS, defaultGrass } from './rules.mjs';
 
@@ -30,6 +30,33 @@ export function loadLawn(root) {
 
 export const stateSlug = (state, names) => slugify(names[state]);
 
+/**
+ * Guide shortcode: a line `{{lawn-table rule-id [rule-id…]}}` in an article becomes a table of typical
+ * windows for the largest areas, one column per rule, linking each city to its live page.
+ */
+export function expandLawnTables(body, lawn, { count = 20 } = {}) {
+  if (!lawn || !body.includes('{{lawn-table')) return body;
+  const biggest = [...lawn.areas].sort((a, b) => b.population - a.population).slice(0, count);
+  return body.replace(/^\{\{lawn-table ([a-z0-9 -]+)\}\}$/gm, (line, ids) => {
+    const rules = ids.trim().split(/\s+/).map((id) => {
+      const r = RULES.find((x) => x.id === id);
+      if (!r) throw new Error(`lawn-table: unknown rule "${id}"`);
+      return r;
+    });
+    const head = rules.map((r) => `<th scope="col">${esc(r.grass === 'all' ? r.short : `${r.short} (${GRASS[r.grass].name.toLowerCase()})`)}</th>`).join('');
+    const rows = biggest
+      .map((a) => {
+        const cells = rules.map((r) => {
+          const w = windowFor(r, a.climate, null);
+          return `<td>${w && !w.tooWarm ? esc(rangeLabel(w)) : '—'}</td>`;
+        });
+        return `<tr><th scope="row"><a href="/${a.slug}/">${esc(a.name)}, ${esc(a.state)}</a></th>${cells.join('')}</tr>`;
+      })
+      .join('');
+    return `<div class="table-wrap"><table class="plan"><thead><tr><th scope="col">City</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  });
+}
+
 /** Everything a page needs about one area, computed once. */
 function areaModel(a, now) {
   const grass = defaultGrass(a.climate, a.state);
@@ -43,11 +70,17 @@ function scheduleTable(plan, area) {
     .map(({ rule, win, status }) => {
       const when = win ? rangeLabel(win) : '—';
       const basis = !win ? '' : win.basis === 'observed' ? 'this season' : win.basis === 'forecast' ? 'forecast' : 'typical year';
-      const note = win?.tooWarm && rule.warmNote ? `<br><small>${esc(rule.warmNote)}</small>` : '';
-      return `<tr><th scope="row"><a href="${rule.guide}">${esc(rule.title)}</a>${note}</th><td>${esc(when)}${basis ? `<br><small>${basis}</small>` : ''}</td><td><span class="${STATUS_CLASS[status.key]}">${esc(status.text)}</span></td></tr>`;
+      return `<tr><th scope="row"><a href="${rule.guide}">${esc(rule.title)}</a></th><td>${esc(when)}${basis ? `<br><small>${basis}</small>` : ''}</td><td><span class="${STATUS_CLASS[status.key]}">${esc(status.text)}</span></td></tr>`;
     })
     .join('');
   return `<div class="table-wrap"><table class="plan"><caption class="sr">Lawn care schedule for ${esc(area.name)}</caption><thead><tr><th scope="col">Task</th><th scope="col">Best window</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/** Every source the timing rules use, once each, as links. */
+function sourceLinks() {
+  const seen = new Map();
+  for (const r of RULES) for (const src of [r.source, ...(r.also || [])]) if (src && !seen.has(src.url)) seen.set(src.url, src);
+  return [...seen.values()].map((src) => `<a href="${esc(src.url)}" rel="noopener">${esc(src.name)}</a>`).join('; ');
 }
 
 function nowBox(m, now) {
@@ -56,6 +89,23 @@ function nowBox(m, now) {
   const fresh = fetched ? `Weather data updated ${esc(fetched.toUTCString().slice(5, 16))}.` : 'Typical dates from 25 years of records.';
   if (!n) return `<div class="now"><p><strong>Nothing due right now.</strong> The next season's dates appear here as soon as they are known.</p><p class="now__src">${fresh}</p></div>`;
   return `<div class="now now--${n.status.key}"><p class="now__label">${n.status.key === 'open' ? 'Right now' : 'Next up'} · ${esc(GRASS[m.grass].name)}</p><p class="now__task"><a href="${n.rule.guide}">${esc(n.rule.title)}</a>: <strong>${esc(n.status.text)}</strong></p><p class="now__src">Window ${esc(rangeLabel(n.win))} (${n.win.basis === 'typical' ? 'typical year' : n.win.basis === 'forecast' ? 'from the forecast' : 'this season'}). ${fresh}</p></div>`;
+}
+
+/** Short answers to the questions people search for, from this area's typical dates. */
+function qaBlock(m) {
+  const typicalPlan = schedule(RULES, m.climate, null, new Date(Date.UTC(2001, 0, 1)), m.grass);
+  const items = typicalPlan
+    .filter((s) => s.win && s.rule.question && !s.win.tooWarm)
+    .map(({ rule, win }) => {
+      const q = rule.question.replace('{city}', m.name);
+      const a = `In a typical year, ${rangeLabel(win)} for ${GRASS[m.grass].name.toLowerCase()} in ${m.name}. ${rule.calendarNote || ''}`;
+      return `<details><summary>${esc(q)}</summary><p>${esc(a.trim())} <a href="${rule.guide}">Why this timing</a>.</p></details>`;
+    });
+  const f = m.climate.frost;
+  if (f.lastSpring.median && f.yearsWithFrost >= m.climate.years / 2) {
+    items.push(`<details><summary>${esc(`When is the last frost in ${m.name}?`)}</summary><p>${esc(`The middle date of the last spring frost (32°F) at ${m.climate.station.name} is ${label(doy(f.lastSpring.median))}, from ${m.climate.period}. In 1 year in 10 it came after ${label(doy(f.lastSpring.late))}.`)}</p></details>`);
+  }
+  return items.length ? `<section class="faq"><h2 id="questions">Quick answers for ${esc(m.name)}</h2>${items.join('')}</section>` : '';
 }
 
 function frostBlock(c) {
@@ -76,12 +126,11 @@ function calendarLinks(cfg, m, g) {
 
 export function areaPage(ctx, m, others, now) {
   const { cfg, stateNames } = ctx;
-  const year = now.getUTCFullYear();
+  const { year, today } = seasonOf(now);
   const st = { name: stateNames[m.state], url: `/states/${stateSlug(m.state, stateNames)}/` };
   const trail = [{ name: 'Home', url: '/' }, st, { name: m.name, url: `/${m.slug}/` }];
   const c = m.climate;
   const crab = RULES.find((r) => r.id === 'crabgrass-preventer');
-  const today = doy(now);
   const crabWin = windowFor(crab, c, m.season?.year === year ? m.season : null, { today });
   const current = m.season?.year === year ? seasonGdd(c, m.season, 32, doy(crab.when.start), today) : null;
   const also = m.cities.slice(1);
@@ -100,19 +149,21 @@ ${nowBox(m, now)}
 <h2 id="schedule">Your ${year} schedule</h2>
 <div class="switch" data-grass-switch role="group" aria-label="Grass type">${Object.entries(GRASS).map(([g, info]) => `<button type="button" data-grass="${g}" aria-pressed="${g === m.grass}">${esc(info.name)}</button>`).join('')}</div>
 ${panels}
-<p class="small">Not sure which grass you have? Lawns in ${esc(stateNames[m.state])} are mostly ${esc(GRASS[m.grass].name.toLowerCase())}. See <a href="/cool-season-vs-warm-season-grass/">how to tell them apart</a>.</p>
+<p class="small">Not sure which grass you have? This page starts with ${esc(GRASS[m.grass].name.toLowerCase())}, the better fit for ${esc(m.name)}'s climate. See <a href="/cool-season-vs-warm-season-grass/">how to tell them apart</a>.</p>
 </section>
 ${adUnit(cfg, 'inArticle', ctx)}
 <section>
 <h2 id="crabgrass">Crabgrass preventer timing in ${esc(m.name)}</h2>
 <p>${crabWin && !crabWin.tooWarm ? `In a typical year the window runs <strong>${esc(rangeLabel(windowFor(crab, c, null)))}</strong>. ` : ''}${esc(crab.chartNote)}</p>
-${gddChart({ climate: c, current, from: crab.when.from, to: crab.when.to, start: crab.when.start, year, today: doy(now) })}
+${crabWin?.early ? `<p>${esc(crab.earlyNote)}</p>` : ''}
+${gddChart({ climate: c, current, from: crab.when.from, to: crab.when.to, start: crab.when.start, year, today })}
 </section>
 <section>
 <h2 id="frost">Frost dates</h2>
 ${frostBlock(c)}
 </section>
 ${adUnit(cfg, 'afterContent', ctx)}
+${qaBlock(m)}
 ${also.length ? `<section><h2 id="covers">This page also covers</h2><p class="chips">${also.map((x) => `<span>${esc(x.name)}</span>`).join('')}</p><p class="small">Cities within ${cfg.lawn?.maxKm || 40} km of the same weather station.</p></section>` : ''}
 <section class="method">
 <h2 id="method">How these dates are worked out</h2>
@@ -120,8 +171,9 @@ ${also.length ? `<section><h2 id="covers">This page also covers</h2><p class="ch
 <li><strong>Weather station:</strong> ${esc(station.name)} (NOAA station ${esc(station.id)}), ${station.km} km from ${esc(m.name)}.</li>
 <li><strong>Typical dates:</strong> daily high and low temperatures for ${esc(c.period)} (${c.years} complete years), from NOAA records served by the Regional Climate Centers' ACIS service.</li>
 <li><strong>This season:</strong> observed temperatures up to yesterday, then the National Weather Service 7-day forecast, then the typical rate for the days after that.</li>
-<li><strong>Timing rules:</strong> from university extension and turfgrass programs; each task's guide names its source.</li>
+<li><strong>Timing rules:</strong> from university extension and turfgrass programs, listed below; each task's guide explains its rule.</li>
 </ul>
+<p class="small">Sources: ${sourceLinks()}.</p>
 <p class="small">Local conditions vary: south-facing slopes and areas near pavement warm up earlier than shaded or low-lying spots. Always follow the product label.</p>
 </section>
 ${others.length ? `<section><h2>Other areas in ${esc(stateNames[m.state])}</h2><p class="chips">${others.map((o) => `<a href="/${o.slug}/">${esc(o.name)}</a>`).join('')}</p></section>` : ''}
@@ -165,6 +217,7 @@ export function statePage(ctx, state, areas, now) {
 ${crumbs(trail)}
 <h1>Lawn care timing in ${esc(name)}</h1>
 <p class="lede">Crabgrass preventer windows and frost dates for ${areas.length} ${areas.length === 1 ? 'area' : 'areas'} in ${esc(name)}, from NOAA weather records. Open your city for the full schedule, updated daily.</p>
+${stateSummary(name, areas, crab)}
 <form class="finder" data-zip-finder><label for="zip-s">Your ZIP code</label><div class="finder__row"><input id="zip-s" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215"><button type="submit">Show my dates</button></div><p class="finder__msg" data-zip-msg aria-live="polite"></p></form>
 <div class="table-wrap"><table class="plan"><thead><tr><th scope="col">Area</th><th scope="col">Crabgrass preventer (typical)</th><th scope="col">Last spring frost</th><th scope="col">First fall frost</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${adUnit(cfg, 'afterContent', ctx)}
@@ -180,6 +233,31 @@ ${adUnit(cfg, 'afterContent', ctx)}
   });
 }
 
+/** One paragraph of facts that differ from state to state: earliest and latest windows, frost spread. */
+function stateSummary(name, areas, crab) {
+  const wins = areas
+    .map((m) => ({ m, w: windowFor(crab, m.climate, null) }))
+    .filter((x) => x.w && !x.w.tooWarm)
+    .sort((a, b) => a.w.start - b.w.start);
+  const parts = [];
+  if (wins.length >= 2 && wins[wins.length - 1].w.start - wins[0].w.start >= 3) {
+    const first = wins[0];
+    const last = wins[wins.length - 1];
+    parts.push(`In a typical year the crabgrass preventer window opens first in ${first.m.name} (around ${label(first.w.start)}) and last in ${last.m.name} (around ${label(last.w.start)}), ${last.w.start - first.w.start} days apart.`);
+  } else if (wins.length) {
+    parts.push(`In a typical year the crabgrass preventer window opens around ${label(wins[0].w.start)}.`);
+  }
+  const frosts = areas.filter((m) => m.climate.frost.lastSpring.median && m.climate.frost.yearsWithFrost >= m.climate.years / 2)
+    .map((m) => ({ m, d: doy(m.climate.frost.lastSpring.median) }))
+    .sort((a, b) => a.d - b.d);
+  if (frosts.length >= 2 && frosts[frosts.length - 1].d - frosts[0].d >= 3) {
+    parts.push(`The last spring frost usually comes by ${label(frosts[0].d)} in ${frosts[0].m.name} but not until ${label(frosts[frosts.length - 1].d)} in ${frosts[frosts.length - 1].m.name}.`);
+  }
+  const warm = areas.filter((m) => defaultGrass(m.climate) === 'warm').length;
+  parts.push(warm === areas.length ? `Lawns across ${name} are mostly warm-season grass.` : warm === 0 ? `Lawns across ${name} are mostly cool-season grass.` : `${name} spans both: ${warm} of these areas are mostly warm-season grass, the rest cool-season.`);
+  return `<p>${esc(parts.join(' '))} That spread is why one calendar for the whole state gets the timing wrong.</p>`;
+}
+
 /** Home page body for the lawn site: ZIP finder, what is open now, states. */
 export function lawnHome(ctx, models, now) {
   const { cfg, stateNames } = ctx;
@@ -192,7 +270,7 @@ export function lawnHome(ctx, models, now) {
   const guides = ctx.articles.slice(0, 12);
   const main = `<section class="hero"><h1>${esc(site.headline)}</h1><p class="lede">${esc(site.intro)}</p>
 <form class="finder finder--big" data-zip-finder><label for="zip">Your ZIP code</label><div class="finder__row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215" required><button type="submit">Show my dates</button></div><button type="button" class="linkish" data-geo>Use my location</button><p class="finder__msg" data-zip-msg aria-live="polite"></p></form></section>
-${open.length ? `<section><h2>Open now (${esc(now.toUTCString().slice(5, 16))})</h2><ul class="opennow">${open.map(({ m, s }) => `<li><a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>: ${esc(s.rule.short)}</li>`).join('')}</ul></section>` : ''}
+${open.length ? `<section><h2>Open now (${esc(now.toUTCString().slice(5, 16))})</h2><ul class="opennow">${open.map(({ m, s }) => `<li><a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>: ${esc(s.rule.short)}</li>`).join('')}</ul><p><a href="/this-week/">Everything open this week, by task →</a></p></section>` : '<section><p><a href="/this-week/">This week in lawn care →</a></p></section>'}
 ${adUnit(cfg, 'listing', ctx)}
 <section><h2>Browse by state</h2><p class="chips">${states.map((s) => `<a href="/states/${stateSlug(s, stateNames)}/">${esc(stateNames[s])}</a>`).join('')}</p></section>
 ${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) => `<li class="card"><a href="${a.url}"><strong>${esc(a.title)}</strong><span>${esc(a.description)}</span></a></li>`).join('')}</ul></section>` : ''}`;
@@ -211,6 +289,45 @@ ${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) =>
         { '@type': 'Organization', name: site.name, url: site.url + '/' },
       ],
     },
+  });
+}
+
+/** Nationwide view: for each task, the areas where its window is open now or opens within 7 days. */
+export function weekPage(ctx, models, now) {
+  const { cfg } = ctx;
+  const day = now.toUTCString().slice(0, 16);
+  const groups = new Map();
+  for (const m of models) {
+    for (const s of m.plans[m.grass]) {
+      if (!s.win || s.win.tooWarm) continue;
+      const soon = s.status.key === 'upcoming' && s.status.days <= 7;
+      if (s.status.key !== 'open' && !soon) continue;
+      const key = s.rule.short;
+      if (!groups.has(key)) groups.set(key, { rule: s.rule, open: [], soon: [] });
+      groups.get(key)[soon ? 'soon' : 'open'].push({ m, s });
+    }
+  }
+  const link = ({ m, s }) => `<a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>${s.status.key === 'upcoming' ? ` <small>(in ${s.status.days} d)</small>` : ''}`;
+  const sections = [...groups.values()]
+    .sort((a, b) => b.open.length + b.soon.length - (a.open.length + a.soon.length))
+    .map((g) => `<section><h2>${esc(g.rule.short)}</h2>
+${g.open.length ? `<p><strong>Open now in ${g.open.length} ${g.open.length === 1 ? 'area' : 'areas'}:</strong> ${g.open.map(link).join(', ')}.</p>` : ''}
+${g.soon.length ? `<p><strong>Opens within 7 days in ${g.soon.length}:</strong> ${g.soon.map(link).join(', ')}.</p>` : ''}
+<p class="small"><a href="${g.rule.guide}">How ${esc(g.rule.short.toLowerCase())} timing works</a></p></section>`)
+    .join('\n');
+  const main = `<article class="article">
+${crumbs([{ name: 'Home', url: '/' }, { name: 'This week', url: '/this-week/' }])}
+<h1>This week in lawn care</h1>
+<p class="lede">Lawn jobs whose window is open now or opens in the next 7 days, across ${models.length} US areas, for each area's main grass type. Updated ${esc(day)} from NOAA data and the National Weather Service forecast.</p>
+${sections || '<p>No lawn windows are open anywhere right now: most lawns are dormant. The spring windows start opening in the South in February.</p>'}
+${adUnit(cfg, 'afterContent', ctx)}
+</article>`;
+  return layout(ctx, {
+    path: '/this-week/',
+    title: 'This Week in Lawn Care: What to Do Now, by City',
+    description: `Lawn care tasks open now or opening this week in ${models.length} US areas: crabgrass preventer, fertilizer, grass seed, grub control. Updated daily.`,
+    main,
+    sidebar: false,
   });
 }
 
@@ -249,6 +366,9 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
     out(url, statePage(ctx, state, list.sort((a, b) => b.population - a.population), now));
     entries.push({ path: url, lastmod: generated });
   }
+
+  out('/this-week/', weekPage(ctx, models, now));
+  entries.push({ path: '/this-week/', lastmod: now });
 
   // ZIP finder data: /zip/<first 3 digits>.json -> { zip: [slug, km] }, and /zip/areas.json for geolocation.
   const shards = {};

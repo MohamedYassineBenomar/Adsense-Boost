@@ -9,7 +9,21 @@ A fast, SEO-ready static site built to **get approved for Google AdSense and ear
 - **`npm run audit`**: an AdSense readiness check that tells you exactly what will get you rejected before you apply.
 - **`npm run plan`**: how much traffic and content your income goal needs, based on Google's published estimates.
 
-It ships as a working example: **MoneyMath**, a personal-finance calculator site with two interactive calculators, a guide and all the required pages. Swap in your own niche and content.
+## The site: LawnWindow
+
+The repository is set up as **LawnWindow**: lawn care dates for every US city. For each area it shows when to put down crabgrass preventer, fertilize, seed, aerate and treat for grubs, for cool-season or warm-season grass, with a live status ("opens in 6 days"), frost dates, a growing-degree-day chart and a calendar feed people can subscribe to. Why this niche: see [STRATEGY.md](STRATEGY.md).
+
+| Data step | Command | How often | Output |
+|---|---|---|---|
+| Cities, NOAA stations, ZIP finder, forecast URLs | `npm run lawn:prepare` | Once a year | `data/lawn/areas.json`, `data/lawn/zips.json` (committed) |
+| 25 years of daily temperatures per station: frost dates, normals, GDD curves | `npm run lawn:climate` | Once a year, in January | `data/lawn/climate/*.json` (committed) |
+| This season's observed temperatures and the 7-day forecast | `npm run lawn:season` | Every day, before the build | `data/lawn/season/*.json` (not committed) |
+
+Sources: US Census (cities, ZIP areas), NOAA station records through the Regional Climate Centers' ACIS service, and the National Weather Service API. All are public and free to reuse. Timing rules are in `src/lawn/rules.mjs`, each with its source.
+
+**Deploy (Cloudflare Pages):** build command `npm run build:live`, output directory `dist`, Node 22. Then create a deploy hook in Cloudflare Pages and save its URL as the GitHub secret `CF_PAGES_DEPLOY_HOOK`; `.github/workflows/daily-rebuild.yml` triggers a fresh build every morning.
+
+The generic starter (a finance calculator example) lives on in `test/fixtures/` and is what the build tests use.
 
 ## Quick start
 
@@ -20,9 +34,9 @@ npm run dev        # http://localhost:4321 with drafts and dashed boxes showing 
 
 Then:
 
-1. Edit **`site.config.json`** (site name, your domain, contact email, author).
+1. Edit **`site.config.json`**: your domain, contact email and author.
 2. Rewrite **`content/pages/about.md`** with your real story.
-3. Write articles: `npm run new -- "How to pay off a car loan early" --category Loans`
+3. `npm run lawn:season && npm run dev` to see today's live dates.
 4. `npm run audit` until it says **READY TO APPLY**, then deploy and apply (see PLAYBOOK.md).
 
 ## Commands
