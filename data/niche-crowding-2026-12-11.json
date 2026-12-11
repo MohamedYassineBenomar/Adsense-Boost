@@ -1272,6 +1272,723 @@
           "registered": "2003-05-31"
         }
       ]
+    },
+    "garden": {
+      "label": "Frost dates and planting calendars",
+      "totals": {
+        "names": 24,
+        "registered": 21,
+        "free": 3,
+        "registeredLast12Months": 5,
+        "liveSites": 9,
+        "withAdSenseCode": 3
+      },
+      "rows": [
+        {
+          "name": "frostdates",
+          "status": "registered",
+          "registered": "2025-07-09",
+          "live": true,
+          "title": "FrostDates.com",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 1286
+        },
+        {
+          "name": "frostdate",
+          "status": "registered",
+          "registered": "2016-03-04",
+          "live": true,
+          "title": "When to plant seeds",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 1
+        },
+        {
+          "name": "lastfrostdate",
+          "status": "registered",
+          "registered": "2026-10-24",
+          "live": true,
+          "title": "Last Frost Date: frost dates and planting calendar by ZIP code",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 336
+        },
+        {
+          "name": "firstfrostdate",
+          "status": "registered",
+          "registered": "2026-03-06",
+          "live": true,
+          "title": "Frost Date Calculator - Find Frost Dates by City &amp; State",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "frostdatefinder",
+          "status": "registered",
+          "registered": "2026-09-14",
+          "live": true,
+          "title": "Frost Dates by ZIP Code — First &amp; Last Frost, Planting Calendar | Frost Date Finder",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 5120
+        },
+        {
+          "name": "plantingcalendar",
+          "status": "registered",
+          "registered": "2008-11-20",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "myplantingcalendar",
+          "status": "registered",
+          "registered": "2026-09-12",
+          "live": true,
+          "title": "My Planting Calendar - Free personalised vegetable planting calendar",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 2686
+        },
+        {
+          "name": "plantingdates",
+          "status": "registered",
+          "registered": "2011-09-25",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "whentoplant",
+          "status": "registered",
+          "registered": "2005-12-02",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "whentoplantit",
+          "status": "registered",
+          "registered": "2021-02-18",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "gardenzone",
+          "status": "registered",
+          "registered": "1996-04-08",
+          "live": true,
+          "title": "Garden Zone | Premium Outdoor Play Equipment UK",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 1444
+        },
+        {
+          "name": "mygardenzone",
+          "status": "registered",
+          "registered": "2020-09-15",
+          "live": true,
+          "title": "My Garden Zone - Inspirational Ideas for Your Garden and Home",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 2
+        },
+        {
+          "name": "zonegardener",
+          "status": "free"
+        },
+        {
+          "name": "plantbyzip",
+          "status": "registered",
+          "registered": "2026-05-23",
+          "live": true,
+          "title": "Plant by ZIP | ZIP-Based Plant Matcher and Gardening Guide",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 954
+        },
+        {
+          "name": "gardencalendar",
+          "status": "registered",
+          "registered": "1997-09-30",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "sowingcalendar",
+          "status": "registered",
+          "registered": "2020-08-19",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "seedstartingcalendar",
+          "status": "registered",
+          "registered": "2025-11-17",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "seedcalendar",
+          "status": "registered",
+          "registered": "2005-10-31",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "frostfreedate",
+          "status": "free"
+        },
+        {
+          "name": "plantingschedule",
+          "status": "registered",
+          "registered": "2013-10-14",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "growcalendar",
+          "status": "registered",
+          "registered": "2022-06-23",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "gardentiming",
+          "status": "registered",
+          "registered": "2022-03-05",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "plantwhen",
+          "status": "registered",
+          "registered": "2020-04-01",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "frostcalc",
+          "status": "free"
+        }
+      ]
+    },
+    "pool": {
+      "label": "Pool chemistry calculators",
+      "totals": {
+        "names": 22,
+        "registered": 15,
+        "free": 7,
+        "registeredLast12Months": 8,
+        "liveSites": 9,
+        "withAdSenseCode": 3
+      },
+      "rows": [
+        {
+          "name": "poolmathcalc",
+          "status": "free"
+        },
+        {
+          "name": "poolchemcalc",
+          "status": "registered",
+          "registered": "2026-02-07",
+          "live": true,
+          "title": "Pool Chem Calc - Professional Pool Chemistry Management",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 8
+        },
+        {
+          "name": "poolchemistry",
+          "status": "registered",
+          "registered": "2026-05-02",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "poolcalc",
+          "status": "registered",
+          "registered": "2014-06-12",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "poolchemicalcalculator",
+          "status": "registered",
+          "registered": "2016-10-20",
+          "live": true,
+          "title": "Pool Chemical Calculator",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 26
+        },
+        {
+          "name": "poolbalance",
+          "status": "registered",
+          "registered": "2022-12-01",
+          "live": false,
+          "http": 403
+        },
+        {
+          "name": "balancemypool",
+          "status": "registered",
+          "registered": "2025-11-27",
+          "live": true,
+          "title": "Pool Chemical Calculator - Free Chlorine, pH &amp; Water Balance Tools",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 21
+        },
+        {
+          "name": "poolwatercalc",
+          "status": "registered",
+          "registered": "2017-06-01",
+          "live": true,
+          "title": "Pool Water Calculator | Ingenio Productions",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "chlorinecalc",
+          "status": "free"
+        },
+        {
+          "name": "chlorinecalculator",
+          "status": "free"
+        },
+        {
+          "name": "saltpoolcalc",
+          "status": "registered",
+          "registered": "2026-08-12",
+          "live": true,
+          "title": "Pool Salt &amp; Chemical Shock Calculator: Gallons, Salt Bags &amp; Shock Dosing",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "poolsaltcalc",
+          "status": "registered",
+          "registered": "2026-06-16",
+          "live": true,
+          "title": "Pool Salt Calculator — How Many Pounds of Salt to Add | Pool Salt &amp; Chemistry Calculator",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "spachemcalc",
+          "status": "free"
+        },
+        {
+          "name": "hottubcalc",
+          "status": "registered",
+          "registered": "2026-06-13",
+          "live": true,
+          "title": "HotTubCalc: Hot Tub Water Care Made Simple",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 1
+        },
+        {
+          "name": "hottubchemistry",
+          "status": "free"
+        },
+        {
+          "name": "poolcalcs",
+          "status": "registered",
+          "registered": "2016-10-19",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "poolchemtool",
+          "status": "free"
+        },
+        {
+          "name": "mypoolchem",
+          "status": "free"
+        },
+        {
+          "name": "poolfixer",
+          "status": "registered",
+          "registered": "2006-04-18",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "pooldose",
+          "status": "registered",
+          "registered": "2026-03-09",
+          "live": true,
+          "title": "Free Pool Chemical Calculator — Chlorine, pH &amp; Alkalinity | PoolDose",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 2
+        },
+        {
+          "name": "poolchemistrycalculator",
+          "status": "registered",
+          "registered": "2026-04-11",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "poolcarecalc",
+          "status": "registered",
+          "registered": "2026-08-24",
+          "live": true,
+          "title": "PoolCareCalc: Pool &amp; Spa Care Calculators",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 25
+        }
+      ]
+    },
+    "lawn": {
+      "label": "Lawn timing",
+      "totals": {
+        "names": 20,
+        "registered": 16,
+        "free": 4,
+        "registeredLast12Months": 4,
+        "liveSites": 4,
+        "withAdSenseCode": 0
+      },
+      "rows": [
+        {
+          "name": "lawncalendar",
+          "status": "registered",
+          "registered": "2025-05-19",
+          "live": false,
+          "title": "Coming Soon",
+          "adsense": false,
+          "parked": true,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "lawncarecalendar",
+          "status": "registered",
+          "registered": "2013-11-12",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "lawntiming",
+          "status": "free"
+        },
+        {
+          "name": "soiltemp",
+          "status": "registered",
+          "registered": "2020-07-30",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "soiltemps",
+          "status": "registered",
+          "registered": "2025-10-23",
+          "live": false,
+          "http": 429
+        },
+        {
+          "name": "soiltemperaturemap",
+          "status": "registered",
+          "registered": "2026-11-11",
+          "live": true,
+          "title": "Soil Temperature Map: Current Soil Temps Across the U.S.",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 6
+        },
+        {
+          "name": "lawnschedule",
+          "status": "registered",
+          "registered": "2012-03-10",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "mylawnplan",
+          "status": "registered",
+          "registered": "2020-11-19",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "lawnplan",
+          "status": "registered",
+          "registered": "2026-02-27",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "grassseedcalc",
+          "status": "free"
+        },
+        {
+          "name": "lawnfertcalc",
+          "status": "free"
+        },
+        {
+          "name": "fertilizercalc",
+          "status": "registered",
+          "registered": "2025-01-14",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "lawncalc",
+          "status": "registered",
+          "registered": "2013-02-02",
+          "live": true,
+          "title": "LawnCalc",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "lawncalcs",
+          "status": "registered",
+          "registered": "2026-09-30",
+          "live": true,
+          "title": "One moment, please...",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 176
+        },
+        {
+          "name": "turfcalendar",
+          "status": "registered",
+          "registered": "2026-06-06",
+          "live": true,
+          "title": "TurfCalendar — Personalized Lawn Care for Texas Homeowners",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "lawnzone",
+          "status": "registered",
+          "registered": "2004-05-28",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "seedmylawn",
+          "status": "registered",
+          "registered": "2007-02-10",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "overseedcalc",
+          "status": "free"
+        },
+        {
+          "name": "lawnmath",
+          "status": "registered",
+          "registered": "2023-12-14",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "yardcalendar",
+          "status": "registered",
+          "registered": "2024-06-24",
+          "live": false,
+          "http": 403
+        }
+      ]
+    },
+    "spain": {
+      "label": "Spanish salary and tax calculators (.com)",
+      "totals": {
+        "names": 22,
+        "registered": 19,
+        "free": 3,
+        "registeredLast12Months": 9,
+        "liveSites": 10,
+        "withAdSenseCode": 4
+      },
+      "rows": [
+        {
+          "name": "calculasueldo",
+          "status": "registered",
+          "registered": "2008-04-10",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculadorasueldo",
+          "status": "registered",
+          "registered": "2025-12-09",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "sueldoneto",
+          "status": "registered",
+          "registered": "2024-07-22",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "misueldoneto",
+          "status": "registered",
+          "registered": "2023-03-25",
+          "live": true,
+          "title": "Site en construction",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "calcularsueldoneto",
+          "status": "registered",
+          "registered": "2026-08-02",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculadoranomina",
+          "status": "registered",
+          "registered": "2025-09-30",
+          "live": true,
+          "title": "TALAS789 | Panduan Blox Fruit Values dan Strategi Trading",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "calculanomina",
+          "status": "registered",
+          "registered": "2026-02-21",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "nominaneta",
+          "status": "registered",
+          "registered": "2026-12-10",
+          "live": true,
+          "title": "Calculadora de Sueldo Neto 2027 🧮 Salario bruto a neto con IRPF | España",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 8
+        },
+        {
+          "name": "calculadoraparo",
+          "status": "registered",
+          "registered": "2026-09-05",
+          "live": true,
+          "title": "Calculadora del Paro 2026: ¿Cuánto voy a cobrar de desempleo?",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "calculaparo",
+          "status": "registered",
+          "registered": "2026-04-27",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calcularparo",
+          "status": "registered",
+          "registered": "2008-02-28",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculadorafiniquito",
+          "status": "registered",
+          "registered": "2024-06-19",
+          "live": true,
+          "title": "Dónde Apostar a Tenis en España - Top 5 Plataformas",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 3
+        },
+        {
+          "name": "calculafiniquito",
+          "status": "registered",
+          "registered": "2026-02-08",
+          "live": true,
+          "title": "Calculadora de finiquito online en España -",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 2
+        },
+        {
+          "name": "calculadoraautonomos",
+          "status": "registered",
+          "registered": "2026-10-21",
+          "live": true,
+          "title": "Calculadora IVA e IRPF para autónomos 2026 | Factura Clara",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 10
+        },
+        {
+          "name": "cuotaautonomos",
+          "status": "registered",
+          "registered": "2026-08-28",
+          "live": true,
+          "title": "CuotaAutónomos.com · el estudio de datos del autónomo",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 68
+        },
+        {
+          "name": "calculadorairpf",
+          "status": "registered",
+          "registered": "2018-07-18",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculairpf",
+          "status": "registered",
+          "registered": "2026-10-17",
+          "live": true,
+          "title": "Calculadora IRPF 2026 | Cuenta Clara",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 6
+        },
+        {
+          "name": "calcularirpf",
+          "status": "free"
+        },
+        {
+          "name": "netoybruto",
+          "status": "free"
+        },
+        {
+          "name": "brutoaneto",
+          "status": "registered",
+          "registered": "2025-03-16",
+          "live": true,
+          "title": "Calculadora Salario Bruto a Neto - España 2025",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "salarioneto",
+          "status": "registered",
+          "registered": "2025-02-09",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculadorapension",
+          "status": "free"
+        }
+      ]
     }
-  }
+  },
+  "note": "Groups en/es/fr/de/control: first run. Groups garden/pool/lawn/spain: second run the same day, after the calculator result, to compare candidate niches."
 }

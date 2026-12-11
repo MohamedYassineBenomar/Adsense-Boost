@@ -1,0 +1,27 @@
+# Rebuilds the live site every morning so each city page shows yesterday's temperatures
+# and the latest National Weather Service forecast.
+#
+# Setup (once): in Cloudflare Pages → your project → Settings → Builds → Deploy hooks, create a hook
+# for the production branch and copy its URL. In GitHub → this repository → Settings → Secrets and
+# variables → Actions, add it as a secret named CF_PAGES_DEPLOY_HOOK.
+# The Cloudflare build command must be `npm run build:live` (output directory: dist).
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '23 10 * * *' # 10:23 UTC: after NOAA's daily data for the US has arrived
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_PAGES_DEPLOY_HOOK is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Build triggered"

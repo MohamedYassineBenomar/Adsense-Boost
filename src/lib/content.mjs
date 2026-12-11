@@ -3,7 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { listFiles, slugify, toDate, countWords, interpolate } from './util.mjs';
 
-const RESERVED = new Set(['category', 'assets', 'feed.xml', 'sitemap.xml', 'robots.txt', 'ads.txt', '404']);
+const RESERVED = new Set(['category', 'assets', 'feed.xml', 'sitemap.xml', 'robots.txt', 'ads.txt', '404', 'states', 'zip']);
 
 function readDoc(file, vars) {
   const { data, content } = matter(fs.readFileSync(file, 'utf8'));

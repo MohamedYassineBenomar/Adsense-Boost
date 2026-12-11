@@ -1,6 +1,6 @@
 ---
 title: Terms of Use
-description: The terms that apply when you use {{site.name}} and its calculators.
+description: The terms that apply when you use {{site.name}}.
 ---
 
 _Last updated: {{today}}_
@@ -9,15 +9,15 @@ By using {{site.url}} ("the site"), you agree to these terms. If you don't agree
 
 ## Use of the site
 
-You may use the site and its calculators for your own personal, non-commercial purposes. You may not copy or republish our content in bulk, scrape the site, interfere with its operation, or use it for anything unlawful.
+You may use the site and its calendar feeds for your own personal, non-commercial purposes. You may not copy or republish our content in bulk, scrape the site, interfere with its operation, or use it for anything unlawful.
 
 ## No professional advice
 
-Everything on {{site.name}}, including calculator results, is general information for educational purposes. It is not financial, tax, legal or investment advice, and it doesn't take your personal circumstances into account. See our [disclaimer](/disclaimer/).
+Everything on {{site.name}} is general information. Dates are estimates for an area, not for your lawn, and they don't replace product labels or local regulations. See our [disclaimer](/disclaimer/).
 
 ## Accuracy
 
-We work hard to keep our content and calculations accurate, but we can't guarantee that everything is complete, current or error-free. Calculator results are estimates based on the numbers you enter and the assumptions explained on each page.
+We work hard to keep our dates and guides accurate, but we can't guarantee that everything is complete, current or error-free. Weather data and forecasts come from public sources and can change or contain errors.
 
 ## Intellectual property
 

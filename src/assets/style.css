@@ -106,3 +106,54 @@ th { background: var(--soft); font-weight: 600; }
 .site-footer__in { max-width: var(--max); margin: auto; padding: 1.5rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 .site-footer a { color: var(--muted); }
+
+/* Lawn timing site */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.small, small { font-size: .85rem; color: var(--muted); }
+.finder { margin: 1.25rem 0; max-width: 520px; }
+.finder label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.finder__row { display: flex; gap: .5rem; }
+.finder input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: .65rem .8rem; border: 2px solid var(--line); border-radius: var(--radius); }
+.finder input:focus { border-color: var(--accent); outline: none; }
+.finder button[type="submit"], .btn { font: inherit; font-weight: 600; padding: .65rem 1.1rem; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn--ghost { background: var(--accent-soft); color: var(--accent); }
+.finder--big input, .finder--big button[type="submit"] { font-size: 1.2rem; padding: .8rem 1.1rem; }
+.finder__msg { min-height: 1.4em; margin: .4rem 0 0; color: var(--muted); }
+.linkish { background: none; border: 0; padding: .4rem 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.now { border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.25rem 0; background: var(--soft); }
+.now--open { border-color: var(--accent); background: var(--accent-soft); }
+.now__label { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.now__task { margin: .25rem 0; font-size: 1.25rem; }
+.now__src { margin: 0; font-size: .85rem; color: var(--muted); }
+.switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: .25rem 0 .75rem; }
+.switch button { font: inherit; border: 0; background: none; padding: .4rem .9rem; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.plan { width: 100%; border-collapse: collapse; }
+.plan th, .plan td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.plan thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.st { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .85rem; white-space: nowrap; }
+.st--open { background: var(--accent); color: #fff; }
+.st--soon { background: #fff4d6; color: #7a5500; }
+.st--done, .st--na { background: var(--soft); color: var(--muted); }
+.cal { margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.gdd { margin: 1rem 0; }
+.gdd svg { width: 100%; height: auto; display: block; }
+.gdd__window { fill: var(--accent-soft); }
+.gdd__band { fill: #8892a6; opacity: .18; }
+.gdd__typ { fill: none; stroke: #8892a6; stroke-width: 1.5; }
+.gdd__now { fill: none; stroke: var(--accent); stroke-width: 3; }
+.gdd__fc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 5 4; }
+.gdd__today { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 2 3; }
+.gdd__grid { stroke: var(--line); stroke-width: 1; }
+.gdd text { font-size: 11px; fill: var(--muted); }
+.gdd__y { text-anchor: end; }
+.gdd__x { text-anchor: start; }
+.gdd figcaption { font-size: .85rem; color: var(--muted); }
+.frost { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.frost > div { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; }
+.frost__k { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.frost__v { margin: .2rem 0; font-size: 1.6rem; font-weight: 700; }
+.frost__n { margin: 0; font-size: .85rem; color: var(--muted); }
+.chips span { display: inline-block; margin: 0 .5rem .5rem 0; padding: .3rem .8rem; border-radius: 999px; background: var(--soft); }
+.opennow { columns: 2 260px; padding-left: 1.1rem; }
+.method ul { padding-left: 1.1rem; }

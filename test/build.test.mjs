@@ -13,12 +13,14 @@ const NOW = new Date('2026-12-11T12:00:00Z');
 const temps = [];
 after(() => temps.forEach((d) => fs.rmSync(d, { recursive: true, force: true })));
 
-/** A copy of the repo with a fully configured site.config.json, in a temp dir. */
+/** The starter site (code + example content) with a fully configured site.config.json, in a temp dir. */
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'adsense-boost-'));
   temps.push(root);
-  for (const dir of ['src', 'content', 'public']) fs.cpSync(path.join(REPO, dir), path.join(root, dir), { recursive: true });
-  const cfg = JSON.parse(fs.readFileSync(path.join(REPO, 'site.config.json'), 'utf8'));
+  // The generic starter (finance example content), independent of the site's own content and data.
+  for (const dir of ['src', 'public']) fs.cpSync(path.join(REPO, dir), path.join(root, dir), { recursive: true });
+  fs.cpSync(path.join(REPO, 'test', 'fixtures', 'starter-content'), path.join(root, 'content'), { recursive: true });
+  const cfg = JSON.parse(fs.readFileSync(path.join(REPO, 'test', 'fixtures', 'starter-site.config.json'), 'utf8'));
   cfg.site.url = 'https://www.mysite.com/';
   cfg.site.contactEmail = 'me@mysite.com';
   cfg.adsense.client = 'ca-pub-1234567890123456';

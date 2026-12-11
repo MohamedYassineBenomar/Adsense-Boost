@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: How to contact {{site.name}} with questions, corrections or partnership requests.
+description: How to contact {{site.name}} with questions, corrections or requests for new areas.
 ---
 
 We read every message. The fastest way to reach us is by email:
@@ -11,8 +11,8 @@ We usually reply within two business days.
 
 ## What to include
 
-- **Found an error?** Send the page address and what looks wrong. We fix confirmed errors quickly and note the update date on the page.
-- **Idea for a calculator or guide?** Tell us the question you were trying to answer.
+- **A date looks wrong for your area?** Send the page address and what you saw in your lawn. Local reports help us check the rules.
+- **Your town isn't covered?** Tell us your ZIP code.
 - **Business enquiries:** include your company name and what you're proposing.
 
-We can't give personal financial advice or review your individual situation. For that, please speak to a qualified professional.
+We can't diagnose individual lawn problems. Your county's university extension office offers soil tests and local advice.

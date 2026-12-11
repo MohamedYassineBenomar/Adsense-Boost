@@ -1,0 +1,124 @@
+// Turns timing rules + an area's climate + this season's data into dated windows with a status.
+import { cumulative, crossing, doy, gdd, label, mmdd } from './model.mjs';
+
+const DAY = 86400000;
+
+/** UTC Date for a day-of-year in a given year. */
+export function dateOf(year, d) {
+  const [m, day] = mmdd(d).split('-').map(Number);
+  return new Date(Date.UTC(year, m - 1, day));
+}
+
+/**
+ * GDD series for this season: observed days, then forecast days, then typical (median) daily increments.
+ * Returns { series: [365], observedTo, forecastTo } where the indexes are days of year.
+ */
+export function seasonGdd(climate, season, base, start, today = 364) {
+  const curve = base === 32 ? climate.gdd32.p50 : climate.gdd50.p50;
+  const typical = (i) => (i > 0 ? Math.max(0, (curve[i] ?? 0) - (curve[i - 1] ?? 0)) : 0);
+  const daily = new Array(365).fill(null);
+  let observedTo = -1;
+  let forecastTo = -1;
+  if (season) {
+    for (const [date, mx, mn] of season.observed || []) {
+      if (date.endsWith('-02-29')) continue;
+      const v = gdd(mx, mn, base);
+      if (v == null) continue;
+      const i = doy(date);
+      if (i >= today) continue; // only days before today count as observed
+      daily[i] = v;
+      observedTo = Math.max(observedTo, i);
+    }
+    for (const f of season.forecast || []) {
+      if (!f.date.startsWith(String(season.year)) || f.date.endsWith('-02-29')) continue;
+      const i = doy(f.date);
+      if (i <= observedTo || i < today) continue;
+      daily[i] = gdd(f.max, f.min, base);
+      forecastTo = Math.max(forecastTo, i);
+    }
+  }
+  // Missing observed days are filled with the typical increment; days after the data use it too.
+  const series = cumulative(daily, start, typical);
+  return { series, observedTo, forecastTo: Math.max(forecastTo, observedTo) };
+}
+
+/** First day of year on which a smoothed normal series crosses `value` going up (spring) or down (fall). */
+export function normalCrossing(values, value, direction, from = 0, to = 364) {
+  for (let i = Math.max(from, 1); i <= to; i++) {
+    if (direction === 'up' && values[i - 1] < value && values[i] >= value) return i;
+    if (direction === 'down' && values[i - 1] > value && values[i] <= value) return i;
+  }
+  return null;
+}
+
+/**
+ * Window for one rule, in days of year, with how it was found:
+ *   basis: 'observed' (already happened this season), 'forecast', or 'typical' (from 25 years of records).
+ * Returns null when the rule does not apply to this climate (e.g. a frost rule where frost is rare).
+ */
+export function windowFor(rule, climate, season, { live = true, today = 364 } = {}) {
+  const w = rule.when;
+  if (w.type === 'gdd') {
+    const start = doy(w.start);
+    const { series, observedTo, forecastTo } = seasonGdd(climate, live ? season : null, w.base, start, today);
+    const a = crossing(series, w.from, start);
+    const b = crossing(series, w.to, start);
+    if (a == null) return null;
+    const basisOf = (i) => (i == null ? 'typical' : i <= observedTo ? 'observed' : i <= forecastTo ? 'forecast' : 'typical');
+    // A window that opens on the very first counting day means the threshold is usually met earlier
+    // than the model's start: the model does not fit this climate.
+    if (a <= start + 1) return { start: a, end: b ?? 364, basis: basisOf(a), endBasis: basisOf(b), tooWarm: true };
+    return { start: a, end: b ?? Math.min(364, a + 21), basis: basisOf(a), endBasis: basisOf(b) };
+  }
+  if (w.type === 'frost') {
+    const f = climate.frost;
+    const anchor = w.anchor === 'lastSpring' ? f.lastSpring.median : f.firstFall.median;
+    if (!anchor || f.yearsWithFrost < climate.years / 2) return null;
+    const base = doy(anchor);
+    return { start: clampDay(base + w.fromDays), end: clampDay(base + w.toDays), basis: 'typical' };
+  }
+  if (w.type === 'normal') {
+    const { tmax, tmin } = climate.normals;
+    const series = w.measure === 'max' ? tmax : w.measure === 'min' ? tmin : tmax.map((mx, i) => (mx + tmin[i]) / 2);
+    const from = normalCrossing(series, w.from, w.direction || 'up');
+    if (from == null) return null;
+    let end = w.to != null ? normalCrossing(series, w.to, w.direction || 'up', from) : null;
+    if (end == null) end = from + (w.days || 30);
+    return { start: from, end: clampDay(end), basis: 'typical' };
+  }
+  if (w.type === 'fixed') return { start: doy(w.from), end: doy(w.to), basis: 'typical' };
+  throw new Error(`unknown rule type ${w.type}`);
+}
+
+const clampDay = (d) => Math.max(0, Math.min(364, Math.round(d)));
+
+/** Status of a window relative to today's day of year. */
+export function statusOf(win, today) {
+  if (!win) return { key: 'na', text: 'Not usually needed here' };
+  if (today < win.start) {
+    const days = win.start - today;
+    return { key: 'upcoming', days, text: days <= 14 ? `Opens in ${days} day${days === 1 ? '' : 's'}` : `Opens around ${label(win.start)}` };
+  }
+  if (today <= win.end) {
+    const left = win.end - today;
+    return { key: 'open', days: left, text: left <= 7 ? `Open now, closes in ${left} day${left === 1 ? '' : 's'}` : 'Open now' };
+  }
+  return { key: 'passed', text: 'Done for this year' };
+}
+
+/** All rules for one area and grass type, for the season containing `now`. */
+export function schedule(rules, climate, season, now, grass) {
+  const today = doy(now);
+  const year = now.getUTCFullYear();
+  const live = !!season && season.year === year;
+  return rules
+    .filter((r) => r.grass === 'all' || r.grass === grass)
+    .map((r) => {
+      const win = windowFor(r, climate, live ? season : null, { live, today });
+      return { rule: r, win, status: statusOf(win, today), year };
+    })
+    .sort((a, b) => (a.win?.start ?? 999) - (b.win?.start ?? 999));
+}
+
+/** Days between two dates (b - a), whole days. */
+export const daysBetween = (a, b) => Math.round((b - a) / DAY);

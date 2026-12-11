@@ -13,7 +13,11 @@ This privacy policy explains what information {{site.name}} ("we", "us") collect
 
 **Information collected automatically.** Like most websites, our hosting provider and the services described below automatically receive standard technical information when you visit: your IP address, browser type, device type, referring page, the pages you view and the time of your visit.
 
-**Calculator inputs.** Numbers you enter into our calculators are processed in your browser. We don't store or receive them.
+**ZIP codes and location.** When you enter a ZIP code, your browser downloads a small lookup file that covers ZIP codes sharing its first three digits; the full ZIP code is not sent to us. If you choose "Use my location", your browser compares your position with our list of areas on your device and does not send your position to us.
+
+**Your grass type.** If you switch between cool-season and warm-season grass, your choice is saved in your browser's local storage so the page remembers it. It never leaves your device.
+
+**Calendar subscriptions.** If you subscribe to a calendar feed, your calendar app downloads it from our server from time to time, like any other page request.
 
 ## Cookies and similar technologies
 

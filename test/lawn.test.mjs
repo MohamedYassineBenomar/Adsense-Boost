@@ -1,0 +1,174 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { doy, mmdd, label, gdd, cumulative, crossing, percentile, lastFrost, firstFrost, byYear } from '../src/lawn/model.mjs';
+import { summarize } from '../src/lawn/climate.mjs';
+import { windowFor, statusOf, seasonGdd, schedule } from '../src/lawn/schedule.mjs';
+import { forecastDays } from '../src/lawn/season.mjs';
+import { ics } from '../src/lawn/render-parts.mjs';
+import { cleanPlaceName, haversineKm, unzipFirst } from '../src/lawn/lib.mjs';
+import { RULES, defaultGrass } from '../src/lawn/rules.mjs';
+import zlib from 'node:zlib';
+
+test('day-of-year conversions round-trip and skip Feb 29', () => {
+  assert.equal(doy('01-01'), 0);
+  assert.equal(doy('02-15'), 45);
+  assert.equal(doy('12-31'), 364);
+  assert.equal(doy('2024-02-29'), doy('02-28'));
+  for (const d of [0, 45, 100, 200, 364]) assert.equal(doy(mmdd(d)), d);
+  assert.equal(label(doy('04-16')), 'Apr 16');
+  assert.equal(doy(new Date(Date.UTC(2027, 2, 1))), doy('03-01'));
+});
+
+test('growing degree days follow the simple average method', () => {
+  assert.equal(gdd(60, 40, 32), 18);
+  assert.equal(gdd(40, 20, 32), 0, 'a cold day adds nothing, never a negative');
+  assert.equal(gdd(40, 20, 32, { clampMin: true }), 4, 'with the minimum raised to the base');
+  assert.equal(gdd(null, 40, 32), null);
+});
+
+test('cumulative totals, crossings and percentiles', () => {
+  const s = cumulative([5, 5, null, 5, 5], 1, () => 1);
+  assert.deepEqual(s, [0, 5, 6, 11, 16]);
+  assert.equal(crossing(s, 11), 3);
+  assert.equal(crossing(s, 100), null);
+  assert.equal(percentile([1, 2, 3, 4, null], 50), 2.5);
+  assert.equal(percentile([], 50), null);
+});
+
+test('frost days are found from the right end of each season', () => {
+  const mins = new Array(365).fill(50);
+  mins[doy('03-01')] = 30;
+  mins[doy('04-10')] = 31;
+  mins[doy('10-20')] = 32;
+  mins[doy('11-05')] = 20;
+  assert.equal(lastFrost(mins, 0, doy('07-31')), doy('04-10'));
+  assert.equal(firstFrost(mins, doy('08-01'), 364), doy('10-20'));
+});
+
+/** Daily rows for a station whose temperature follows a smooth yearly curve. */
+function syntheticRows({ years = 12, meanJan = 30, meanJul = 76, swing = 20 } = {}) {
+  const rows = [];
+  for (let y = 2010; y < 2010 + years; y++) {
+    for (let i = 0; i < 365; i++) {
+      const date = new Date(Date.UTC(y, 0, 1 + i)).toISOString().slice(0, 10);
+      const season = (1 - Math.cos(((i - 15) / 365) * 2 * Math.PI)) / 2; // 0 mid-Jan, 1 mid-Jul
+      const mean = meanJan + (meanJul - meanJan) * season + ((y % 3) - 1); // small year-to-year shift
+      rows.push([date, String(Math.round(mean + swing / 2)), String(Math.round(mean - swing / 2))]);
+    }
+  }
+  return rows;
+}
+
+test('climate summary gives frost dates and GDD curves from daily records', () => {
+  const c = summarize(syntheticRows());
+  assert.equal(c.years, 12);
+  assert.equal(c.frost.yearsWithFrost, 12);
+  const last = doy(c.frost.lastSpring.median);
+  const first = doy(c.frost.firstFall.median);
+  assert.ok(last > doy('03-15') && last < doy('05-31'), `last frost ${c.frost.lastSpring.median}`);
+  assert.ok(first > doy('09-15') && first < doy('11-30'), `first frost ${c.frost.firstFall.median}`);
+  assert.ok(doy(c.frost.lastSpring.late) >= last);
+  assert.equal(c.gdd32.p50[doy('02-14')], 0, 'nothing accumulates before Feb 15');
+  assert.ok(c.gdd32.p10[200] <= c.gdd32.p50[200] && c.gdd32.p50[200] <= c.gdd32.p90[200]);
+  assert.equal(c.normals.tmax.length, 365);
+  assert.equal(summarize(syntheticRows({ years: 5 })), null, 'fewer than 10 complete years is not enough');
+});
+
+test('frost-free climates are reported as such', () => {
+  const c = summarize(syntheticRows({ meanJan: 68, meanJul: 84, swing: 14 }));
+  assert.equal(c.frost.yearsWithFrost, 0);
+  assert.equal(c.frost.lastSpring.median, null);
+  const frostRule = { when: { type: 'frost', anchor: 'firstFall', fromDays: -56, toDays: -42 } };
+  assert.equal(windowFor(frostRule, c, null), null);
+  assert.equal(defaultGrass(c), 'warm');
+});
+
+test('GDD windows use observed days, then the forecast, then typical days', () => {
+  const c = summarize(syntheticRows());
+  const rule = RULES.find((r) => r.id === 'crabgrass-preventer');
+  const typical = windowFor(rule, c, null);
+  assert.equal(typical.basis, 'typical');
+  assert.ok(typical.start < typical.end);
+
+  // A very warm season: 40 GDD a day from Feb 15, observed up to Mar 5, forecast to Mar 12.
+  const observed = [];
+  for (let i = doy('02-15'); i < doy('03-06'); i++) observed.push([`2027-${mmdd(i)}`, 82, 62]);
+  const forecast = [];
+  for (let i = doy('03-06'); i <= doy('03-12'); i++) forecast.push({ date: `2027-${mmdd(i)}`, max: 82, min: 62 });
+  const season = { year: 2027, observed, forecast };
+  const today = doy('03-06');
+  const live = windowFor(rule, c, season, { today });
+  assert.equal(live.basis, 'observed');
+  assert.ok(live.start < typical.start, 'a warm season opens the window earlier');
+  assert.equal(live.start, doy('02-15') + Math.ceil(250 / 40) - 1);
+
+  // Observed days on or after "today" are ignored (data can arrive early in a simulation).
+  const g = seasonGdd(c, season, 32, doy('02-15'), doy('02-20'));
+  assert.equal(g.observedTo, doy('02-19'));
+});
+
+test('status text counts down to the window and closes it', () => {
+  const win = { start: 100, end: 120 };
+  assert.deepEqual(statusOf(win, 90), { key: 'upcoming', days: 10, text: 'Opens in 10 days' });
+  assert.equal(statusOf(win, 50).text, `Opens around ${label(100)}`);
+  assert.equal(statusOf(win, 100).key, 'open');
+  assert.equal(statusOf(win, 115).text, 'Open now, closes in 5 days');
+  assert.equal(statusOf(win, 121).key, 'passed');
+  assert.equal(statusOf(null, 10).key, 'na');
+});
+
+test('schedule lists the rules for one grass type in date order', () => {
+  const c = summarize(syntheticRows());
+  const plan = schedule(RULES, c, null, new Date(Date.UTC(2027, 0, 10)), 'cool');
+  assert.ok(plan.length >= 4);
+  assert.ok(plan.every((p) => p.rule.grass === 'all' || p.rule.grass === 'cool'));
+  const starts = plan.filter((p) => p.win).map((p) => p.win.start);
+  assert.deepEqual(starts, [...starts].sort((a, b) => a - b));
+});
+
+test('forecast periods become whole days with a high and a low', () => {
+  const days = forecastDays([
+    { startTime: '2027-03-01T06:00:00-05:00', isDaytime: true, temperature: 55, temperatureUnit: 'F' },
+    { startTime: '2027-03-01T18:00:00-05:00', isDaytime: false, temperature: 35, temperatureUnit: 'F' },
+    { startTime: '2027-03-02T06:00:00-05:00', isDaytime: true, temperature: 60, temperatureUnit: 'F' },
+  ]);
+  assert.deepEqual(days, [{ date: '2027-03-01', max: 55, min: 35 }]);
+});
+
+test('calendar feed is valid iCalendar with all-day events', () => {
+  const text = ics({
+    name: 'Lawn care: Columbus, OH',
+    now: new Date(Date.UTC(2027, 0, 1)),
+    events: [{ uid: 'a@x', title: 'Lawn: Crabgrass preventer', start: new Date(Date.UTC(2027, 2, 18)), end: new Date(Date.UTC(2027, 3, 4)), description: 'Apply before germination, then water in; long text '.repeat(3), url: 'https://example.com/columbus-oh/' }],
+  });
+  assert.ok(text.startsWith('BEGIN:VCALENDAR\r\n'));
+  assert.ok(text.includes('DTSTART;VALUE=DATE:20270318'));
+  assert.ok(text.includes('DTEND;VALUE=DATE:20270405'), 'DTEND is the day after the last day');
+  assert.ok(text.split('\r\n').every((l) => Buffer.byteLength(l) <= 75), 'lines are folded');
+  assert.ok(text.includes('\\,'), 'commas are escaped');
+});
+
+test('place names and distances', () => {
+  assert.equal(cleanPlaceName('Columbus city'), 'Columbus');
+  assert.equal(cleanPlaceName('Louisville/Jefferson County metro government (balance)'), 'Louisville');
+  assert.equal(cleanPlaceName('Nashville-Davidson metropolitan government (balance)'), 'Nashville');
+  assert.equal(cleanPlaceName('San Buenaventura (Ventura) city'), 'Ventura');
+  assert.equal(cleanPlaceName('Boise City city'), 'Boise');
+  assert.equal(cleanPlaceName('Winston-Salem city'), 'Winston-Salem');
+  assert.ok(Math.abs(haversineKm([39.96, -83.0], [41.88, -87.63]) - 444) < 10, 'Columbus to Chicago is about 444 km');
+});
+
+test('unzipFirst reads a deflated single-file zip', () => {
+  const data = Buffer.from('GEOID\tINTPTLAT\n43215\t39.96\n');
+  const comp = zlib.deflateRawSync(data);
+  const name = Buffer.from('a.txt');
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt32LE(comp.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(name.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(8, 10); central.writeUInt32LE(comp.length, 20); central.writeUInt32LE(data.length, 24); central.writeUInt16LE(name.length, 28);
+  const cdOffset = local.length + name.length + comp.length;
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(1, 8); eocd.writeUInt16LE(1, 10); eocd.writeUInt32LE(central.length + name.length, 12); eocd.writeUInt32LE(cdOffset, 16);
+  const zip = Buffer.concat([local, name, comp, central, name, eocd]);
+  assert.equal(unzipFirst(zip).toString(), data.toString());
+});

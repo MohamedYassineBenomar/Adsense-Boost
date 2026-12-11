@@ -2,7 +2,7 @@
   "name": "adsense-boost",
   "version": "1.0.0",
   "private": true,
-  "description": "A fast, SEO-ready static site starter built to get approved for Google AdSense and earn a high RPM, with a readiness audit and revenue planner.",
+  "description": "LawnWindow: lawn care dates for every US city from NOAA weather data, updated daily. A fast static site built for Google AdSense.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -10,10 +10,14 @@
   "scripts": {
     "dev": "node src/serve.mjs",
     "build": "node src/build.mjs",
+    "build:live": "node src/lawn/season.mjs; node src/build.mjs",
     "audit": "node src/audit.mjs",
     "plan": "node src/plan.mjs",
     "new": "node src/new.mjs",
     "niche": "node src/niche-check.mjs",
+    "lawn:prepare": "node src/lawn/prepare.mjs",
+    "lawn:climate": "node src/lawn/climate.mjs",
+    "lawn:season": "node src/lawn/season.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "repository": {

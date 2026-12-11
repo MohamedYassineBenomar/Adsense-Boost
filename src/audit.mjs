@@ -10,7 +10,8 @@ import { listFiles } from './lib/util.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export function audit({ root = ROOT, outDir = path.join(root, 'dist'), now = new Date() } = {}) {
-  const { cfg, content } = build({ root, outDir, now, log: () => {} });
+  const built = build({ root, outDir, now, log: () => {} });
+  const { cfg, content } = built;
   const { site, adsense } = cfg;
   const { articles, pages, drafts } = content;
   const issues = [];
@@ -44,7 +45,12 @@ export function audit({ root = ROOT, outDir = path.join(root, 'dist'), now = new
 
   // --- Content volume and quality ------------------------------------------
   const n = articles.length;
-  if (n < 10) issues.push({ level: 'error', msg: `Only ${n} published article(s). "Low value content" is the most common rejection: publish 20–30 substantial, original pages before you apply.` });
+  const areaPages = built?.stats?.areas || 0;
+  if (areaPages) {
+    // A data site: the area pages are the content; reviewers still look for real editorial pages.
+    if (n < 5) issues.push({ level: 'error', msg: `${areaPages} area pages but only ${n} guide(s). Add at least 5 substantial guides that explain the timing rules, so the site isn't judged as data pages only.` });
+    else passed++;
+  } else if (n < 10) issues.push({ level: 'error', msg: `Only ${n} published article(s). "Low value content" is the most common rejection: publish 20–30 substantial, original pages before you apply.` });
   else if (n < 20) issues.push({ level: 'warn', msg: `${n} published articles. Approval is much more likely at 20–30+ substantial pages.` });
   else passed++;
 

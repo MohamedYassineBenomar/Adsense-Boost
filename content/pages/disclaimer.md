@@ -1,23 +1,27 @@
 ---
 title: Disclaimer
-description: Important information about the limits of {{site.name}}'s calculators and guides, and how the site is funded.
+description: The limits of {{site.name}}'s lawn care dates, and how the site is funded.
 ---
 
-## Educational purposes only
+## Dates are estimates
 
-The calculators and articles on {{site.name}} are for general educational purposes. They are not financial, investment, tax or legal advice, and they don't consider your goals, finances or circumstances. Before making a financial decision, consider speaking with a qualified professional.
+The dates on {{site.name}} are estimates for an area, not for your lawn. They come from the nearest NOAA weather station, from this season's observed and forecast temperatures, and from published rules of thumb. Your lawn can differ: slopes facing south, spots near pavement and city centers warm up earlier; shaded and low-lying spots later.
 
-## Calculator results are estimates
+## Forecasts change
 
-Our calculators give estimates based on the numbers you enter and the assumptions described on each page. Real-world results depend on factors such as fees, taxes, changing interest rates, payment timing and lender rules. Always confirm figures with the provider of any real product.
+Dates marked "forecast" or "typical year" can move as new weather data arrives. Check the page again before you apply a product.
 
-## Past performance
+## Follow the product label
 
-Examples that use historical or assumed rates of return are illustrations only. Past performance does not guarantee future results, and investments can lose value.
+Fertilizers, herbicides and insecticides must be used as their labels direct. Label instructions and local regulations always come first. Some states and towns restrict when fertilizer may be applied.
+
+## No professional advice
+
+Our guides are general information. For a diagnosis or a soil test, contact your county's university extension office.
 
 ## Advertising disclosure
 
-{{site.name}} is free to use and is supported by advertising, including ads served by Google. Advertisers don't review or approve our content, and ads don't influence our calculations or what we write.
+{{site.name}} is free to use and is supported by advertising, including ads served by Google. Advertisers don't review or approve our content, and ads don't influence the dates we show.
 
 ## Questions
 

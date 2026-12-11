@@ -1,37 +1,49 @@
 {
   "site": {
-    "name": "MoneyMath",
-    "tagline": "Free money calculators and plain-English guides",
-    "description": "Free, accurate calculators for loans, savings and investing, with clear guides that explain the math behind every number.",
-    "headline": "Run the numbers before you decide",
-    "intro": "Free calculators for loans, savings and investing, plus short guides that explain what the results mean for you.",
-    "url": "https://www.example.com",
+    "name": "LawnWindow",
+    "tagline": "Lawn care dates for your ZIP code",
+    "description": "Free lawn care schedule for your city: when to put down crabgrass preventer, fertilize, seed, aerate and treat grubs, from NOAA weather data, updated daily.",
+    "headline": "Lawn care dates for your ZIP code",
+    "intro": "Crabgrass preventer, fertilizer, grass seed, grub control and aeration: the right window for your city and your grass, worked out from 25 years of NOAA weather records and updated every day.",
+    "url": "https://www.lawnwindow.com",
     "language": "en",
     "locale": "en-US",
     "currency": "USD",
     "contactEmail": "hello@example.com",
     "author": {
       "name": "Your Name",
-      "bio": "Your one-line credentials: who you are and why readers should trust you on this topic.",
+      "bio": "Your one-line credentials: who you are and why readers can trust you on lawns, gardening or weather data.",
       "url": "/about/"
     },
-    "articleNote": "This content is for educational purposes only and isn’t financial advice. Numbers are estimates; check the terms of any real product with its provider.",
+    "articleNote": "Dates are estimates for an area, from the nearest NOAA weather station and published university guidance. Local conditions vary; always follow the product label.",
     "categoryDescriptions": {
-      "Calculators": "Free calculators that show the real cost of borrowing and the real growth of saving.",
-      "Investing": "Plain-English guides to how investments grow over time."
+      "Lawn timing": "When to do each lawn job, why the timing matters, and where the rules come from."
     },
     "verification": {
       "google": "",
       "bing": ""
-    }
+    },
+    "themeColor": "#2f6b1f"
   },
   "adsense": {
     "client": "pub-8607230510050151",
     "units": {
-      "inArticle": { "slot": "", "type": "in-article" },
-      "sidebar": { "slot": "", "type": "display" },
-      "afterContent": { "slot": "", "type": "multiplex" },
-      "listing": { "slot": "", "type": "display" }
+      "inArticle": {
+        "slot": "",
+        "type": "in-article"
+      },
+      "sidebar": {
+        "slot": "",
+        "type": "display"
+      },
+      "afterContent": {
+        "slot": "",
+        "type": "multiplex"
+      },
+      "listing": {
+        "slot": "",
+        "type": "display"
+      }
     },
     "inArticle": {
       "firstAfterParagraph": 2,
@@ -43,5 +55,8 @@
   },
   "analytics": {
     "ga4": ""
+  },
+  "lawn": {
+    "maxKm": 40
   }
 }

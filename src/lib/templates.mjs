@@ -74,6 +74,7 @@ ${page.sidebar ? `<aside class="sidebar">${sidebar}</aside>` : ''}
 <footer class="site-footer"><div class="site-footer__in"><p>© ${new Date().getUTCFullYear()} ${esc(site.name)}</p><nav aria-label="Site">${footerLinks}</nav></div></footer>
 ${hasAds ? AD_PUSH_SCRIPT : ''}
 ${page.hasTool ? `<script src="${ctx.toolsSrc}" defer></script>` : ''}
+${page.hasLawnJs && ctx.lawnSrc ? `<script src="${ctx.lawnSrc}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -102,13 +103,13 @@ function postList(ctx, articles) {
     .join('')}</ul>`;
 }
 
-function crumbs(items) {
+export function crumbs(items) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${items
     .map((c, i) => (i < items.length - 1 ? `<a href="${c.url}">${esc(c.name)}</a>` : `<span aria-current="page">${esc(c.name)}</span>`))
     .join(' › ')}</nav>`;
 }
 
-function breadcrumbLd(cfg, items) {
+export function breadcrumbLd(cfg, items) {
   return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(cfg, c.url) })),

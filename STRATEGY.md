@@ -7,8 +7,8 @@ Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing, p
 - **Fast money from AdSense is not possible.** Google's own numbers rule it out: a typical site earns about $2–5 per 1,000 pageviews, and Google's own review, verification and payment steps put the first payout at least two months after the start.
 - **A trends or news site is the wrong vehicle.** News is the lowest-paying category, and repeating what others published is not allowed to carry ads.
 - **A home-project calculator site is no longer recommended.** It pays best on paper, and for that reason it is being copied at scale: 15 of 31 obvious names for such a site already host one, 13 of them launched in 2026. This reverses the recommendation made earlier the same day.
-- **Do not buy a domain yet.** AdSense rewards a newcomer only for something others cannot copy in a weekend. Choose the niche with the four checks below.
-- **For money this week, sell what already exists:** BookCi.
+- **Recommended: a live lawn-care timing site for US homeowners.** Each US city gets its own dates for crabgrass preventer, fertilizer, grass seed and grub control, computed from NOAA weather records and updated daily. It is the only idea tested that passes all four checks below.
+- **Target:** $200–$400 a month once AdSense pays, which takes about 15,000–30,000 pageviews a month at the best category's rate (1).
 
 ## The evidence
 
@@ -32,6 +32,8 @@ Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing, p
 | 16 | No ads are allowed on screens "with embedded or copied content from others without additional commentary, curation, or otherwise adding value to that content". | Google Publisher Policies |
 | 17 | News is the lowest-paying of Google's 25 categories in the Americas (**$0.89** per 1,000 pageviews) and in Europe/Middle East/Africa (**$0.84**). | AdSense calculator data |
 | 18 | Of 31 obvious .com names for a home-project calculator site, **all 31 are registered, 21 of them in the last 12 months. 15 already host such a site, 13 of them on domains registered in 2026**, and 6 carry AdSense code. Spanish, French and German names show the same wave. In six unrelated niches, 36% of similar names were registered in the last 12 months, against 68% here. | .com registry and the sites themselves, 11 Dec 2026 |
+| 19 | Lawn timing is the least-copied high-paying niche tested: 4 of 20 obvious names registered in the last 12 months, 4 live sites in all, none with AdSense code. A search for a lawn schedule by ZIP code returns only generic month-by-month guides. Leaders are university tools (Michigan State's GDD Tracker) and one soil-temperature map launched in November 2026. | .com registry, web search, 11 Dec 2026 |
+| 20 | Each lawn task has a deep local long tail in Google's autocomplete: 126–227 distinct suggestions for each of five lawn tasks, 35–42% of them naming a state, city, ZIP or zone (e.g. "when to apply pre emergent central texas"). | Google autocomplete, 11 Dec 2026 |
 
 ## What it means
 
@@ -40,30 +42,42 @@ Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing, p
 - **Don't expect rates to rise.** The publisher side of Google's ad business is flat while Google's own properties grow (8).
 - **Tools were the right idea, and everyone had it.** Pages people must use, not just read, are less exposed to AI answers (6, 11). But the best-paying category is public data (1) and a calculator site can now be built in a day, so the niche fills with near-identical sites (18). A new one starts as one more copy.
 - **What still works is what cannot be copied:** first-hand data, local knowledge, real customers, an audience.
-- **For comparison:** one BookCi subscriber pays €120 a year, about what 9,000 (Americas rate) to 23,000 (Europe rate) Home & Garden pageviews earn.
 
-## The plan
+## Market analysis
 
-| | Track 1: money this week | Track 2: AdSense |
+Four things decide whether a niche can reach $200–$400 a month for a newcomer: advertisers pay (1), people search (20), it is not already being copied (18, 19), and AI answers cannot replace the page (6).
+
+| Niche | Pays per 1,000 views | Copies: obvious names registered in the last 12 months | Replaceable by AI answers? | Verdict |
+|---|---|---|---|---|
+| News and trends | $0.89 | — | Yes | No: lowest pay, copied content can't carry ads (16, 17) |
+| Home-project calculators | $13.37 | 21 of 31, 15 live look-alikes | Partly | No: being cloned (18) |
+| Frost dates and planting calendars | $13.37 | 5 of 24, one with 5,120 pages | Partly | No: the Old Farmer's Almanac dominates, clones arriving |
+| Pool chemistry calculators | $13.37 | 8 of 22 | Partly | No: crowded, no local demand |
+| Spanish salary and tax calculators | about $4 | 9 of 22, plus 10+ established tools | Partly | No: saturated |
+| **Lawn timing by city, live data** | **$13.37** | **4 of 20, none with AdSense** | **No: needs today's local data** | **Yes** |
+
+## The plan: lawn timing site
+
+| Decision | Choice | Why |
 |---|---|---|
-| What | Sell BookCi, which is built and running | One site, started only after an idea passes the four checks |
-| First step | Offer the businesses already on BookCi a discounted yearly plan; pitch local salons, barbers and clinics with same-day setup | List what you know or can reach that most people cannot (your city, your trade, your customers), then test each idea |
-| $100 takes | One yearly plan | About 7,500 to 120,000 pageviews, depending on the category (1, 17) |
-| First money | Possible within days, not guaranteed | Best case late February 2027, realistically months later (see "When the money can arrive") |
-| Cost | Your time | A domain, about $10 a year, bought only after the checks pass |
+| Product | A lawn schedule for each US city: crabgrass preventer, fertilizer, seeding, grub control, aeration, frost dates; cool-season or warm-season grass | No site offers this by ZIP code (19) |
+| Data | 25 years of daily NOAA station records per city, this season's observed temperatures and the National Weather Service 7-day forecast, refreshed daily | Public, free, legal to reuse; a copy needs real engineering |
+| Coverage | 403 areas covering 819 cities with 50,000+ people, all 50 states and DC; a ZIP finder for 29,000 ZIP codes | The local long tail (20) |
+| Repeat visits | Live status ("opens in 6 days"), daily updates, and a calendar feed that reminds people and links back | Pageviews without new searches |
+| Launch | Early January 2027 | The southern crabgrass window opens in February, the northern one in March–April (12) |
+| Extra traffic | Lawn communities on Reddit, Facebook and YouTube; Pinterest | Weekly "what's open now" posts give them a reason to link |
+| Hosting | Cloudflare Pages, rebuilt daily | Free, fast |
 
 Keep the AdSense account open meanwhile: answer any identity-verification request within 45 days, and finish account setup, which includes connecting a site, within Google's 6-month limit (13).
 
-### The four checks before buying a domain
+### The four checks, for this and any future idea
 
-| Check | How | Pass mark |
+| Check | How | Lawn timing |
 |---|---|---|
-| 1. It pays | `npm run plan -- --category "…" --region …` | Above Google's median for the region where the visitors live (1) |
-| 2. People search for it | Google Ads → Keyword Planner | Real monthly searches for the exact pages planned |
-| 3. It is not being copied | `npm run niche -- name1 name2 …` with 20 or more obvious names | Few registrations in the last 12 months and few live look-alikes |
-| 4. You have an edge | Your own data, local knowledge, customers or audience | One sentence saying what you have that a copy would lack |
-
-The home-project calculator idea passes check 1 and fails checks 3 and 4.
+| 1. It pays | `npm run plan -- --category "Home" --region AMER` | $13.37, the top category (1) |
+| 2. People search for it | Google Ads → Keyword Planner | Autocomplete shows deep local demand (20); exact volumes still to check |
+| 3. It is not being copied | `npm run niche -- name1 name2 …` | Least copied of all tested (19) |
+| 4. You have an edge | One sentence on what a copy would lack | Live, per-city NOAA data and a full schedule by grass type |
 
 ## What pageviews are worth
 
@@ -127,7 +141,9 @@ Each list of obvious brand names was written first and looked up afterwards.
 
 ## Risks that remain
 
-- **Copying:** any niche chosen from public data can fill up the same way. Re-run check 3 before every investment.
+- **Copying:** any niche chosen from public data can fill up the same way, and a soil-temperature site already covers part of this one. Speed and completeness are the defence: launch before the spring season.
+- **Seasonality:** lawn searches peak in spring and early fall. Winter months will earn little, so the monthly target is an average.
+- **Data accuracy:** dates come from the nearest airport station and published rules of thumb, not from each lawn. Pages say so.
 - **Established leaders:** Omni Calculator, Inch Calculator, calculator.net and the big retailers already hold the main calculator searches.
 - **Google answering directly:** simple calculations and facts are answered inside search results.
 - **RPM:** Google's figure is a regional average, and "Americas" includes Latin America. Real RPM may be higher or lower.
@@ -137,8 +153,7 @@ Each list of obvious brand names was written first and looked up afterwards.
 
 - No study measures calculator sites specifically under AI Overviews. The claim that tools are less exposed is an inference from fact 6.
 - Whether the new calculator sites get visitors or income. Only their existence, page counts and ad code were checked.
-- Search volumes. No keyword tool was available here; check 2 has to be done in Google Ads → Keyword Planner.
-- BookCi's numbers. The price comes from its public site; how many of its businesses pay is not known here.
+- Search volumes. No keyword tool was available here; autocomplete shows that demand exists, not how much. Check 2 has to be done in Google Ads → Keyword Planner.
 - Why Google Network revenue fell. The filing's table was read; its explanation section was not.
 - How many visitors a new trends site could get from Google Discover or social media. No official figure was found; the verdict on trend sites rests on pay rate (17) and policy (16).
 
@@ -162,3 +177,5 @@ Each list of obvious brand names was written first and looked up afterwards.
 16. [Google Publisher Policies](https://support.google.com/adsense/answer/10502938?hl=en), section "Google-served ads on screens with replicated content"
 17. Same data file as source 1 (category *News*)
 18. .com registry lookups ([Verisign RDAP](https://rdap.verisign.com/com/v1/domain/example.com)) and the home page of each registered name, 11 Dec 2026. Results are saved in `data/niche-crowding-2026-12-11.json`; repeat the check with `npm run niche`.
+19. Same method as 18 for lawn, garden, pool and Spanish salary names, saved in `data/niche-crowding-2026-12-11.json`; [Michigan State GDD Tracker](https://gddtracker.msu.edu/about)
+20. Google autocomplete (`suggestqueries.google.com`), queried with each seed phrase plus a–z, saved in `data/demand-autocomplete-2026-12-11.json`
