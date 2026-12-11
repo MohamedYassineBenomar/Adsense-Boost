@@ -26,7 +26,7 @@
     }
   },
   "adsense": {
-    "client": "ca-pub-0000000000000000",
+    "client": "pub-0000000000000000",
     "units": {
       "inArticle": { "slot": "", "type": "in-article" },
       "sidebar": { "slot": "", "type": "display" },

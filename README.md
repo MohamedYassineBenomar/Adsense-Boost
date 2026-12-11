@@ -2,6 +2,7 @@
 
 A fast, SEO-ready static site built to **get approved for Google AdSense and earn a high RPM**, plus the tools and plan to grow it:
 
+- **[ADSENSE-SETUP.md](ADSENSE-SETUP.md)**: create your AdSense account correctly, step by step (including the settings you can't change later).
 - **[PLAYBOOK.md](PLAYBOOK.md)**: the strategy. Which niches pay, the 90-day launch plan, how to get approved, how to place ads, and what gets accounts banned.
 - **The site generator**: write Markdown, get a lightweight, policy-compliant site with ads placed where they earn without hurting the reader.
 - **`npm run audit`**: an AdSense readiness check that tells you exactly what will get you rejected before you apply.
@@ -63,7 +64,7 @@ Then:
 | `site.articleNote` | Optional note under every article (e.g. "not financial advice"). |
 | `site.categoryDescriptions` | Intro text for category pages, keyed by category name. |
 | `site.verification.google` / `.bing` | Optional Search Console / Bing meta-tag verification codes. |
-| `adsense.client` | Your publisher ID, `ca-pub-` + 16 digits. Until it's set, no ad code is output. |
+| `adsense.client` | Your publisher ID, `pub-` + 16 digits (from AdSense → Account → Settings → Account information; `ca-pub-…` also works). Until it's set, no ad code is output. |
 | `adsense.units.<position>.slot` | Optional manual ad unit IDs for `inArticle`, `sidebar`, `afterContent` and `listing`. Leave them empty to rely on Auto ads. |
 | `adsense.inArticle` | In-article placement rules: `firstAfterParagraph`, `minWordsBetween`, `max`, `minWordsAfter`. |
 | `adsense.adsTxtExtra` | Extra `ads.txt` lines if you add other ad partners later. |

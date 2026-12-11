@@ -19,7 +19,7 @@ export function audit({ root = ROOT, outDir = path.join(root, 'dist'), now = new
   const rel = (f) => path.relative(root, f);
 
   // --- Config ---------------------------------------------------------------
-  check(adsense.valid, 'error', 'adsense.client is not set. Put your publisher ID (ca-pub- + 16 digits) in site.config.json. Find it in AdSense → Account → Settings → Account information.');
+  check(adsense.valid, 'error', 'adsense.client is not set. Put your publisher ID (pub- + 16 digits) in site.config.json. Find it in AdSense → Account → Settings → Account information.');
   check(/^https:\/\//.test(site.url) && !/example\.com|localhost/.test(site.url), 'error', `site.url is "${site.url}". Use your own domain over https (AdSense only approves domains you own).`);
   check(site.contactEmail && !/example\.com/.test(site.contactEmail), 'error', 'site.contactEmail is a placeholder. Use a real address you read.');
   check(site.author.name !== 'Your Name' && !/one-line credentials/.test(site.author.bio || ''), 'warn', 'site.author is still the placeholder. A real name and credentials help trust (E-E-A-T) and approval.');

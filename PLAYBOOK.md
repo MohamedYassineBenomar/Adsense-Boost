@@ -79,7 +79,7 @@ Pair every tool with 5–10 supporting articles that answer related questions an
 - [ ] Target **long-tail questions** a new site can win. Sources: Google autocomplete, "People also ask", related searches, Reddit/Quora threads, and Keyword Planner.
 - [ ] Each page should be the best answer on the internet for its exact question: answer in the first two sentences, then go deeper. Include worked examples, tables, original data, photos you took, and mistakes to avoid. AI can help you draft, but every page needs facts you checked and experience you added.
 - [ ] `npm run new -- "Title" --category Name` for each article; `npm run audit` until it says **READY TO APPLY**.
-- [ ] Apply at adsense.google.com → add your site → paste your `ca-pub-…` ID into `site.config.json` → redeploy (this adds the verification meta tag and `ads.txt`) → **Request review**.
+- [ ] Create your AdSense account and connect the site: follow **[ADSENSE-SETUP.md](ADSENSE-SETUP.md)** step by step (some settings can't be changed later). Paste your `pub-…` ID into `site.config.json` and redeploy (this adds the verification meta tag and `ads.txt`), then **Request review** once the audit passes.
 - [ ] In AdSense → **Privacy & messaging**, publish a **European regulations (GDPR) message**. Google requires a certified consent tool for visitors from the EEA, UK and Switzerland, and AdSense's own tool is free and works with this site without code changes.
 
 Approval usually takes from a few days to about four weeks. **Keep publishing while you wait.** Common rejections and fixes:

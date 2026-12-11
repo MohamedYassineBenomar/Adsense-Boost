@@ -23,7 +23,8 @@ export function loadConfig(root) {
   site.author = { name: 'Editorial team', bio: '', url: '/about/', ...site.author };
 
   const adsense = { ...raw.adsense };
-  adsense.client = String(adsense.client || '').trim();
+  // Accept the ID as AdSense shows it on Account information ("pub-…") or in ad code ("ca-pub-…").
+  adsense.client = String(adsense.client || '').trim().replace(/^pub-/, 'ca-pub-');
   adsense.valid = /^ca-pub-\d{16}$/.test(adsense.client) && adsense.client !== PLACEHOLDER_CLIENT;
   adsense.pubId = adsense.client.replace(/^ca-/, '');
   adsense.units = { ...adsense.units };

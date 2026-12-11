@@ -62,6 +62,17 @@ test('production build with AdSense configured', () => {
   assert.match(read(out, 'robots.txt'), /Sitemap: https:\/\/www\.mysite\.com\/sitemap\.xml/);
 });
 
+test('publisher ID can be pasted as "pub-…" (as shown on Account information)', () => {
+  const root = fixture();
+  const cfg = JSON.parse(read(root, 'site.config.json'));
+  cfg.adsense.client = ' pub-1234567890123456 ';
+  fs.writeFileSync(path.join(root, 'site.config.json'), JSON.stringify(cfg));
+  const out = path.join(root, 'dist');
+  build({ root, outDir: out, now: NOW, log: () => {} });
+  assert.equal(read(out, 'ads.txt'), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n');
+  assert.match(read(out, 'index.html'), /adsbygoogle\.js\?client=ca-pub-1234567890123456"/);
+});
+
 test('without a publisher ID: no ad code, no ads.txt; dev shows placeholders', () => {
   const root = fixture();
   const cfg = JSON.parse(read(root, 'site.config.json'));
