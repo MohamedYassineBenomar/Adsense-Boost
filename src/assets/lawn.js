@@ -112,3 +112,98 @@
   try { saved = localStorage.getItem('grass'); } catch (e) { /* storage blocked */ }
   if (saved && root.querySelector('button[data-grass="' + saved + '"]')) show(saved);
 })();
+
+// "Pick your day" planner on area pages: one job, one day and one time, saved to a calendar with reminders.
+(function () {
+  'use strict';
+  var form = document.querySelector('form[data-planner]');
+  var src = document.querySelector('script[data-plan-data]');
+  if (!form || !src) return;
+  var data;
+  try { data = JSON.parse(src.textContent); } catch (e) { return; }
+  var task = form.querySelector('[data-plan-task]');
+  var day = form.querySelector('[data-plan-day]');
+  var time = form.querySelector('[data-plan-time]');
+  var gLink = form.querySelector('[data-plan-google]');
+  var iLink = form.querySelector('[data-plan-ics]');
+  var city = form.getAttribute('data-city');
+  var url = form.getAttribute('data-url');
+  var blobUrl = null;
+
+  function grass() {
+    var on = document.querySelector('[data-grass-switch] button[aria-pressed="true"]');
+    return on ? on.getAttribute('data-grass') : data.grass;
+  }
+  function list() { return data.plans[grass()] || []; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayIso() { var t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); }
+  function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function weekday(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
+  // The first Saturday still inside the window, counting from today or the window's first day.
+  function bestDay(p) {
+    var from = p.s > todayIso() ? p.s : todayIso();
+    for (var d = from; d <= p.e; d = addDays(d, 1)) if (weekday(d) === 6) return d;
+    return from <= p.e ? from : p.e;
+  }
+  // Local ("floating") date and time as YYYYMMDDTHHMMSS, plus some minutes.
+  function stamp(iso, hhmm, plus) {
+    var p = hhmm.split(':');
+    var d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10), +p[0] || 0, +p[1] || 0) + (plus || 0) * 60000);
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00';
+  }
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function fold(line) {
+    var out = [];
+    while (line.length > 70) { out.push(line.slice(0, 70)); line = ' ' + line.slice(70); }
+    out.push(line);
+    return out.join('\r\n');
+  }
+  function current() { return list()[Number(task.value)] || null; }
+  function update() {
+    var p = current();
+    if (!p || !day.value) return;
+    var title = p.t + ' · ' + city;
+    var details = 'Your day for ' + p.t.toLowerCase() + ' in ' + city + ' (window ' + p.l + '). Latest dates: ' + url;
+    var start = stamp(day.value, time.value || '09:00', 0);
+    var end = stamp(day.value, time.value || '09:00', 60);
+    gLink.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + start + '/' + end + '&details=' + encodeURIComponent(details);
+    var now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//lawn-timing//planner//EN', 'BEGIN:VEVENT',
+      'UID:plan-' + start + '-' + Math.random().toString(36).slice(2) + '@lawn-timing',
+      'DTSTAMP:' + now, 'DTSTART:' + start, 'DTEND:' + end,
+      'SUMMARY:' + icsText(title), 'DESCRIPTION:' + icsText(details), 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('Tomorrow: ' + title), 'TRIGGER:-P1D', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('In 1 hour: ' + title), 'TRIGGER:-PT1H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    iLink.href = blobUrl;
+  }
+  function pick() {
+    var p = current();
+    if (!p) return;
+    day.min = p.s > todayIso() ? p.s : todayIso();
+    day.max = p.e;
+    day.value = bestDay(p);
+    update();
+  }
+  function fill() {
+    var items = list();
+    task.innerHTML = '';
+    items.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = p.t + ' (' + p.l + ')';
+      task.appendChild(o);
+    });
+    form.hidden = !items.length;
+    if (items.length) pick();
+  }
+  task.addEventListener('change', pick);
+  day.addEventListener('change', update);
+  time.addEventListener('change', update);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grass-switch] button'), function (b) {
+    b.addEventListener('click', function () { setTimeout(fill, 0); });
+  });
+  fill();
+})();

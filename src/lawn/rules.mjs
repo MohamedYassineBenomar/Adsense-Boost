@@ -68,6 +68,7 @@ const SRC = {
   msu: { name: 'Michigan State University, GDD Tracker', url: 'https://gddtracker.msu.edu/about' },
   ncsuPre: { name: 'NC State TurfFiles, when to apply preemergents', url: 'https://www.turffiles.ncsu.edu/news/when-to-apply-preemergent-herbicides-for-turfgrasses/' },
   ufCrab: { name: 'University of Florida IFAS, crabgrass', url: 'https://gardeningsolutions.ifas.ufl.edu/care/weeds-and-invasive-plants/crabgrass' },
+  illCrab: { name: 'University of Illinois Extension, spring lawn care (March 2026)', url: 'https://extension.illinois.edu/blogs/good-growing/2026-03-05-spring-lawn-care-what-should-you-really-be-doing' },
   tamuFert: { name: 'Texas A&M AgriLife Extension, Fertilizing Texas Lawns', url: 'https://agrilifeextension.tamu.edu/wp-content/uploads/2025/06/Fertilizing-Texas-Lawns.pdf' },
   umnFert: { name: 'University of Minnesota Extension, fertilizing lawns', url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/lawns-and-landscapes-in-minnesota/fertilizing-lawns' },
   umdCal: { name: 'University of Maryland Extension, lawn maintenance calendar', url: 'https://extension.umd.edu/resource/lawn-maintenance-calendar' },
@@ -114,6 +115,14 @@ export const RULES = [
     calendarNote: 'Apply before crabgrass germinates; water it in if the label says so.',
     source: SRC.msu,
     also: [SRC.ncsuPre, SRC.ufCrab],
+    // Where a state's own extension service times the job differently, say so next to the model's dates.
+    stateNotes: {
+      IL: {
+        text: "Illinois Extension times crabgrass preventer by soil temperature instead: about April 1 in central Illinois, a week or two earlier in the south and a week or two later in the north, with a second application around Mother's Day because most products last 4 to 6 weeks. The Michigan State model aims for the days when the top 2 inches of soil reach 50 to 55°F, so its window opens one to three weeks sooner in Illinois: to follow the Illinois advice, apply near the end of the window.",
+        short: "Illinois Extension's own advice lands near the end of that window.",
+        source: SRC.illCrab,
+      },
+    },
   },
   {
     id: 'spring-fertilizer-cool',

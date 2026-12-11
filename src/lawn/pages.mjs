@@ -5,12 +5,91 @@ import { esc, slugify, writeFile, isoDate } from '../lib/util.mjs';
 import { layout, crumbs, breadcrumbLd, photoFigure } from '../lib/templates.mjs';
 import { adUnit } from '../lib/ads.mjs';
 import { useIcon, seasonName } from '../lib/art.mjs';
-import { doy, label } from './model.mjs';
+import { doy, label, mmdd } from './model.mjs';
 import { schedule, seasonGdd, dateOf, windowFor, seasonOf, gddSpread } from './schedule.mjs';
 import { ics, gddChart, rangeLabel } from './render-parts.mjs';
 import { RULES, GRASS, defaultGrass } from './rules.mjs';
 
 const STATUS_CLASS = { open: 'st st--open', upcoming: 'st st--soon', passed: 'st st--done', na: 'st st--na' };
+const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "March 25" for a day of year. Days outside 0-364 wrap into the neighbouring year. */
+function longLabel(n) {
+  const [mo, day] = mmdd(((Math.round(n) % 365) + 365) % 365).split('-').map(Number);
+  return `${LONG_MONTHS[mo - 1]} ${day}`;
+}
+const longRange = (w) => `${longLabel(w.start)} to ${longLabel(w.end)}`;
+const CRAB = RULES.find((r) => r.id === 'crabgrass-preventer');
+
+/** A rule's typical-year window for an area's default grass, or null where it does not apply or the model does not fit. */
+function typicalWin(m, id) {
+  const rule = RULES.find((r) => r.id === id);
+  if (!rule || (rule.grass !== 'all' && rule.grass !== m.grass)) return null;
+  const w = windowFor(rule, m.climate, null);
+  return w && !w.tooWarm ? { rule, w } : null;
+}
+
+/**
+ * How far this season's crabgrass window has moved from the typical year once this season's own
+ * temperatures count (positive = early). Null until a week of this season's count exists, or where
+ * the model does not fit.
+ */
+export function seasonShift(m, now) {
+  const { year, today } = seasonOf(now);
+  if (m.season?.year !== year) return null;
+  const typical = windowFor(CRAB, m.climate, null);
+  const live = windowFor(CRAB, m.climate, m.season, { today });
+  if (!typical || !live || typical.tooWarm || live.tooWarm) return null;
+  const start = doy(CRAB.when.start);
+  const { observedTo } = seasonGdd(m.climate, m.season, CRAB.when.base, start, today);
+  if (observedTo < start + 7) return null;
+  return { days: typical.start - live.start, typical, live, today };
+}
+
+function shiftLine(m, s) {
+  const verb = s.live.start <= s.today ? 'opened' : 'opens';
+  if (Math.abs(s.days) < 3) return `This season is running about on schedule in ${m.name}: the crabgrass preventer window ${verb} ${longLabel(s.live.start)}, close to the typical ${longLabel(s.typical.start)}.`;
+  return `This season is running about ${Math.abs(s.days)} days ${s.days > 0 ? 'early' : 'late'} in ${m.name}: the crabgrass preventer window ${verb} ${longLabel(s.live.start)}, against ${longLabel(s.typical.start)} in a typical year.`;
+}
+
+/** One quotable answer for the top of an area page: the main dates, the reason and the source. */
+function answerBox(m, shift) {
+  const crab = typicalWin(m, CRAB.id);
+  const seed = typicalWin(m, m.grass === 'cool' ? 'seed-cool' : 'seed-warm');
+  const feed = typicalWin(m, m.grass === 'cool' ? 'fall-fertilizer-cool' : 'first-fertilizer-warm');
+  const parts = [];
+  if (crab) {
+    const note = CRAB.stateNotes?.[m.state];
+    parts.push(`Put down crabgrass preventer from ${longRange(crab.w)} in a typical year, before crabgrass seeds sprout (Michigan State University degree-day model${crab.w.early ? ', set earlier for mild winters as southern extension calendars advise' : ''}).${note?.short ? ` ${note.short}` : ''}`);
+  }
+  const more = [];
+  if (seed) more.push(`sow seed from ${longRange(seed.w)}`);
+  if (feed) more.push(`give the ${m.grass === 'cool' ? 'main feeding of the year' : 'first feeding'} from ${longRange(feed.w)}`);
+  if (more.length) parts.push(`For ${GRASS[m.grass].name.toLowerCase()}, ${more.join(' and ')}.`);
+  if (!parts.length) return '';
+  return `<div class="answer"><p><strong>Short answer for ${esc(m.name)}:</strong> ${esc(parts.join(' '))}</p>${shift ? `<p class="answer__live">${esc(shiftLine(m, shift))}</p>` : ''}</div>`;
+}
+
+/** Date-and-time planner: the open and coming jobs, for the script that builds a calendar event. */
+function plannerBlock(cfg, m) {
+  const data = Object.fromEntries(
+    Object.keys(GRASS).map((g) => [
+      g,
+      m.plans[g]
+        .filter((s) => s.win && !s.win.tooWarm && (s.status.key === 'open' || s.status.key === 'upcoming'))
+        .map((s) => ({ t: s.rule.short, s: isoDate(dateOf(s.year, s.win.start)), e: isoDate(dateOf(s.year, s.win.end)), l: rangeLabel(s.win) })),
+    ])
+  );
+  if (!Object.values(data).some((list) => list.length)) return '';
+  const json = JSON.stringify({ grass: m.grass, plans: data }).replace(/</g, '\\u003c');
+  return `<form class="planner" data-planner data-city="${esc(`${m.name}, ${m.state}`)}" data-url="${esc(`${cfg.site.url}/${m.slug}/`)}" hidden>
+<h3 id="plan">Pick your day</h3>
+<p class="small">Choosing a day and a time makes a job more likely to get done. Pick one inside the window and save it to your calendar with a reminder.</p>
+<div class="planner__row"><label>Job<select data-plan-task></select></label><label>Day<input type="date" data-plan-day></label><label>Time<input type="time" value="09:00" step="900" data-plan-time></label></div>
+<p class="planner__out"><a class="btn" data-plan-google href="#" rel="nofollow noopener" target="_blank">Google Calendar</a> <a class="btn btn--ghost" data-plan-ics href="#" rel="nofollow" download="lawn-plan.ics">Apple / Outlook</a></p>
+</form>
+<script type="application/json" data-plan-data>${json}</script>`;
+}
 
 /** Load areas with their climate and (optional) season data. Areas without climate data are skipped. */
 export function loadLawn(root) {
@@ -89,7 +168,10 @@ function scheduleTable(plan, area) {
 /** Every source the timing rules use, once each, as links. */
 function sourceLinks() {
   const seen = new Map();
-  for (const r of RULES) for (const src of [r.source, ...(r.also || [])]) if (src && !seen.has(src.url)) seen.set(src.url, src);
+  for (const r of RULES) {
+    const notes = Object.values(r.stateNotes || {}).map((n) => n.source);
+    for (const src of [r.source, ...(r.also || []), ...notes]) if (src && !seen.has(src.url)) seen.set(src.url, src);
+  }
   return [...seen.values()].map((src) => `<a href="${esc(src.url)}" rel="noopener">${esc(src.name)}</a>`).join('; ');
 }
 
@@ -147,6 +229,8 @@ export function areaPage(ctx, m, others, now) {
   const also = m.cities.slice(1);
   const station = c.station;
   const photo = ctx.photos?.[`grass-${m.grass}`] || null;
+  const shift = seasonShift(m, now);
+  const stateNote = crab.stateNotes?.[m.state];
 
   const panels = Object.entries(GRASS)
     .map(([g, info]) => `<div data-grass-panel="${g}"${g === m.grass ? '' : ' hidden'}><p class="small">${esc(info.examples)}.</p>${scheduleTable(m.plans[g], m)}<p class="cal">${calendarLinks(cfg, m, g)}</p></div>`)
@@ -155,20 +239,24 @@ export function areaPage(ctx, m, others, now) {
   const main = `<article class="article area">
 ${crumbs(trail)}
 <h1>${esc(m.name)}, ${esc(m.state)} lawn care schedule ${year}</h1>
+${answerBox(m, shift)}
 <p class="lede">When to put down crabgrass preventer, fertilize, seed, spray weeds, dethatch and treat for grubs in ${esc(m.name)}, worked out from ${c.years} years of NOAA weather records and updated daily with this season's temperatures and the National Weather Service forecast.</p>
 ${nowBox(m, now)}
 <section>
 <h2 id="schedule">Your ${year} schedule</h2>
 <div class="switch" data-grass-switch role="group" aria-label="Grass type">${Object.entries(GRASS).map(([g, info]) => `<button type="button" data-grass="${g}" aria-pressed="${g === m.grass}">${esc(info.name)}</button>`).join('')}</div>
 ${panels}
+${plannerBlock(cfg, m)}
 <p class="small">Not sure which grass you have? This page starts with ${esc(GRASS[m.grass].name.toLowerCase())}, the better fit for ${esc(m.name)}'s climate. See <a href="/cool-season-vs-warm-season-grass/">how to tell them apart</a>.</p>
 ${photo ? photoFigure(photo, { cls: 'art--inline', sizes: '(min-width: 620px) 560px, 100vw' }) : ''}
 </section>
 ${adUnit(cfg, 'inArticle', ctx)}
 <section>
 <h2 id="crabgrass">Crabgrass preventer timing in ${esc(m.name)}</h2>
+${shift ? `<p><strong>${esc(shiftLine(m, shift))}</strong></p>` : ''}
 <p>${crabWin && !crabWin.tooWarm ? `In a typical year the window runs <strong>${esc(rangeLabel(windowFor(crab, c, null)))}</strong>. ` : ''}${esc(crab.chartNote)}</p>
 ${crabWin?.early ? `<p>${esc(crab.earlyNote)}</p>` : ''}
+${stateNote ? `<p class="note">${esc(stateNote.text)} <a href="${esc(stateNote.source.url)}" rel="noopener">${esc(stateNote.source.name)}</a>.</p>` : ''}
 ${spread ? `<p>The date moves with the weather. Over ${c.years} years of records the window opened by about <strong>${esc(label(spread.early))}</strong> in the earliest springs (1 year in 10) and not until about <strong>${esc(label(spread.late))}</strong> in the latest: a swing of ${spread.late - spread.early} days. <a href="/crabgrass-timing-by-year/">See how other cities compare</a>.</p>` : ''}
 ${gddChart({ climate: c, current, from: crab.when.from, to: crab.when.to, start: crab.when.start, year, today })}
 </section>
@@ -323,6 +411,8 @@ function stateQuestions(name, areas) {
       const why = rule.naText.replace(/^Not timed here:\s*/i, '').replace(/\.?$/, '.');
       parts.push(`No date for ${none.length} of ${n} areas. ${why.charAt(0).toUpperCase()}${why.slice(1)}`);
     }
+    const own = rule.stateNotes?.[areas[0]?.state];
+    if (own) parts.push(own.text);
     const question = rule.question.replace('{city}', name);
     const text = parts.join(' ');
     const line = mixed && rule.grass !== 'all' ? `${GRASS[rule.grass].name}: ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
@@ -551,14 +641,23 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
     for (const g of Object.keys(GRASS)) {
       const events = m.plans[g]
         .filter((s) => s.win && s.status.key !== 'na' && !s.win.tooWarm)
-        .map((s) => ({
-          uid: `${m.slug}-${g}-${s.rule.id}-${dateOf(s.year, s.win.end).getUTCFullYear()}@${cfg.site.url.replace(/^https?:\/\//, '')}`,
-          title: `Lawn: ${s.rule.short}`,
-          start: dateOf(s.year, s.win.start),
-          end: dateOf(s.year, s.win.end),
-          description: `${s.rule.title} window for ${m.name}, ${m.state} (${GRASS[g].name.toLowerCase()}). ${s.rule.calendarNote || ''}`.trim(),
-          url: `${cfg.site.url}/${m.slug}/`,
-        }));
+        .map((s) => {
+          const url = `${cfg.site.url}/${m.slug}/`;
+          const basis = s.win.basis === 'typical' ? 'typical year' : "from this season's weather";
+          return {
+            uid: `${m.slug}-${g}-${s.rule.id}-${dateOf(s.year, s.win.end).getUTCFullYear()}@${cfg.site.url.replace(/^https?:\/\//, '')}`,
+            title: `${s.rule.short} window · ${m.name}`,
+            start: dateOf(s.year, s.win.start),
+            end: dateOf(s.year, s.win.end),
+            description: `Your ${s.rule.short.toLowerCase()} window in ${m.name}, ${m.state} is set: ${rangeLabel(s.win)} (${basis}, ${GRASS[g].name.toLowerCase()}). ${s.rule.calendarNote || ''} The dates move with the weather, so check the latest before you buy or apply.`.replace(/\s+/g, ' ').trim(),
+            url,
+            // Two reminders: three days ahead to get ready, then the opening day (9 a.m. local time).
+            alarms: [
+              { trigger: '-P2DT15H', text: `${s.rule.short} window in ${m.name} opens in 3 days. Today's dates: ${url}` },
+              { trigger: 'PT9H', text: `${s.rule.short} window in ${m.name} is open. Latest dates: ${url}` },
+            ],
+          };
+        });
       writeFile(path.join(outDir, m.slug, `${g}.ics`), ics({ name: `Lawn care: ${m.name}, ${m.state}`, events, now }));
     }
   }

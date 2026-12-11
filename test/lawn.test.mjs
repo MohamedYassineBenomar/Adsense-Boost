@@ -5,6 +5,7 @@ import { summarize } from '../src/lawn/climate.mjs';
 import { windowFor, statusOf, seasonGdd, schedule, seasonOf, dateOf, gddSpread } from '../src/lawn/schedule.mjs';
 import { forecastDays } from '../src/lawn/season.mjs';
 import { ics } from '../src/lawn/render-parts.mjs';
+import { seasonShift } from '../src/lawn/pages.mjs';
 import { cleanPlaceName, haversineKm, unzipFirst } from '../src/lawn/lib.mjs';
 import { RULES, defaultGrass } from '../src/lawn/rules.mjs';
 import zlib from 'node:zlib';
@@ -292,4 +293,27 @@ test('unzipFirst reads a deflated single-file zip', () => {
   eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(1, 8); eocd.writeUInt16LE(1, 10); eocd.writeUInt32LE(central.length + name.length, 12); eocd.writeUInt32LE(cdOffset, 16);
   const zip = Buffer.concat([local, name, comp, central, name, eocd]);
   assert.equal(unzipFirst(zip).toString(), data.toString());
+});
+
+test('calendar events carry two reminders inside the event', () => {
+  const text = ics({
+    name: 'Lawn care: Columbus, OH',
+    now: new Date(Date.UTC(2027, 0, 1)),
+    events: [{ uid: 'a@x', title: 'Crabgrass preventer window · Columbus', start: new Date(Date.UTC(2027, 2, 18)), end: new Date(Date.UTC(2027, 3, 4)), description: 'Set for you.', url: 'https://example.com/columbus-oh/', alarms: [{ trigger: '-P2DT15H', text: 'Opens in 3 days' }, { trigger: 'PT9H', text: 'Open now' }] }],
+  });
+  assert.equal((text.match(/BEGIN:VALARM/g) || []).length, 2);
+  assert.ok(text.includes('TRIGGER:-P2DT15H') && text.includes('TRIGGER:PT9H'));
+  assert.ok(text.lastIndexOf('END:VALARM') < text.indexOf('END:VEVENT'), 'alarms sit inside the event');
+});
+
+test('season shift: days early once a week of this season counts, nothing before', () => {
+  const c = summarize(syntheticRows());
+  const observed = [];
+  for (let i = doy('02-15'); i < doy('03-06'); i++) observed.push([`2027-${mmdd(i)}`, 82, 62]);
+  const m = { name: 'Testville', climate: c, season: { year: 2027, observed, forecast: [] } };
+  const shift = seasonShift(m, new Date(Date.UTC(2027, 2, 6)));
+  assert.ok(shift && shift.days > 0, 'a warm season runs early');
+  assert.equal(shift.typical.start - shift.live.start, shift.days);
+  assert.equal(seasonShift(m, new Date(Date.UTC(2027, 1, 20))), null, 'under a week of counting: no claim');
+  assert.equal(seasonShift({ ...m, season: null }, new Date(Date.UTC(2027, 2, 6))), null, 'no season data: no claim');
 });

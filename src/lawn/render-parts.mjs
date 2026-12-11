@@ -22,7 +22,8 @@ function fold(line) {
 
 /**
  * iCalendar feed of all-day events.
- * events: [{ uid, title, start: Date, end: Date (inclusive), description, url }]
+ * events: [{ uid, title, start: Date, end: Date (inclusive), description, url, alarms?: [{ trigger, text }] }]
+ * An alarm trigger is an RFC 5545 duration from the start of the first day, e.g. '-P2DT15H' is 9 a.m. three days before.
  */
 export function ics({ name, events, now = new Date() }) {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
@@ -48,6 +49,7 @@ export function ics({ name, events, now = new Date() }) {
       `DESCRIPTION:${icsText(e.description + (e.url ? `\n\nLatest dates: ${e.url}` : ''))}`,
       ...(e.url ? [`URL:${e.url}`] : []),
       'TRANSP:TRANSPARENT',
+      ...(e.alarms || []).flatMap((a) => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(a.text)}`, `TRIGGER:${a.trigger}`, 'END:VALARM']),
       'END:VEVENT'
     );
   }
