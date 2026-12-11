@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+// Static site build: content/*.md + site.config.json -> dist/
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadConfig } from './lib/config.mjs';
+import { loadContent, related } from './lib/content.mjs';
+import { renderMarkdown } from './lib/markdown.mjs';
+import { renderTool } from './lib/tools.mjs';
+import { adUnit, adsTxt } from './lib/ads.mjs';
+import { articlePage, homePage, categoryPage, staticPage, notFoundPage } from './lib/templates.mjs';
+import { writeFile, copyDir, esc, isoDate } from './lib/util.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function sitemap(cfg, entries) {
+  const urls = entries
+    .map((e) => `<url><loc>${esc(cfg.site.url + e.path)}</loc>${e.lastmod ? `<lastmod>${isoDate(e.lastmod)}</lastmod>` : ''}</url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+function rss(cfg, articles) {
+  const { site } = cfg;
+  const items = articles
+    .slice(0, 20)
+    .map(
+      (a) => `<item><title>${esc(a.title)}</title><link>${esc(site.url + a.url)}</link><guid>${esc(site.url + a.url)}</guid><pubDate>${a.date.toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>${esc(site.name)}</title><link>${esc(site.url)}/</link><description>${esc(site.description || site.tagline || '')}</description><language>${esc(site.language)}</language>
+${items}
+</channel></rss>
+`;
+}
+
+const HEADERS = `/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+`;
+
+export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = false, now = new Date(), log = console.log } = {}) {
+  const started = Date.now();
+  const cfg = loadConfig(root);
+  const content = loadContent(root, cfg, { dev, now });
+  const { articles, pages, categories } = content;
+
+  const toolsJs = fs.readFileSync(path.join(root, 'src', 'assets', 'tools.js'));
+  const toolsSrc = `/assets/tools.${crypto.createHash('sha256').update(toolsJs).digest('hex').slice(0, 10)}.js`;
+  const css = fs.readFileSync(path.join(root, 'src', 'assets', 'style.css'), 'utf8').replace(/\s*\n\s*/g, '').replace(/\/\*.*?\*\//g, '');
+  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc };
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  copyDir(path.join(root, 'public'), outDir);
+  writeFile(path.join(outDir, toolsSrc), toolsJs);
+
+  const out = (p, html) => writeFile(path.join(outDir, p, p.endsWith('.html') ? '' : 'index.html'), html);
+  const stats = { articles: articles.length, pages: pages.length, inArticleAds: 0, words: 0 };
+
+  for (const a of articles) {
+    const rendered = renderMarkdown(a.body, {
+      ad: a.noads ? null : () => adUnit(cfg, 'inArticle', ctx),
+      rules: cfg.adsense.inArticle,
+      siteUrl: cfg.site.url,
+    });
+    stats.inArticleAds += rendered.ads;
+    stats.words += a.words;
+    const toolHtml = a.tool ? renderTool(a.tool, cfg) : '';
+    out(a.url, articlePage(ctx, a, rendered, related(a, articles), toolHtml));
+  }
+  for (const p of pages) out(p.url, staticPage(ctx, p, renderMarkdown(p.body, { siteUrl: cfg.site.url })));
+  for (const c of categories) out(c.url, categoryPage(ctx, c));
+  out('/', homePage(ctx));
+  out('404.html', notFoundPage(ctx));
+
+  const entries = [
+    { path: '/', lastmod: articles[0]?.updated },
+    ...articles.filter((a) => !a.noindex).map((a) => ({ path: a.url, lastmod: a.updated })),
+    ...categories.map((c) => ({ path: c.url, lastmod: c.articles.reduce((d, a) => (a.updated > d ? a.updated : d), c.articles[0].updated) })),
+    ...pages.filter((p) => !p.noindex).map((p) => ({ path: p.url })),
+  ];
+  writeFile(path.join(outDir, 'sitemap.xml'), sitemap(cfg, entries));
+  writeFile(path.join(outDir, 'feed.xml'), rss(cfg, articles));
+  writeFile(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.site.url}/sitemap.xml\n`);
+  writeFile(path.join(outDir, '_headers'), HEADERS);
+  const ads = adsTxt(cfg);
+  if (ads) writeFile(path.join(outDir, 'ads.txt'), ads);
+
+  const adStatus = cfg.adsense.valid
+    ? `AdSense on (${cfg.adsense.client}), ${Object.values(cfg.adsense.units).filter((u) => /^\d+$/.test(u.slot)).length} manual unit(s) configured`
+    : 'AdSense off: set adsense.client in site.config.json';
+  log(
+    `Built ${stats.articles} articles, ${categories.length} categories, ${stats.pages} pages (${stats.words.toLocaleString('en-US')} words) → ${path.relative(process.cwd(), outDir) || outDir} in ${Date.now() - started} ms` +
+      `\n${adStatus}${dev ? ' · dev preview: drafts included, ad placeholders shown' : ''}` +
+      (content.drafts.length && !dev ? `\n${content.drafts.length} draft/scheduled article(s) not published` : '')
+  );
+  return { cfg, content, stats, outDir };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    build({ dev: process.argv.includes('--dev') });
+  } catch (err) {
+    console.error(`Build failed: ${err.message}`);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "adsense-boost",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fast, SEO-ready static site starter built to get approved for Google AdSense and earn a high RPM, with a readiness audit and revenue planner.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node src/serve.mjs",
+    "build": "node src/build.mjs",
+    "audit": "node src/audit.mjs",
+    "plan": "node src/plan.mjs",
+    "new": "node src/new.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohamedYassineBenomar/Adsense-Boost.git"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.1"
+  }
+}

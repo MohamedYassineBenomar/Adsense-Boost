@@ -1,1 +1,129 @@
 # Adsense-Boost
+
+A fast, SEO-ready static site built to **get approved for Google AdSense and earn a high RPM**, plus the tools and plan to grow it:
+
+- **[PLAYBOOK.md](PLAYBOOK.md)**: the strategy. Which niches pay, the 90-day launch plan, how to get approved, how to place ads, and what gets accounts banned.
+- **The site generator**: write Markdown, get a lightweight, policy-compliant site with ads placed where they earn without hurting the reader.
+- **`npm run audit`**: an AdSense readiness check that tells you exactly what will get you rejected before you apply.
+- **`npm run plan`**: how much traffic and content your income goal needs.
+
+It ships as a working example: **MoneyMath**, a personal-finance calculator site (finance is one of the highest-paying AdSense niches), with two interactive calculators, a guide and all the required pages. Swap in your own niche and content.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:4321 with drafts and dashed boxes showing where ads go
+```
+
+Then:
+
+1. Edit **`site.config.json`** (site name, your domain, contact email, author).
+2. Rewrite **`content/pages/about.md`** with your real story.
+3. Write articles: `npm run new -- "How to pay off a car loan early" --category Loans`
+4. `npm run audit` until it says **READY TO APPLY**, then deploy and apply (see PLAYBOOK.md).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local preview at http://localhost:4321; rebuilds when you save. Shows drafts and ad placeholders. |
+| `npm run build` | Production build into `dist/`. |
+| `npm run audit` | Production build, then the AdSense readiness audit. Exits non-zero if something would block approval. |
+| `npm run plan -- --goal 1000 --rpm 12` | Pageviews and articles needed for a monthly income goal. Options: `--goal`, `--rpm`, `--views` (monthly pageviews per article), `--rate` (articles/week). |
+| `npm run new -- "Title" --category X [--tool name]` | Creates a draft article with a structure that ranks. |
+| `npm test` | Tests for the calculators, ad placement, build and audit. |
+
+## What the site does for you
+
+**Approval and policy**
+- About, Contact, Privacy Policy (with the cookie and Google advertising disclosures AdSense requires), Terms and Disclaimer pages, linked in every footer.
+- `ads.txt` generated from your publisher ID; the `google-adsense-account` meta tag for site verification.
+- Ads are labelled "Advertisements" and kept off legal pages, and in-article ads are spaced by word count, never stacked.
+
+**Speed (Core Web Vitals)**
+- Static HTML with inlined CSS and no web fonts or frameworks; pages are ~20 KB.
+- Ad slots reserve their space up front, so ads loading in never push content around (CLS). Unfilled slots collapse.
+- The calculators are server-rendered with their default results, so numbers show instantly and Google can read them. A small deferred script makes them interactive.
+- Ad units hidden at the current screen size (the desktop sidebar on phones) are removed instead of requested.
+
+**SEO**
+- Clean URLs, canonical tags, Open Graph, `max-image-preview:large` (for Google Discover), and JSON-LD (Article, BreadcrumbList, FAQPage, WebSite).
+- `sitemap.xml`, `robots.txt`, an RSS feed, and breadcrumbs.
+- Table of contents, author box, "Updated" dates, related-article links, category hubs and a sidebar tool list, which together mean more pages per visit and more ad impressions.
+
+## Configuration: `site.config.json`
+
+| Key | Notes |
+|---|---|
+| `site.name`, `tagline`, `description`, `headline`, `intro` | Branding, home page hero and meta description. |
+| `site.url` | Your live domain, e.g. `https://www.yourdomain.com`. It must match exactly what you register in AdSense. |
+| `site.language`, `locale`, `currency` | e.g. `fr`, `fr-FR`, `EUR` for a French site. Calculator labels are in `src/assets/tools.js`. |
+| `site.contactEmail`, `site.author` | Shown on the Contact and About pages and in every article's author box. |
+| `site.articleNote` | Optional note under every article (e.g. "not financial advice"). |
+| `site.categoryDescriptions` | Intro text for category pages, keyed by category name. |
+| `site.verification.google` / `.bing` | Optional Search Console / Bing meta-tag verification codes. |
+| `adsense.client` | Your publisher ID, `ca-pub-` + 16 digits. Until it's set, no ad code is output. |
+| `adsense.units.<position>.slot` | Optional manual ad unit IDs for `inArticle`, `sidebar`, `afterContent` and `listing`. Leave them empty to rely on Auto ads. |
+| `adsense.inArticle` | In-article placement rules: `firstAfterParagraph`, `minWordsBetween`, `max`, `minWordsAfter`. |
+| `adsense.adsTxtExtra` | Extra `ads.txt` lines if you add other ad partners later. |
+| `analytics.ga4` | Optional Google Analytics 4 ID (`G-…`). |
+
+Text in pages and articles can use `{{site.name}}`, `{{site.url}}`, `{{site.contactEmail}}`, `{{today}}` and `{{year}}`.
+
+## Writing articles
+
+Articles live in `content/articles/*.md`; the file name is the URL (`rule-of-72.md` → `/rule-of-72/`).
+
+```yaml
+---
+title: Compound Interest Calculator          # H1 and default <title>
+seoTitle: "Compound Interest Calculator (with Monthly Contributions)"   # optional <title> override
+description: 70–160 characters for the search snippet.
+date: 2026-12-11
+updated: 2027-03-01         # optional; shown as "Updated"
+category: Calculators
+tags: [investing, savings]
+tool: compound-interest      # optional: embeds a calculator at the top
+featured: true               # optional
+draft: true                  # optional: only visible in npm run dev
+noads: true                  # optional: no manual ad units on this page
+image: /images/cover.jpg     # optional: social/Discover image (1200px+ wide)
+faq:                         # optional: rendered on the page and as FAQPage schema
+  - q: A question people ask?
+    a: A direct answer. **Markdown** and [links](/other-page/) work.
+---
+```
+
+Articles dated in the future aren't published until a build runs on or after that date (trigger a daily rebuild with a Cloudflare Pages deploy hook to schedule posts). Files in `public/` are copied as-is, so put images in `public/images/`.
+
+**Adding a calculator:** add an entry to `TOOLS` in `src/assets/tools.js` (fields, outputs and a `present` function), then use `tool: your-name` in an article. The build validates it and server-renders its default result.
+
+## Deploy (Cloudflare Pages: free, fast)
+
+1. Push this repo to GitHub.
+2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the repo.
+3. Build command `npm run build`, output directory `dist`. (`.nvmrc` pins Node 22.)
+4. **Custom domains** → add your domain. Use the same `www`/non-`www` form as `site.url`.
+
+Every push to your production branch redeploys. Netlify, Vercel and any other static host work too: build with `npm run build` and serve `dist/`. The generated `_headers` file sets long-lived caching for `/assets/` on Cloudflare Pages and Netlify.
+
+## Project layout
+
+```
+site.config.json       your settings
+content/articles/      articles and tool pages (Markdown)
+content/pages/         About, Contact, Privacy Policy, Terms, Disclaimer
+public/                copied to the site root (favicon, images)
+src/build.mjs          static site generator
+src/audit.mjs          AdSense readiness audit
+src/plan.mjs           revenue planner
+src/new.mjs            article scaffolder
+src/serve.mjs          dev server
+src/assets/tools.js    calculators (shared by the build and the browser)
+src/assets/style.css   styles (inlined into each page)
+src/lib/               markdown + ad placement, templates, ads, content loading
+test/                  node:test suites
+```
+
+The legal page templates are a solid starting point, not legal advice. Review them for your country and situation.

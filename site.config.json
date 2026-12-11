@@ -1,0 +1,47 @@
+{
+  "site": {
+    "name": "MoneyMath",
+    "tagline": "Free money calculators and plain-English guides",
+    "description": "Free, accurate calculators for loans, savings and investing, with clear guides that explain the math behind every number.",
+    "headline": "Run the numbers before you decide",
+    "intro": "Free calculators for loans, savings and investing, plus short guides that explain what the results mean for you.",
+    "url": "https://www.example.com",
+    "language": "en",
+    "locale": "en-US",
+    "currency": "USD",
+    "contactEmail": "hello@example.com",
+    "author": {
+      "name": "Your Name",
+      "bio": "Your one-line credentials: who you are and why readers should trust you on this topic.",
+      "url": "/about/"
+    },
+    "articleNote": "This content is for educational purposes only and isn’t financial advice. Numbers are estimates; check the terms of any real product with its provider.",
+    "categoryDescriptions": {
+      "Calculators": "Free calculators that show the real cost of borrowing and the real growth of saving.",
+      "Investing": "Plain-English guides to how investments grow over time."
+    },
+    "verification": {
+      "google": "",
+      "bing": ""
+    }
+  },
+  "adsense": {
+    "client": "ca-pub-0000000000000000",
+    "units": {
+      "inArticle": { "slot": "", "type": "in-article" },
+      "sidebar": { "slot": "", "type": "display" },
+      "afterContent": { "slot": "", "type": "multiplex" },
+      "listing": { "slot": "", "type": "display" }
+    },
+    "inArticle": {
+      "firstAfterParagraph": 2,
+      "minWordsBetween": 350,
+      "max": 3,
+      "minWordsAfter": 150
+    },
+    "adsTxtExtra": []
+  },
+  "analytics": {
+    "ga4": ""
+  }
+}
