@@ -2,6 +2,7 @@
 
 A fast, SEO-ready static site built to **get approved for Google AdSense and earn a high RPM**, plus the tools and plan to grow it:
 
+- **[PROJECT-GUIDE.md](PROJECT-GUIDE.md)**: start here. How the whole project was built, the accounts and tools, how the repo is organized, current status and next steps.
 - **[ADSENSE-SETUP.md](ADSENSE-SETUP.md)**: create your AdSense account correctly, step by step (including the settings you can't change later).
 - **[STRATEGY.md](STRATEGY.md)**: the evidence. What Google's own numbers and current studies say AdSense pays, how long the first payout takes, which ideas fail and why, and the four checks to pass before buying a domain, with sources.
 - **[OUTREACH.md](OUTREACH.md)**: how to earn links: who to write to, when, and three email templates built on the site's data study.
