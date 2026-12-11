@@ -3,7 +3,7 @@ title: About
 description: Who runs {{site.name}}, where its lawn care dates come from, and how to reach us.
 ---
 
-TODO: Add your real story here, in two or three sentences: who you are, why you built this site, and your experience with lawns, gardening or weather data. AdSense reviewers and Google's quality raters look for a real person behind a site.
+{{site.name}} is an independent website run by **{{site.author.name}}**. It is not affiliated with any lawn care brand, retailer, university or government agency.
 
 ## What we do
 

@@ -9,10 +9,10 @@
     "language": "en",
     "locale": "en-US",
     "currency": "USD",
-    "contactEmail": "hello@example.com",
+    "contactEmail": "hello@lawnwindow.com",
     "author": {
-      "name": "Your Name",
-      "bio": "Your one-line credentials: who you are and why readers can trust you on lawns, gardening or weather data.",
+      "name": "Mohamed Yassine Ben Omar",
+      "bio": "Founder of LawnWindow. The dates on this site come from NOAA weather records and published university extension guidance, with every source named.",
       "url": "/about/"
     },
     "articleNote": "Dates are estimates for an area, from the nearest NOAA weather station and published university guidance. Local conditions vary; always follow the product label.",
