@@ -128,7 +128,7 @@ export function cleanPlaceName(name) {
 }
 
 // Official names that differ from what people search for.
-const NAME_FIXES = { 'Boise City': 'Boise' };
+const NAME_FIXES = { 'Boise City': 'Boise', 'Urban Honolulu': 'Honolulu' };
 
 /** Station names arrive in capitals: "DALLAS FAA AP" -> "Dallas FAA AP". */
 export function titleCaseStation(s) {

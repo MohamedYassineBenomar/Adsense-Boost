@@ -82,7 +82,7 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   // A hash of the code that shapes page content: a change to it counts as a change to every page.
   const code = crypto.createHash('sha1');
   for (const f of CONTENT_CODE) if (fs.existsSync(path.join(root, f))) code.update(fs.readFileSync(path.join(root, f)));
-  const ctx = { codeHash: code.digest('hex').slice(0, 12), cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub), extraNav: lawn?.map ? [{ name: 'Map', url: '/map/' }] : [] };
+  const ctx = { codeHash: code.digest('hex').slice(0, 12), cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), ogImage: (name) => (pub(`og/${name}.png`) ? `/og/${name}.png` : undefined), photos: loadPhotos(root, pub), extraNav: lawn?.map ? [{ name: 'Map', url: '/map/' }] : [] };
   // Artwork: a guide with `art: <season> <icon>` gets an illustration, and its share image if one was made (npm run art).
   for (const a of articles) {
     if (a.art) {

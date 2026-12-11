@@ -10,6 +10,9 @@ test('unchanged pages keep their date; changed and new pages get today', () => {
   assert.equal(pages['/b/'].lastmod, '2027-03-10');
   assert.deepEqual(changed, ['/b/', '/c/']);
   assert.equal(merge(current, null, '2027-03-10').changed.length, 3, 'no earlier build: every page is new');
+  const moved = merge(current, { pages: { ...previous.pages, '/old/': { h: '9', lastmod: '2027-03-01' } } }, '2027-03-10');
+  assert.deepEqual(moved.removed, ['/old/'], 'a page that is gone is reported, so search engines see its redirect');
+  assert.equal(moved.pages['/old/'], undefined, 'and it leaves the sitemap');
 });
 
 test('sitemap dates follow the fingerprints for managed pages only', () => {

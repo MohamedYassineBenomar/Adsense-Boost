@@ -44,6 +44,10 @@ All of this happened on 11 December 2026, in one Claude Code cloud session worki
 | 15 | Handover | This guide and `CLAUDE.md`. | `24876a6` |
 | 16 | State pages | The 51 state pages rebuilt as full calendars answering "when to … in <state>" searches. | `0b78857` |
 | 17 | Live map | `/map/`: every area as a dot, coloured by whether each job is open, opening soon, later or done. Rebuilt daily. Link bait for news and forums. | see `git log` |
+| 18 | Growth plan | Outside research turned into a dated plan for 2027: `PLAN-2027.md`. | `7cb8ab8` |
+| 19 | City pages | A short answer at the top, the Illinois Extension note, two reminders in every calendar event, a "Pick your day" planner, and a days early/late line once this season's weather counts. | `ad2987a` |
+| 20 | Search engines | Sitemap dates move only when a page really changes; changed pages are sent to IndexNow. | `808a2ca`, `4d28bfd` |
+| 21 | Share images | 16:9 map cards for home, `/map/`, `/this-week/` and each state page. "Urban Honolulu" (the Census name) renamed Honolulu, with a 301 from the old address. | see `git log` |
 
 ---
 
@@ -126,7 +130,8 @@ data/
   photos.json             photo credits, licenses and crop focus points
   adsense-rpm-estimates.json, niche-crowding-*.json, demand-autocomplete-*.json   research snapshots
 photos-src/               original photos; `npm run art` crops them into public/photos/
-public/                   copied as-is to the site: favicons, manifest, share images (og/), photos/, data/*.csv
+public/                   copied as-is to the site: favicons, manifest, share images (og/), photos/, data/*.csv,
+                          _redirects (301s from old addresses, read by Cloudflare Pages)
 src/
   build.mjs               the site generator: content + data → dist/
   audit.mjs               AdSense readiness audit
@@ -185,7 +190,7 @@ npm run build                     everything above      →  dist/
 2. Cloudflare sees the push and rebuilds: fresh weather, fresh "open now" status.
 3. The job then fast-forwards `main` to production.
 
-**Sitemap dates and IndexNow** (`src/freshness.mjs`, last step of `npm run build:live`): the build hashes what each page says (its dates and statuses, plus the page code) into `dist/fingerprints.json`. On Cloudflare the script reads the live copy (the previous build): unchanged pages keep their sitemap date; changed or new pages get today's date and are sent to IndexNow (Bing, Yandex and others; Google does not use it). Pings go out only from production-branch builds. The key is public by design: `indexNow` in `site.config.json`, served at `/<key>.txt`. The step never fails a build.
+**Sitemap dates and IndexNow** (`src/freshness.mjs`, last step of `npm run build:live`): the build hashes what each page says (its dates and statuses, plus the page code) into `dist/fingerprints.json`. On Cloudflare the script reads the live copy (the previous build): unchanged pages keep their sitemap date; changed or new pages get today's date and are sent to IndexNow (Bing, Yandex and others; Google does not use it). Pages that are gone (removed, or moved with a 301 in `public/_redirects`) are sent too, so the search engines find the redirect sooner. Pings go out only from production-branch builds. The key is public by design: `indexNow` in `site.config.json`, served at `/<key>.txt`. The step never fails a build.
 
 If the workflow file is edited, push it to **both** branches by hand (GitHub does not let the job move a branch across a workflow change).
 
@@ -240,7 +245,7 @@ Guide front matter adds: `art: <season> <icon>` (drawn banner) and optionally `p
 | Kind | Where it comes from |
 |---|---|
 | Logo, 12 task icons, seasonal illustrations | Drawn as SVG in `src/lib/art.mjs` |
-| Favicons, app icons, share images (`public/og/`) | Rendered by `npm run art` |
+| Favicons, app icons, share images (`public/og/`) | Rendered by `npm run art`: 1200×630 for the guides; 1200×675 (16:9) map cards for home, `/map/`, `/this-week/` and each state page (`state-<slug>.png`, zoomed on the state with a dot per area). Rerun after changing the list of areas. |
 | Photos (`public/photos/`) | Originals in `photos-src/`, credits in `data/photos.json`, cropped by `npm run art` into 4 sizes (16:9 at 1200 and 640 px, 4:3, 1:1) |
 
 The photo is each page's share image and is listed in the structured data and the sitemap, so search engines can show it next to the result. `grass-cool` and `grass-warm` are the city-page photos.

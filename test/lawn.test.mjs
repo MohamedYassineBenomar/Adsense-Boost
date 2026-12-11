@@ -275,6 +275,7 @@ test('place names and distances', () => {
   assert.equal(cleanPlaceName('Louisville/Jefferson County metro government (balance)'), 'Louisville');
   assert.equal(cleanPlaceName('Nashville-Davidson metropolitan government (balance)'), 'Nashville');
   assert.equal(cleanPlaceName('San Buenaventura (Ventura) city'), 'Ventura');
+  assert.equal(cleanPlaceName('Urban Honolulu CDP'), 'Honolulu');
   assert.equal(cleanPlaceName('Boise City city'), 'Boise');
   assert.equal(cleanPlaceName('Winston-Salem city'), 'Winston-Salem');
   assert.ok(Math.abs(haversineKm([39.96, -83.0], [41.88, -87.63]) - 444) < 10, 'Columbus to Chicago is about 444 km');

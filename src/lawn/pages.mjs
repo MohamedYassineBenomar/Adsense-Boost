@@ -356,8 +356,10 @@ ${adUnit(cfg, 'afterContent', ctx)}
 </section>
 </article>`;
   const desc = `When to apply pre-emergent, fertilize, seed, aerate and treat grubs in ${name}: typical dates for ${areas.length} ${areas.length === 1 ? 'area' : 'areas'} from 25 years of NOAA data, plus a daily-updated schedule for each city.`;
+  const image = ctx.ogImage?.(`state-${stateSlug(state, stateNames)}`);
   return layout(ctx, {
     path: url,
+    image,
     title: `${name} Lawn Care Calendar ${year}`,
     fullTitle: `${name} Lawn Care Calendar ${year}: Pre-Emergent, Fertilizer & Grass Seed Dates`,
     description: desc,
@@ -367,7 +369,7 @@ ${adUnit(cfg, 'afterContent', ctx)}
     ld: {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'WebPage', name: `${name} lawn care calendar ${year}`, description: desc },
+        { '@type': 'WebPage', name: `${name} lawn care calendar ${year}`, description: desc, ...(image ? { primaryImageOfPage: cfg.site.url + image } : {}) },
         breadcrumbLd(cfg, trail),
       ],
     },
@@ -473,6 +475,7 @@ ${adUnit(cfg, 'listing', ctx)}
 ${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) => `<li class="card"><a href="${a.url}">${a.art ? useIcon(a.art.split(/\s+/)[1], 'ic ic--chip') : ''}<strong>${esc(a.title)}</strong><span>${esc(a.description)}</span></a></li>`).join('')}</ul></section>` : ''}`;
   return layout(ctx, {
     path: '/',
+    image: ctx.ogImage?.('home'),
     title: site.name,
     fullTitle: `${site.name}: ${site.tagline}`,
     description: site.description,
@@ -575,6 +578,7 @@ ${adUnit(cfg, 'afterContent', ctx)}
 </article>`;
   return layout(ctx, {
     path: '/map/',
+    image: ctx.ogImage?.('map'),
     title: 'Lawn Care Map: What to Do Now Across the US',
     fullTitle: 'Lawn Care Map: When to Apply Pre-Emergent, Fertilize and Seed, Live by City',
     description: `Live US map of lawn care timing for ${placed.length} areas: where crabgrass preventer, fertilizer, grass seed, grub control and aeration windows are open now or opening soon. Updated daily.`,
@@ -615,6 +619,7 @@ ${adUnit(cfg, 'afterContent', ctx)}
 </article>`;
   return layout(ctx, {
     path: '/this-week/',
+    image: ctx.ogImage?.('week'),
     title: 'This Week in Lawn Care: What to Do Now, by City',
     description: `Lawn care tasks open now or opening this week in ${models.length} US areas: crabgrass preventer, fertilizer, grass seed, weed killer, grub control. Updated daily.`,
     main,

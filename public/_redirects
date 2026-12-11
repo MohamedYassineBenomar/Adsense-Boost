@@ -1,0 +1,2 @@
+/urban-honolulu-hi /honolulu-hi/ 301
+/urban-honolulu-hi/* /honolulu-hi/:splat 301

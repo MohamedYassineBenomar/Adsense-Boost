@@ -5,6 +5,8 @@
 // the same file from the live site, which is the previous build, and compares:
 //   - unchanged page: it keeps its earlier sitemap date
 //   - changed or new page: today's date, and its URL goes to IndexNow
+//   - page that is gone (removed or moved, see public/_redirects): its URL goes to IndexNow too, so the
+//     search engines come back, find the 404 or the redirect and drop the old address sooner
 // Pings go out only from Cloudflare builds of the production branch (indexNow.productionBranch in
 // site.config.json). The key is public by design and is served at /<key>.txt.
 // This step never fails the build: any problem is logged and the deploy goes ahead.
@@ -26,7 +28,8 @@ export function merge(current, previous, today) {
     pages[p] = { ...cur, lastmod: same ? old.lastmod : today };
     if (!same) changed.push(p);
   }
-  return { pages, changed };
+  const removed = Object.keys(previous?.pages || {}).filter((p) => !current.pages[p]);
+  return { pages, changed, removed };
 }
 
 /** Put each managed page's date into the sitemap; other pages keep the date the build gave them. */
@@ -59,17 +62,17 @@ async function main({ root = ROOT, env = process.env, log = console.log } = {}) 
     }
   }
 
-  const { pages, changed } = merge(current, previous, current.built);
+  const { pages, changed, removed } = merge(current, previous, current.built);
   fs.writeFileSync(file, JSON.stringify({ ...current, pages }));
   const sitemapFile = path.join(dist, 'sitemap.xml');
   fs.writeFileSync(sitemapFile, restamp(fs.readFileSync(sitemapFile, 'utf8'), cfg.site.url, pages));
-  log(`freshness: ${changed.length} of ${Object.keys(pages).length} pages changed${previous ? '' : ' (no earlier build to compare with)'}`);
+  log(`freshness: ${changed.length} of ${Object.keys(pages).length} pages changed${removed.length ? `, ${removed.length} gone` : ''}${previous ? '' : ' (no earlier build to compare with)'}`);
 
-  if (!production || !cfg.indexNow.key || !changed.length) return;
+  if (!production || !cfg.indexNow.key || !(changed.length + removed.length)) return;
   // Without the previous build's prints every page looks changed: ping all of them only on the first run.
   if (!previous && !firstRun) return log('freshness: IndexNow skipped, the previous build could not be read');
   const host = new URL(cfg.site.url).host;
-  const urlList = changed.map((p) => cfg.site.url + p).slice(0, 10000);
+  const urlList = [...changed, ...removed].map((p) => cfg.site.url + p).slice(0, 10000);
   try {
     const res = await fetch(INDEXNOW, {
       method: 'POST',
