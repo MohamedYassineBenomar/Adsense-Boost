@@ -21,7 +21,7 @@ The repository is set up as **LawnWindow**: lawn care dates for every US city. F
 
 Sources: US Census (cities, ZIP areas), NOAA station records through the Regional Climate Centers' ACIS service, and the National Weather Service API. All are public and free to reuse. Timing rules are in `src/lawn/rules.mjs`, each with its source.
 
-**Deploy (Cloudflare Pages):** build command `npm run build:live`, output directory `dist`, Node 22. Then create a deploy hook in Cloudflare Pages and save its URL as the GitHub secret `CF_PAGES_DEPLOY_HOOK`; `.github/workflows/daily-rebuild.yml` triggers a fresh build every morning.
+**Deploy (Cloudflare Pages):** build command `npm run build:live`, output directory `dist`, Node 22. Make the Cloudflare production branch the repository's default branch; `.github/workflows/daily-rebuild.yml` then pushes a one-line commit to it every morning, which starts a fresh build. No secret or deploy hook is needed.
 
 The generic starter (a finance calculator example) lives on in `test/fixtures/` and is what the build tests use.
 
@@ -112,7 +112,7 @@ faq:                         # optional: rendered on the page and as FAQPage sch
 ---
 ```
 
-Articles dated in the future aren't published until a build runs on or after that date (trigger a daily rebuild with a Cloudflare Pages deploy hook to schedule posts). Files in `public/` are copied as-is, so put images in `public/images/`.
+Articles dated in the future aren't published until a build runs on or after that date (the daily rebuild publishes them on the day). Files in `public/` are copied as-is, so put images in `public/images/`.
 
 **Adding a calculator:** add an entry to `TOOLS` in `src/assets/tools.js` (fields, outputs and a `present` function), then use `tool: your-name` in an article. The build validates it and server-renders its default result.
 

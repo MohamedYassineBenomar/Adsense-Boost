@@ -1,10 +1,13 @@
 # Rebuilds the live site every morning so each city page shows yesterday's temperatures
 # and the latest National Weather Service forecast.
 #
-# Setup (once): in Cloudflare Pages → your project → Settings → Builds → Deploy hooks, create a hook
-# for the production branch and copy its URL. In GitHub → this repository → Settings → Secrets and
-# variables → Actions, add it as a secret named CF_PAGES_DEPLOY_HOOK.
-# The Cloudflare build command must be `npm run build:live` (output directory: dist).
+# How it works: Cloudflare Pages builds the site on every push to its production branch. This job
+# writes the time to `.last-rebuild` and pushes that one-line commit to the branch it runs from,
+# which starts a fresh build. It needs no secrets and no deploy hook.
+#
+# Requirements: the branch this file lives on must be both the repository's default branch (GitHub
+# only runs schedules from the default branch) and the Cloudflare Pages production branch, with
+# build command `npm run build:live` and output directory `dist`.
 name: Daily rebuild
 
 on:
@@ -14,14 +17,34 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Trigger a Cloudflare Pages build
+      - name: Push a dated commit to start a Cloudflare Pages build
         env:
-          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          if [ -z "$HOOK" ]; then echo "CF_PAGES_DEPLOY_HOOK is not set"; exit 1; fi
-          curl -fsS -X POST "$HOOK" > /dev/null
-          echo "Build triggered"
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" site
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +%FT%TZ > .last-rebuild
+          git add .last-rebuild
+          git commit --quiet -m "Daily rebuild $(date -u +%F)"
+          for attempt in 1 2 3; do
+            if git push --quiet origin "HEAD:$BRANCH"; then echo "Build triggered"; exit 0; fi
+            sleep 10
+            git pull --quiet --rebase origin "$BRANCH"
+          done
+          echo "Could not push after 3 attempts"
+          exit 1
