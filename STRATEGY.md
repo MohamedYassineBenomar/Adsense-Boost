@@ -149,6 +149,10 @@ Each task follows a published university rule, with every area's own NOAA frost 
 | Cool-season seeding | Illinois: done 45+ days before first frost; window 75–45 days before | Within about 8 days of Purdue, Minnesota, UMass, Penn State, NC State and UGA windows on average. |
 | Warm-season feeding | Texas A&M: first ~6 weeks after last frost, last 6+ weeks before first frost | Last-feeding deadline: Amarillo Sep 15 (Texas A&M: Sep 15), Austin Oct 20 (Oct 15), Dallas Oct 19 (Oct 1: the airport station's frost comes later; the window opens Sep 28). |
 | Grub control | Iowa State: Japanese beetle emergence, 1,030–2,150 degree days (base 50°F) from Jan 1 | Covers Purdue's early–mid July and UMass's mid-June–early August. Not shown where winters are too warm for the model. |
+| Spring weed killer | Purdue Broadleaf Timer: 150–600 degree days (base 50°F) from Feb 15 | Indianapolis Apr 17 – May 27 (Purdue: not before mid-April). Minneapolis May 7 – Jun 10 (Minnesota: late April to early June). Shown only in continental climates, where the timer was built. |
+| Fall weed killer | Purdue: mid-September to early November, set as 38 days before to 7 days after first frost | Indianapolis Sep 20 – Nov 4. Minneapolis Sep 13 – Oct 28 (Minnesota: Sep 15 – Oct 15). Des Moines Sep 12 – Oct 27 (Iowa State: mid-September to early November). |
+| Dethatching | Clemson and Penn State: late summer to early fall for cool-season grass, after green-up to early summer for warm-season grass | Minneapolis Aug 17 – Sep 26 (Minnesota: mid-August through September). |
+| Dormant seeding | Minnesota: soil at 40°F or colder. The window opens 2 weeks after the normal daily mean falls below 40°F | Minneapolis Nov 23 – Mar 17 (Minnesota: early November to mid-March). Des Moines Dec 1 – Feb 26 (Iowa State: late November to early February). Not shown where the cold spell lasts under 5 weeks. |
 
 The guide pages cite every source.
 

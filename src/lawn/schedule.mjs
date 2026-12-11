@@ -3,8 +3,10 @@ import { cumulative, crossing, doy, gdd, label, mmdd } from './model.mjs';
 
 const DAY = 86400000;
 
-/** UTC Date for a day-of-year in a given year. */
+/** UTC Date for a day-of-year in a given year. Negative days fall in the year before, days past 364 in the year after. */
 export function dateOf(year, d) {
+  if (d < 0) return dateOf(year - 1, d + 365);
+  if (d > 364) return dateOf(year + 1, d - 365);
   const [m, day] = mmdd(d).split('-').map(Number);
   return new Date(Date.UTC(year, m - 1, day));
 }
@@ -109,6 +111,20 @@ function windowOf(w, climate, season, { live, today }) {
     if (end == null) end = from + (w.days || 30);
     return { start: from, end: clampDay(end), basis: 'typical' };
   }
+  if (w.type === 'cold') {
+    // The cold season: from `lead` days after the normal daily mean falls to `below` in fall until `lead`
+    // days before it rises back in late winter. It opens in the calendar year before the season year,
+    // so `start` is negative (days before January 1).
+    const { tmax, tmin } = climate.normals;
+    const mean = tmax.map((mx, i) => (mx + tmin[i]) / 2);
+    const down = normalCrossing(mean, w.below, 'down', 181, 364);
+    const up = normalCrossing(mean, w.below, 'up', 1, 180);
+    if (down == null || up == null) return null;
+    const start = down + (w.lead || 0) - 365;
+    const end = up - (w.lead || 0);
+    if (end - start < (w.minDays || 0)) return null;
+    return { start, end, basis: 'typical' };
+  }
   if (w.type === 'fixed') return { start: doy(w.from), end: doy(w.to), basis: 'typical' };
   throw new Error(`unknown rule type ${w.type}`);
 }
@@ -146,7 +162,9 @@ export function schedule(rules, climate, season, now, grass) {
   return rules
     .filter((r) => r.grass === 'all' || r.grass === grass)
     .map((r) => {
-      const win = windowFor(r, climate, live ? season : null, { live, today });
+      const found = windowFor(r, climate, live ? season : null, { live, today });
+      // A winter window opens before January 1 (start < 0). Once it has closed, show the coming winter's.
+      const win = found && found.start < 0 && today > found.end ? { ...found, start: found.start + 365, end: found.end + 365 } : found;
       return { rule: r, win, status: statusOf(win, today, r.naText), year };
     })
     .sort((a, b) => (a.win?.start ?? 999) - (b.win?.start ?? 999));

@@ -4,6 +4,7 @@
 //   frost   days before/after the typical (median) first fall or last spring frost
 //   normal  when the smoothed daily normal temperature (max, min or mean) crosses `from` (and `to`)
 //   fixed   calendar dates
+//   cold    the cold season: after the normal daily mean falls to `below` in fall, until it rises back
 // Optional fields:
 //   fallback  a second `when`, used where the first does not apply (e.g. frost rules where frost is rare)
 //   early     gdd only: earlier windows for warm-winter climates, where extension calendars apply sooner
@@ -25,6 +26,11 @@ export const GRASS = {
 const meanAt = (climate, i) => (climate.normals.tmax[i] + climate.normals.tmin[i]) / 2;
 const JAN15 = 14;
 const JUL15 = 195;
+/** The coldest smoothed daily mean of the year. At 60°F or more there is no real winter and grass never fully stops. */
+const coldestMean = (climate) => Math.min(...climate.normals.tmax.map((mx, i) => (mx + climate.normals.tmin[i]) / 2));
+const hasWinter = (climate) => coldestMean(climate) < 60;
+/** Cold winters and hot summers (a 35°F swing between the January and July means): the Midwest, Northeast, Plains, interior West. */
+const continental = (climate) => meanAt(climate, JAN15) < 50 && meanAt(climate, JUL15) - meanAt(climate, JAN15) >= 35;
 
 /**
  * Which grass most lawns in an area have, from its climate. There is no national line: the transition
@@ -56,6 +62,16 @@ const SRC = {
   umassGrub: { name: 'UMass Amherst, white grub control', url: 'https://www.umass.edu/agriculture-food-environment/turf/fact-sheets/current-insecticide-approaches-for-white-grub-control' },
   clemsonAer: { name: 'Clemson HGIC, aerating lawns', url: 'https://hgic.clemson.edu/factsheet/aerating-lawns/' },
   isuAer: { name: 'Iowa State University, when to aerate', url: 'https://yardandgarden.extension.iastate.edu/faq/when-best-time-aerate-lawn' },
+  purdueBroadleaf: { name: 'Purdue Extension, Control of Broadleaf Weeds in Home Lawns (AY-9)', url: 'https://www.extension.purdue.edu/extmedia/AY/AY-9-W.pdf' },
+  isuBroadleaf: { name: 'Iowa State University, when to apply a broadleaf herbicide', url: 'https://yardandgarden.extension.iastate.edu/faq/when-best-time-apply-broadleaf-herbicide-lawn' },
+  umnWeeds: { name: 'University of Minnesota Extension, managing weeds in lawns', url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/lawns-and-landscapes-in-minnesota/lawn-weeds' },
+  clemsonThatch: { name: 'Clemson HGIC, controlling thatch in lawns', url: 'https://hgic.clemson.edu/factsheet/controlling-thatch-in-lawns/' },
+  psuThatch: { name: 'Penn State Extension, managing thatch in lawns', url: 'https://extension.psu.edu/managing-thatch-in-lawns' },
+  umnCal: { name: 'University of Minnesota Extension, lawn care calendar', url: 'https://extension.umn.edu/planting-and-growing-guides/lawn-care-calendar' },
+  umnDormant: { name: 'University of Minnesota Extension, dormant seeding', url: 'https://extension.umn.edu/lawn-care/dormant-seeding' },
+  ksuDormant: { name: 'Kansas State University, dormant seeding', url: 'https://www.k-state.edu/news/turf/articles/2026/10/missed-the-fall-seeding-window-dormant-seeding-may-be-an-option.html' },
+  isuSeed: { name: 'Iowa State University, seeding a new lawn', url: 'https://yardandgarden.extension.iastate.edu/how-to/seeding-new-lawn' },
+  unlDormant: { name: 'Nebraska Extension, dormant lawn seeding', url: 'https://lancaster.unl.edu/dormant-lawn-seeding/' },
 };
 export const SOURCES = SRC;
 
@@ -152,6 +168,7 @@ export const RULES = [
     short: 'Grass seed or sod',
     grass: 'warm',
     when: { type: 'normal', measure: 'mean', from: 68, days: 60 },
+    applies: hasWinter, // where it never cools off, the 68°F crossing is only a January dip
     naText: 'Warm all year: plant in late spring or early summer for the strongest growth',
     guide: '/when-to-plant-grass-seed/',
     calendarNote: 'Warm-season grass seed needs soil at 65°F or more; plant in late spring and early summer so it establishes before fall.',
@@ -192,9 +209,84 @@ export const RULES = [
     short: 'Aeration',
     grass: 'warm',
     when: { type: 'normal', measure: 'mean', from: 68, days: 75 },
+    applies: hasWinter, // where it never cools off, the 68°F crossing is only a January dip
     naText: 'Warm all year: aerate in late spring or summer while the grass grows fast',
     guide: '/when-to-aerate-your-lawn/',
     calendarNote: 'Aerate in late spring and summer, when warm-season grass is growing fastest and frost risk is over.',
     source: SRC.clemsonAer,
+  },
+  {
+    id: 'dormant-seed-cool',
+    question: 'When can I dormant seed my lawn in {city}?',
+    title: 'Dormant seeding (for thin or bare lawns)',
+    short: 'Dormant seeding',
+    grass: 'cool',
+    // Extension programs put dormant seeding where soil is at 40°F or colder. Soil lags the air in fall, and
+    // Kansas State found mid-November seedings sprouted too early, so the window starts two weeks after the
+    // normal daily mean falls to 40°F and ends two weeks before it rises back.
+    when: { type: 'cold', below: 40, lead: 14, minDays: 35 },
+    naText: 'Winters here are too mild: the soil does not stay cold enough to keep seed dormant. Seed in early fall instead',
+    guide: '/dormant-seeding/',
+    calendarNote: 'Seed onto cold soil (40°F or below) so it waits for spring. Skip crabgrass preventer on the seeded area: most kinds stop grass seed too.',
+    source: SRC.umnDormant,
+    also: [SRC.ksuDormant, SRC.isuSeed, SRC.unlDormant],
+  },
+  {
+    id: 'broadleaf-spring-cool',
+    question: 'When should I spray dandelions in spring in {city}?',
+    title: 'Spring weed killer (dandelions, clover)',
+    short: 'Spring weed killer',
+    grass: 'cool',
+    // Purdue Broadleaf Timer, as run by Michigan State's GDD Tracker: base 50°F from February 15. Ester
+    // products 110-150, either kind 150-200, amine products 200-600. The window here is the amine-capable
+    // range, since esters are for the cool start of the season only.
+    when: { type: 'gdd', base: 50, start: '02-15', from: 150, to: 600 },
+    // Built and run for the Midwest and Northeast. In mild maritime climates (Pacific coast) dandelions
+    // flower weeks before the count gets there, so the model is not used.
+    applies: continental,
+    naText: 'Not timed here: the model was built for the Midwest and Northeast. Spray when dandelions are in flower',
+    guide: '/when-to-apply-weed-killer/',
+    calendarNote: 'The second-best time of year, once dandelions are flowering. Fall treatment works better and is safer for nearby plants.',
+    source: SRC.msu,
+    also: [SRC.purdueBroadleaf, SRC.umnWeeds],
+  },
+  {
+    id: 'broadleaf-fall-cool',
+    question: 'When is the best time to kill dandelions and clover in {city}?',
+    title: 'Fall weed killer (best time of year)',
+    short: 'Fall weed killer',
+    grass: 'cool',
+    when: { type: 'frost', anchor: 'firstFall', fromDays: -38, toDays: 7 },
+    naText: 'Frost is rare here: treat broadleaf weeds in fall while they are still growing',
+    guide: '/when-to-apply-weed-killer/',
+    calendarNote: 'The best time of year for dandelions, clover and plantain: in fall they move food down to their roots and carry the weed killer with it.',
+    source: SRC.purdueBroadleaf,
+    also: [SRC.isuBroadleaf, SRC.umnWeeds],
+  },
+  {
+    id: 'dethatch-cool',
+    question: 'When should I dethatch my lawn in {city}?',
+    title: 'Dethatching (power raking)',
+    short: 'Dethatching',
+    grass: 'cool',
+    when: { type: 'frost', anchor: 'firstFall', fromDays: -65, toDays: -25 },
+    fallback: { type: 'fixed', from: '09-15', to: '10-31' },
+    guide: '/when-to-dethatch-your-lawn/',
+    calendarNote: 'Only needed when the thatch layer is more than half an inch thick. Late summer to early fall gives the grass cool weather to recover.',
+    source: SRC.clemsonThatch,
+    also: [SRC.psuThatch, SRC.umnCal],
+  },
+  {
+    id: 'dethatch-warm',
+    question: 'When should I dethatch my lawn in {city}?',
+    title: 'Dethatching (vertical mowing)',
+    short: 'Dethatching',
+    grass: 'warm',
+    when: { type: 'normal', measure: 'mean', from: 68, days: 60 },
+    applies: hasWinter, // where it never cools off, the 68°F crossing is only a January dip
+    naText: 'Warm all year: dethatch in late spring or early summer while the grass grows fast',
+    guide: '/when-to-dethatch-your-lawn/',
+    calendarNote: 'Only needed when the thatch layer is more than half an inch thick. Wait until the lawn has fully greened up and is growing fast; avoid hot, dry spells.',
+    source: SRC.clemsonThatch,
   },
 ];

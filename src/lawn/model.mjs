@@ -21,9 +21,9 @@ export function mmdd(n) {
   return `${String(m + 1).padStart(2, '0')}-${String(i - MONTH_START[m] + 1).padStart(2, '0')}`;
 }
 
-/** Day of year -> "Apr 12". */
+/** Day of year -> "Apr 12". Days outside 0-364 wrap into the neighbouring year (-1 is Dec 31). */
 export function label(n) {
-  const [m, d] = mmdd(n).split('-').map(Number);
+  const [m, d] = mmdd(((Math.round(n) % 365) + 365) % 365).split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}`;
 }
 

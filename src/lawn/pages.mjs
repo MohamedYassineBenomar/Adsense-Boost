@@ -143,7 +143,7 @@ export function areaPage(ctx, m, others, now) {
   const main = `<article class="article area">
 ${crumbs(trail)}
 <h1>${esc(m.name)}, ${esc(m.state)} lawn care schedule ${year}</h1>
-<p class="lede">When to put down crabgrass preventer, fertilize, seed and treat for grubs in ${esc(m.name)}, worked out from ${c.years} years of NOAA weather records and updated daily with this season's temperatures and the National Weather Service forecast.</p>
+<p class="lede">When to put down crabgrass preventer, fertilize, seed, spray weeds, dethatch and treat for grubs in ${esc(m.name)}, worked out from ${c.years} years of NOAA weather records and updated daily with this season's temperatures and the National Weather Service forecast.</p>
 ${nowBox(m, now)}
 <section>
 <h2 id="schedule">Your ${year} schedule</h2>
@@ -325,7 +325,7 @@ ${adUnit(cfg, 'afterContent', ctx)}
   return layout(ctx, {
     path: '/this-week/',
     title: 'This Week in Lawn Care: What to Do Now, by City',
-    description: `Lawn care tasks open now or opening this week in ${models.length} US areas: crabgrass preventer, fertilizer, grass seed, grub control. Updated daily.`,
+    description: `Lawn care tasks open now or opening this week in ${models.length} US areas: crabgrass preventer, fertilizer, grass seed, weed killer, grub control. Updated daily.`,
     main,
     sidebar: false,
   });
@@ -351,7 +351,7 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
       const events = m.plans[g]
         .filter((s) => s.win && s.status.key !== 'na' && !s.win.tooWarm)
         .map((s) => ({
-          uid: `${m.slug}-${g}-${s.rule.id}-${s.year}@${cfg.site.url.replace(/^https?:\/\//, '')}`,
+          uid: `${m.slug}-${g}-${s.rule.id}-${dateOf(s.year, s.win.end).getUTCFullYear()}@${cfg.site.url.replace(/^https?:\/\//, '')}`,
           title: `Lawn: ${s.rule.short}`,
           start: dateOf(s.year, s.win.start),
           end: dateOf(s.year, s.win.end),

@@ -7,7 +7,7 @@ description: Who runs {{site.name}}, where its lawn care dates come from, and ho
 
 ## What we do
 
-{{site.name}} answers one question for every US city: **when** to do each lawn job. Crabgrass preventer, fertilizer, grass seed, grub control and aeration all depend on the weather where you live, so a month-by-month calendar written for the whole country is wrong for most lawns. We work the dates out for your area instead, and update them every day.
+{{site.name}} answers one question for every US city: **when** to do each lawn job. Crabgrass preventer, fertilizer, grass seed, weed killer, grub control, aeration and dethatching all depend on the weather where you live, so a month-by-month calendar written for the whole country is wrong for most lawns. We work the dates out for your area instead, and update them every day.
 
 ## Where the dates come from
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { doy, mmdd, label, gdd, cumulative, crossing, percentile, lastFrost, firstFrost, byYear } from '../src/lawn/model.mjs';
 import { summarize } from '../src/lawn/climate.mjs';
-import { windowFor, statusOf, seasonGdd, schedule, seasonOf } from '../src/lawn/schedule.mjs';
+import { windowFor, statusOf, seasonGdd, schedule, seasonOf, dateOf } from '../src/lawn/schedule.mjs';
 import { forecastDays } from '../src/lawn/season.mjs';
 import { ics } from '../src/lawn/render-parts.mjs';
 import { cleanPlaceName, haversineKm, unzipFirst } from '../src/lawn/lib.mjs';
@@ -144,7 +144,57 @@ test('from December the schedule shows next year', () => {
   assert.deepEqual(seasonOf(new Date(Date.UTC(2026, 11, 11))), { year: 2027, today: doy('12-11') - 365 });
   const c = summarize(syntheticRows());
   const plan = schedule(RULES, c, null, new Date(Date.UTC(2026, 11, 11)), 'cool');
-  assert.ok(plan.every((p) => p.year === 2027 && ['upcoming', 'na'].includes(p.status.key)));
+  assert.ok(plan.every((p) => p.year === 2027));
+  // Only the winter job is open in December; everything else is still to come.
+  assert.deepEqual(plan.filter((p) => p.status.key === 'open').map((p) => p.rule.id), ['dormant-seed-cool']);
+  assert.ok(plan.every((p) => ['upcoming', 'na', 'open'].includes(p.status.key)));
+});
+
+test('a winter window opens before January 1 and rolls on to the next winter', () => {
+  assert.equal(label(-1), 'Dec 31');
+  assert.equal(label(365), 'Jan 1');
+  assert.equal(dateOf(2027, -1).toISOString().slice(0, 10), '2026-12-31');
+  assert.equal(dateOf(2027, 365).toISOString().slice(0, 10), '2028-01-01');
+
+  const rule = RULES.find((r) => r.id === 'dormant-seed-cool');
+  const c = summarize(syntheticRows({ meanJan: 18 }));
+  const w = windowFor(rule, c, null);
+  assert.ok(w.start < 0 && w.start >= -61, `opens in November or December: ${label(w.start)}`);
+  assert.ok(w.end > doy('02-01') && w.end < doy('04-15'), `closes in late winter: ${label(w.end)}`);
+  const mean = c.normals.tmax.map((mx, i) => (mx + c.normals.tmin[i]) / 2);
+  assert.ok(mean[w.start + 365] < 40 && mean[w.end] < 40, 'the whole window is colder than 40°F');
+
+  const row = (date) => schedule(RULES, c, null, date, 'cool').find((p) => p.rule.id === rule.id);
+  assert.equal(row(new Date(Date.UTC(2026, 11, 20))).status.key, 'open', 'open in December, in the 2027 season');
+  assert.equal(row(new Date(Date.UTC(2027, 0, 20))).status.key, 'open');
+  const summer = row(new Date(Date.UTC(2027, 5, 1)));
+  assert.equal(summer.status.key, 'upcoming', 'after it closes, the coming winter is shown');
+  assert.equal(summer.win.start, w.start + 365);
+  assert.equal(summer.status.text, `Opens around ${label(w.start)}`);
+  assert.equal(dateOf(summer.year, summer.win.end).getUTCFullYear(), 2028, 'and it ends in the following year');
+  const plan = schedule(RULES, c, null, new Date(Date.UTC(2027, 5, 1)), 'cool');
+  assert.equal(plan.filter((p) => p.win).at(-1).rule.id, rule.id, 'listed last once it is the next winter');
+  assert.equal(row(new Date(Date.UTC(2027, 10, 30))).status.key, 'open', 'open again in late November');
+
+  // Mild winters: the seed would sprout, so there is no window, only advice.
+  const mild = summarize(syntheticRows({ meanJan: 45 }));
+  assert.equal(windowFor(rule, mild, null), null);
+  assert.match(statusOf(null, 10, rule.naText).text, /too mild/);
+});
+
+test('model limits: the weed killer timer needs a continental climate, summer jobs need a winter', () => {
+  const spring = RULES.find((r) => r.id === 'broadleaf-spring-cool');
+  const w = windowFor(spring, summarize(syntheticRows()), null);
+  assert.ok(w.start > doy('03-15') && w.start < doy('06-15') && w.end > w.start + 20, `${label(w.start)} – ${label(w.end)}`);
+  const maritime = summarize(syntheticRows({ meanJan: 42, meanJul: 66 }));
+  assert.equal(windowFor(spring, maritime, null), null, 'a 24°F swing is not the climate the timer was built for');
+
+  const tropical = summarize(syntheticRows({ meanJan: 66, meanJul: 84 }));
+  for (const id of ['seed-warm', 'aerate-warm', 'dethatch-warm']) {
+    const rule = RULES.find((r) => r.id === id);
+    assert.equal(windowFor(rule, tropical, null), null, `${id}: no January date where it never cools off`);
+    assert.ok(windowFor(rule, summarize(syntheticRows({ meanJan: 50, meanJul: 84 })), null), `${id}: dated where there is a winter`);
+  }
 });
 
 test('status text counts down to the window and closes it', () => {
