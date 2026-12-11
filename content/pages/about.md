@@ -3,7 +3,7 @@ title: About
 description: Who runs {{site.name}}, where its lawn care dates come from, and how to reach us.
 ---
 
-{{site.name}} is an independent website run by **{{site.author.name}}**. It is not affiliated with any lawn care brand, retailer, university or government agency.
+{{site.name}} is an independent website. Its guides are published under the pen name **{{site.author.name}}**. It is not affiliated with any lawn care brand, retailer, university or government agency.
 
 ## What we do
 

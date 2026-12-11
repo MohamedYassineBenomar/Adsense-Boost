@@ -14,6 +14,7 @@ Links from real sites are what move a new site up in Google. This is the honest 
 
 - **Send by hand, from hello@lawnwindow.com.** About 10 emails a week. No bulk tools.
 - **One city per email**, with that city's numbers from the study table or the data file.
+- **Sign with a first name only**, then "LawnWindow". Your full name is not needed. Do not sign as a doctor or expert you are not.
 - **One follow-up** after 7 days if there is no answer. Then stop.
 - **Never pay for a link**, swap links, or use a link-building service. Google penalizes all three.
 - **Do not paste links into forums or comment sections.** Answer a question properly, and link only if the page is the answer.
@@ -57,7 +58,7 @@ Fill the brackets from the study table. Example values are for Chicago.
 >
 > You are welcome to use the numbers with a link as the source. I am happy to answer questions.
 >
-> [Your name]
+> [First name]
 > LawnWindow
 
 ## Template B: extension offices, Master Gardeners, garden clubs
@@ -72,7 +73,7 @@ Fill the brackets from the study table. Example values are for Chicago.
 >
 > If it is useful to your members, you are welcome to link to it or mention it in your newsletter. If you see a date that disagrees with your local experience, I would like to hear it, and I will check it.
 >
-> [Your name]
+> [First name]
 > LawnWindow
 
 ## Template C: bloggers with a related article
@@ -88,7 +89,7 @@ Fill the brackets from the study table. Example values are for Chicago.
 > The table and method are here, free to cite:
 > https://www.lawnwindow.com/crabgrass-timing-by-year/
 >
-> [Your name]
+> [First name]
 > LawnWindow
 
 ## Keep a simple log
