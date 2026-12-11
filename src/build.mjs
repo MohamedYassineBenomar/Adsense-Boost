@@ -17,6 +17,10 @@ import { scene, sceneAlt, SEASON_NAMES } from './lib/art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+/** Files whose code decides what the pages say (not how they look). */
+const CONTENT_CODE = ['src/lawn/pages.mjs', 'src/lawn/rules.mjs', 'src/lawn/schedule.mjs', 'src/lawn/render-parts.mjs', 'src/lib/templates.mjs'];
+const shortHash = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 16);
+
 function sitemap(cfg, entries) {
   const image = (u) => `<image:image><image:loc>${esc(cfg.site.url + u)}</image:loc></image:image>`;
   const urls = entries
@@ -75,7 +79,10 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   const lawnJs = lawn ? fs.readFileSync(path.join(root, 'src', 'assets', 'lawn.js')) : null;
   const lawnSrc = lawn ? `/assets/lawn.${crypto.createHash('sha256').update(lawnJs).digest('hex').slice(0, 10)}.js` : null;
   const pub = (p) => fs.existsSync(path.join(root, 'public', p));
-  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub), extraNav: lawn?.map ? [{ name: 'Map', url: '/map/' }] : [] };
+  // A hash of the code that shapes page content: a change to it counts as a change to every page.
+  const code = crypto.createHash('sha1');
+  for (const f of CONTENT_CODE) if (fs.existsSync(path.join(root, f))) code.update(fs.readFileSync(path.join(root, f)));
+  const ctx = { codeHash: code.digest('hex').slice(0, 12), cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub), extraNav: lawn?.map ? [{ name: 'Map', url: '/map/' }] : [] };
   // Artwork: a guide with `art: <season> <icon>` gets an illustration, and its share image if one was made (npm run art).
   for (const a of articles) {
     if (a.art) {
@@ -124,13 +131,16 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   out('404.html', notFoundPage(ctx));
 
   const entries = [
-    { path: '/', lastmod: articles[0]?.updated },
-    ...articles.filter((a) => !a.noindex).map((a) => ({ path: a.url, lastmod: a.updated, images: a.photo ? [a.photo.url] : [] })),
+    { path: '/', lastmod: articles[0]?.updated, ...(lawnOut ? { managed: true, fp: [lawnOut.homeFp, articles.slice(0, 12).map((a) => a.slug)] } : {}) },
+    ...articles.filter((a) => !a.noindex).map((a) => ({ path: a.url, lastmod: a.updated, images: a.photo ? [a.photo.url] : [], fp: [isoDate(a.updated), a.title, shortHash(a.body)] })),
     ...categories.map((c) => ({ path: c.url, lastmod: c.articles.reduce((d, a) => (a.updated > d ? a.updated : d), c.articles[0].updated) })),
     ...pages.filter((p) => !p.noindex).map((p) => ({ path: p.url })),
     ...(lawnOut ? lawnOut.entries : []),
   ];
   writeFile(path.join(outDir, 'sitemap.xml'), sitemap(cfg, entries));
+  // What each page says, hashed: src/freshness.mjs compares it with the live site after a production build.
+  const prints = entries.map((e) => [e.path, { h: shortHash(JSON.stringify(e.fp ?? [e.lastmod ? isoDate(e.lastmod) : null])), ...(e.managed ? { managed: true } : {}) }]);
+  writeFile(path.join(outDir, 'fingerprints.json'), JSON.stringify({ built: isoDate(now), pages: Object.fromEntries(prints) }));
   writeFile(path.join(outDir, 'feed.xml'), rss(cfg, articles));
   writeFile(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.site.url}/sitemap.xml\n`);
   writeFile(path.join(outDir, '_headers'), HEADERS);

@@ -58,5 +58,9 @@
   },
   "lawn": {
     "maxKm": 40
+  },
+  "indexNow": {
+    "key": "6cbac2618cd6b4a0c908e2752a9e54bd",
+    "productionBranch": "ccr-0d7aaa7e-vtavy3"
   }
 }

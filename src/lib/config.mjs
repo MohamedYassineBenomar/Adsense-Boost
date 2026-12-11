@@ -38,5 +38,7 @@ export function loadConfig(root) {
   adsense.inArticle = { firstAfterParagraph: 2, minWordsBetween: 350, max: 3, minWordsAfter: 150, ...adsense.inArticle };
   adsense.adsTxtExtra = Array.isArray(adsense.adsTxtExtra) ? adsense.adsTxtExtra : [];
 
-  return { site, adsense, analytics: { ...raw.analytics } };
+  // IndexNow: the key (also served at /<key>.txt) and the branch whose builds may send pings.
+  const indexNow = { key: String(raw.indexNow?.key || ''), productionBranch: String(raw.indexNow?.productionBranch || '') };
+  return { site, adsense, analytics: { ...raw.analytics }, indexNow };
 }

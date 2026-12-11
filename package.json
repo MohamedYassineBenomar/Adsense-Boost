@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node src/serve.mjs",
     "build": "node src/build.mjs",
-    "build:live": "node src/lawn/season.mjs; node src/build.mjs",
+    "build:live": "node src/lawn/season.mjs; node src/build.mjs && node src/freshness.mjs",
     "audit": "node src/audit.mjs",
     "plan": "node src/plan.mjs",
     "new": "node src/new.mjs",

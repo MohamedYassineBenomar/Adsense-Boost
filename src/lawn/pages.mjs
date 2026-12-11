@@ -633,11 +633,16 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
   }
   const entries = [];
   const generated = new Date(`${lawn.generated}T00:00:00Z`);
+  // Fingerprints of what each page says (dates and statuses, plus the page code), so the sitemap date
+  // and IndexNow move only on a real change, not on the daily countdown.
+  const code = ctx.codeHash || '';
+  const plansSig = (m) => Object.values(m.plans).map((plan) => plan.map((s) => [s.rule.id, s.win?.start ?? null, s.win?.end ?? null, s.status.key]));
+  const statusSig = models.map((m) => [m.slug, m.plans[m.grass].map((s) => s.status.key[0]).join('')]);
 
   for (const m of models) {
     const others = byState.get(m.state).filter((o) => o !== m).slice(0, 30);
     out(`/${m.slug}/`, areaPage(ctx, m, others, now));
-    entries.push({ path: `/${m.slug}/`, lastmod: m.season ? now : generated });
+    entries.push({ path: `/${m.slug}/`, lastmod: m.season ? now : generated, managed: true, fp: [code, plansSig(m), seasonShift(m, now)?.days ?? null] });
     for (const g of Object.keys(GRASS)) {
       const events = m.plans[g]
         .filter((s) => s.win && s.status.key !== 'na' && !s.win.tooWarm)
@@ -664,14 +669,14 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
   for (const [state, list] of byState) {
     const url = `/states/${stateSlug(state, ctx.stateNames)}/`;
     out(url, statePage(ctx, state, list.sort((a, b) => b.population - a.population), now));
-    entries.push({ path: url, lastmod: generated });
+    entries.push({ path: url, lastmod: generated, managed: true, fp: [code, state, list.map((m) => m.slug)] });
   }
 
   out('/this-week/', weekPage(ctx, models, now));
-  entries.push({ path: '/this-week/', lastmod: now });
+  entries.push({ path: '/this-week/', lastmod: now, managed: true, fp: [code, statusSig] });
   if (lawn.map) {
     out('/map/', mapPage(ctx, models, lawn.map, now));
-    entries.push({ path: '/map/', lastmod: now });
+    entries.push({ path: '/map/', lastmod: now, managed: true, fp: [code, statusSig] });
   }
 
   // ZIP finder data: /zip/<first 3 digits>.json -> { zip: [slug, km] }, and /zip/areas.json for geolocation.
@@ -685,5 +690,5 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
   for (const [k, v] of Object.entries(shards)) writeFile(path.join(outDir, 'zip', `${k}.json`), JSON.stringify(v));
   writeFile(path.join(outDir, 'zip', 'areas.json'), JSON.stringify(models.map((m) => [m.slug, Number(m.lat.toFixed(3)), Number(m.lon.toFixed(3))])));
 
-  return { models, entries, home: () => lawnHome(ctx, models, now) };
+  return { models, entries, homeFp: [code, statusSig], home: () => lawnHome(ctx, models, now) };
 }

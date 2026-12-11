@@ -185,6 +185,8 @@ npm run build                     everything above      →  dist/
 2. Cloudflare sees the push and rebuilds: fresh weather, fresh "open now" status.
 3. The job then fast-forwards `main` to production.
 
+**Sitemap dates and IndexNow** (`src/freshness.mjs`, last step of `npm run build:live`): the build hashes what each page says (its dates and statuses, plus the page code) into `dist/fingerprints.json`. On Cloudflare the script reads the live copy (the previous build): unchanged pages keep their sitemap date; changed or new pages get today's date and are sent to IndexNow (Bing, Yandex and others; Google does not use it). Pings go out only from production-branch builds. The key is public by design: `indexNow` in `site.config.json`, served at `/<key>.txt`. The step never fails a build.
+
 If the workflow file is edited, push it to **both** branches by hand (GitHub does not let the job move a branch across a workflow change).
 
 ### Timing engine
