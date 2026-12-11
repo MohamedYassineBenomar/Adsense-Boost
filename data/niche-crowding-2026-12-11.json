@@ -1,0 +1,1277 @@
+{
+  "source": "Verisign .com registry (RDAP, https://rdap.verisign.com/com/v1/domain/<name>.com) for registration dates; each registered name's home page and sitemap.xml for the rest",
+  "checked": "2026-12-11",
+  "method": "For each niche, a list of the obvious .com brand names was written first, then looked up with `npm run niche`. \"calculatorSite\" was set by reading each live site's title. Only .com was checked, so French and German counts understate those markets (.fr and .de are common there).",
+  "limits": "A registered name is not proof of traffic or income. The name lists are a sample, not a census.",
+  "groups": {
+    "en": {
+      "label": "Home-project calculators, English names",
+      "totals": {
+        "names": 31,
+        "registered": 31,
+        "free": 0,
+        "registeredLast12Months": 21,
+        "liveSites": 18,
+        "withAdSenseCode": 7,
+        "calculatorSites": 15,
+        "calculatorSitesRegisteredIn2026": 13,
+        "calculatorSitesWithAdSenseCode": 6
+      },
+      "rows": [
+        {
+          "name": "materialtally",
+          "status": "registered",
+          "registered": "2026-04-29",
+          "live": true,
+          "title": "Material Tally | Free Material Calculators and Project Guides",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 35,
+          "calculatorSite": true
+        },
+        {
+          "name": "projecttally",
+          "status": "registered",
+          "registered": "2025-12-05",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "tallymyproject",
+          "status": "registered",
+          "registered": "2026-09-03",
+          "live": false,
+          "http": 404
+        },
+        {
+          "name": "quantiyard",
+          "status": "registered",
+          "registered": "2026-09-01",
+          "live": true,
+          "title": "QuantiYard: Free Home Improvement &amp; DIY Quantity Calculators",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 81,
+          "calculatorSite": true
+        },
+        {
+          "name": "howmuchmaterial",
+          "status": "registered",
+          "registered": "2025-10-13",
+          "live": true,
+          "title": "How Much Material — Preliminary Material Estimates",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "materialcount",
+          "status": "registered",
+          "registered": "2026-10-27",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "enoughmaterial",
+          "status": "registered",
+          "registered": "2026-07-19",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "planmymaterials",
+          "status": "registered",
+          "registered": "2026-08-16",
+          "live": true,
+          "title": "Plan My Materials — Home Project Material Planners",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 58,
+          "calculatorSite": true
+        },
+        {
+          "name": "calcmymaterials",
+          "status": "registered",
+          "registered": "2026-07-11",
+          "live": true,
+          "title": "CalcMyMaterials — How Much Material Do I Need? Free Project Calculators",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 1,
+          "calculatorSite": true
+        },
+        {
+          "name": "materialsmath",
+          "status": "registered",
+          "registered": "2026-08-11",
+          "live": true,
+          "title": "MaterialsMath — Construction & Remodeling Calculators",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 34,
+          "calculatorSite": true
+        },
+        {
+          "name": "homeprojectmath",
+          "status": "registered",
+          "registered": "2026-04-21",
+          "live": true,
+          "title": "homeprojectmath.com",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "diyquantities",
+          "status": "registered",
+          "registered": "2026-10-25",
+          "live": true,
+          "title": "DIY Quantities – Free Home Improvement &amp; DIY Calculators",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "therightamount",
+          "status": "registered",
+          "registered": "2025-12-16",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "tapeandtally",
+          "status": "registered",
+          "registered": "2026-09-20",
+          "live": true,
+          "title": "Tape &amp; Tally &#x2014; Home Improvement Calculators",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 280,
+          "calculatorSite": true
+        },
+        {
+          "name": "measuretally",
+          "status": "registered",
+          "registered": "2026-08-27",
+          "live": true,
+          "title": "Home Improvement Material Calculators | MeasureTally",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 18,
+          "calculatorSite": true
+        },
+        {
+          "name": "sqftmath",
+          "status": "registered",
+          "registered": "2026-09-18",
+          "live": true,
+          "title": "Square footage calculator — SqFt Math",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 1,
+          "calculatorSite": true
+        },
+        {
+          "name": "coveragemath",
+          "status": "registered",
+          "registered": "2026-06-12",
+          "live": true,
+          "title": "CoverageMath — The Math Behind Your Health Coverage Decisions",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 23
+        },
+        {
+          "name": "quickmaterialcalc",
+          "status": "registered",
+          "registered": "2026-07-02",
+          "live": true,
+          "title": "QuickMaterialCalc - Free Construction Calculators for Every Project",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 196,
+          "calculatorSite": true
+        },
+        {
+          "name": "handycalcs",
+          "status": "registered",
+          "registered": "2025-07-03",
+          "live": true,
+          "title": "Smart Calculators for Every DIY &amp; Data Task",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "fixupmath",
+          "status": "registered",
+          "registered": "2026-09-26",
+          "live": true,
+          "title": "Free Construction Calculators for Home Projects | FixUpMath",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 14,
+          "calculatorSite": true
+        },
+        {
+          "name": "renomath",
+          "status": "registered",
+          "registered": "2024-05-13",
+          "live": false,
+          "title": "Coming Soon",
+          "adsense": false,
+          "parked": true,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "renotally",
+          "status": "registered",
+          "registered": "2026-04-12",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "buildtally",
+          "status": "registered",
+          "registered": "2025-05-09",
+          "live": true,
+          "title": "BuildTally - Construction Task Management Software Built by Industry Professionals",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 9
+        },
+        {
+          "name": "tallyhome",
+          "status": "registered",
+          "registered": "2005-10-06",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "hometally",
+          "status": "registered",
+          "registered": "2024-10-15",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "quantifyhome",
+          "status": "registered",
+          "registered": "2023-02-15",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "jobmaterials",
+          "status": "registered",
+          "registered": "2005-04-02",
+          "live": false,
+          "http": 200
+        },
+        {
+          "name": "yardandhomecalc",
+          "status": "registered",
+          "registered": "2026-06-24",
+          "live": true,
+          "title": "Yard &amp; Home Calc - Free Yard and Home Project Calculators",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 10,
+          "calculatorSite": true
+        },
+        {
+          "name": "projectquantity",
+          "status": "registered",
+          "registered": "2026-08-10",
+          "live": true,
+          "title": "Online Paint Calculator + Paint Cost Guide | Project Quantity",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 11,
+          "calculatorSite": true
+        },
+        {
+          "name": "materialmath",
+          "status": "registered",
+          "registered": "2026-03-30",
+          "live": false,
+          "title": "Parked Domain name on Hostinger DNS system",
+          "adsense": false,
+          "parked": true,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "jobsitemath",
+          "status": "registered",
+          "registered": "2025-06-16",
+          "live": false,
+          "http": 200
+        }
+      ]
+    },
+    "es": {
+      "label": "Home-project calculators, Spanish names",
+      "totals": {
+        "names": 30,
+        "registered": 19,
+        "free": 11,
+        "registeredLast12Months": 13,
+        "liveSites": 12,
+        "withAdSenseCode": 4,
+        "calculatorSites": 12,
+        "calculatorSitesRegisteredIn2026": 8,
+        "calculatorSitesWithAdSenseCode": 4
+      },
+      "rows": [
+        {
+          "name": "calculaobra",
+          "status": "registered",
+          "registered": "2025-10-11",
+          "live": true,
+          "title": "Mediciones BC3, presupuestos y certificaciones de obra | CalculaObra",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 36,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculatuobra",
+          "status": "registered",
+          "registered": "2010-12-06",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculamateriales",
+          "status": "registered",
+          "registered": "2026-09-26",
+          "live": false,
+          "http": 429
+        },
+        {
+          "name": "cuantomaterial",
+          "status": "registered",
+          "registered": "2026-05-02",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "cuantomaterialnecesito",
+          "status": "registered",
+          "registered": "2026-09-12",
+          "live": true,
+          "title": "Calculadora de materiales para construcción | Cuánto Material Necesito",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 8,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculadoraobra",
+          "status": "registered",
+          "registered": "2022-06-30",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculadorareformas",
+          "status": "registered",
+          "registered": "2026-03-24",
+          "live": true,
+          "title": "Calculadora Reformas | Calcula Presupuestos y Materiales Online",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 6,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculareforma",
+          "status": "registered",
+          "registered": "2026-08-10",
+          "live": false,
+          "http": 429
+        },
+        {
+          "name": "calculatureforma",
+          "status": "registered",
+          "registered": "2026-06-19",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "obracalc",
+          "status": "registered",
+          "registered": "2026-05-02",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calcuobra",
+          "status": "registered",
+          "registered": "2025-03-03",
+          "live": true,
+          "title": "Calcuobra - Calculadora y presupuestos de obra",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 6,
+          "calculatorSite": true
+        },
+        {
+          "name": "calcureforma",
+          "status": "free"
+        },
+        {
+          "name": "materialesobra",
+          "status": "free"
+        },
+        {
+          "name": "midetuobra",
+          "status": "registered",
+          "registered": "2026-11-28",
+          "live": true,
+          "title": "Calculadoras de reformas y materiales gratis | Midetuobra",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "cuentamateriales",
+          "status": "free"
+        },
+        {
+          "name": "calculadoramateriales",
+          "status": "free"
+        },
+        {
+          "name": "calculadoraconstruccion",
+          "status": "registered",
+          "registered": "2026-03-04",
+          "live": true,
+          "title": "Hostinger Horizons",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 6,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculohogar",
+          "status": "free"
+        },
+        {
+          "name": "bricocalculo",
+          "status": "free"
+        },
+        {
+          "name": "bricocalc",
+          "status": "registered",
+          "registered": "2026-11-17",
+          "live": true,
+          "title": "BricoCalc : calculateur travaux gratuit en 1 minute",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 97,
+          "calculatorSite": true
+        },
+        {
+          "name": "bricocalculadora",
+          "status": "registered",
+          "registered": "2026-05-19",
+          "live": true,
+          "title": "Calculadoras para casa, reformas, bricolaje y energía",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 70,
+          "calculatorSite": true
+        },
+        {
+          "name": "cuantapintura",
+          "status": "registered",
+          "registered": "2026-11-21",
+          "live": true,
+          "title": "Calculadora de Pintura | ¿Cuánta pintura necesito?",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 15,
+          "calculatorSite": true
+        },
+        {
+          "name": "cuantocemento",
+          "status": "free"
+        },
+        {
+          "name": "calculadorapintura",
+          "status": "free"
+        },
+        {
+          "name": "calculadoraazulejos",
+          "status": "free"
+        },
+        {
+          "name": "calculadorahormigon",
+          "status": "free"
+        },
+        {
+          "name": "calculadoraconcreto",
+          "status": "registered",
+          "registered": "2024-03-20",
+          "live": true,
+          "title": "Calculadora &#8211; Sakretetime",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculametros",
+          "status": "free"
+        },
+        {
+          "name": "calculadoradeobra",
+          "status": "registered",
+          "registered": "2022-11-14",
+          "live": true,
+          "title": "Calculadora de obras Consnaval",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculadorasdeobra",
+          "status": "registered",
+          "registered": "2026-12-08",
+          "live": true,
+          "title": "Calculadora de obra civil gratis: concreto, cemento, bloques y varilla | Calculadoras de Obra",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 60,
+          "calculatorSite": true
+        }
+      ]
+    },
+    "fr": {
+      "label": "Home-project calculators, French names",
+      "totals": {
+        "names": 20,
+        "registered": 7,
+        "free": 13,
+        "registeredLast12Months": 5,
+        "liveSites": 4,
+        "withAdSenseCode": 1,
+        "calculatorSites": 4,
+        "calculatorSitesRegisteredIn2026": 3,
+        "calculatorSitesWithAdSenseCode": 1
+      },
+      "rows": [
+        {
+          "name": "calculmateriaux",
+          "status": "registered",
+          "registered": "2026-11-24",
+          "live": true,
+          "title": "CalculMatériaux — Bordereau matériaux &amp; calculateurs travaux NF / DTU 2026",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 57,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculchantier",
+          "status": "registered",
+          "registered": "2026-11-10",
+          "live": true,
+          "title": "Calcul Chantier : calculateurs béton, maçonnerie, surfaces",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 0,
+          "calculatorSite": true
+        },
+        {
+          "name": "calcultravaux",
+          "status": "registered",
+          "registered": "2026-01-01",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "combiendemateriaux",
+          "status": "free"
+        },
+        {
+          "name": "quantitemateriaux",
+          "status": "free"
+        },
+        {
+          "name": "calculbrico",
+          "status": "registered",
+          "registered": "2026-12-08",
+          "live": true,
+          "title": "Calcul Brico : calculs m2, béton, placo, peinture, carrelage",
+          "adsense": true,
+          "parked": false,
+          "sitemapUrls": 93,
+          "calculatorSite": true
+        },
+        {
+          "name": "bricocalcul",
+          "status": "free"
+        },
+        {
+          "name": "calculreno",
+          "status": "registered",
+          "registered": "2026-10-29",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculrenovation",
+          "status": "free"
+        },
+        {
+          "name": "calculateurtravaux",
+          "status": "registered",
+          "registered": "2024-07-19",
+          "live": true,
+          "title": "Calculateur de travaux de rénovation &#8211; Réalisez votre estimation en ligne gratuitement",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 1,
+          "calculatorSite": true
+        },
+        {
+          "name": "calculateurmateriaux",
+          "status": "free"
+        },
+        {
+          "name": "calculpeinture",
+          "status": "free"
+        },
+        {
+          "name": "calculbeton",
+          "status": "registered",
+          "registered": "2011-09-16",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "calculcarrelage",
+          "status": "free"
+        },
+        {
+          "name": "mesuretravaux",
+          "status": "free"
+        },
+        {
+          "name": "calculmaison",
+          "status": "free"
+        },
+        {
+          "name": "calculateurbrico",
+          "status": "free"
+        },
+        {
+          "name": "mescalculstravaux",
+          "status": "free"
+        },
+        {
+          "name": "quantitravaux",
+          "status": "free"
+        },
+        {
+          "name": "calculateurchantier",
+          "status": "free"
+        }
+      ]
+    },
+    "de": {
+      "label": "Home-project calculators, German names",
+      "totals": {
+        "names": 20,
+        "registered": 8,
+        "free": 12,
+        "registeredLast12Months": 5,
+        "liveSites": 3,
+        "withAdSenseCode": 0,
+        "calculatorSites": 3,
+        "calculatorSitesRegisteredIn2026": 3,
+        "calculatorSitesWithAdSenseCode": 0
+      },
+      "rows": [
+        {
+          "name": "materialrechner",
+          "status": "registered",
+          "registered": "2026-04-01",
+          "live": false,
+          "http": 401
+        },
+        {
+          "name": "baurechner",
+          "status": "registered",
+          "registered": "2024-10-13",
+          "live": false,
+          "title": "BauRechner.com steht zum Verkauf",
+          "adsense": false,
+          "parked": true,
+          "sitemapUrls": 0
+        },
+        {
+          "name": "heimwerkerrechner",
+          "status": "free"
+        },
+        {
+          "name": "mengenrechner",
+          "status": "registered",
+          "registered": "2026-11-24",
+          "live": true,
+          "title": "MengenRechner 2026 — Kies, Schotter, Beton, Fliesen &amp; Terrasse berechnen",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 56,
+          "calculatorSite": true
+        },
+        {
+          "name": "baumengenrechner",
+          "status": "free"
+        },
+        {
+          "name": "renovierrechner",
+          "status": "free"
+        },
+        {
+          "name": "farbrechner",
+          "status": "free"
+        },
+        {
+          "name": "fliesenrechner",
+          "status": "registered",
+          "registered": "2026-03-16",
+          "live": true,
+          "title": "Fliesenrechner: Fliesen berechnen schnell, einfach und präzise",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 9,
+          "calculatorSite": true
+        },
+        {
+          "name": "betonrechner",
+          "status": "registered",
+          "registered": "2026-07-18",
+          "live": true,
+          "title": "Beton Rechner - Materialbedarf & Kosten kalkulieren",
+          "adsense": false,
+          "parked": false,
+          "sitemapUrls": 6,
+          "calculatorSite": true
+        },
+        {
+          "name": "bedarfsrechner",
+          "status": "registered",
+          "registered": "2013-04-03",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "materialbedarf",
+          "status": "free"
+        },
+        {
+          "name": "baubedarfrechner",
+          "status": "free"
+        },
+        {
+          "name": "diyrechner",
+          "status": "free"
+        },
+        {
+          "name": "heimwerkerkalkulator",
+          "status": "free"
+        },
+        {
+          "name": "sanierungsrechner",
+          "status": "registered",
+          "registered": "2020-11-11",
+          "live": false,
+          "http": 404
+        },
+        {
+          "name": "materialkalkulator",
+          "status": "free"
+        },
+        {
+          "name": "projektrechner",
+          "status": "free"
+        },
+        {
+          "name": "baustoffrechner",
+          "status": "registered",
+          "registered": "2026-05-19",
+          "live": false,
+          "http": 0
+        },
+        {
+          "name": "renovierungsrechner",
+          "status": "free"
+        },
+        {
+          "name": "bauplanrechner",
+          "status": "free"
+        }
+      ]
+    },
+    "control": {
+      "label": "Control: the same style of names in six unrelated niches (pets, cooking, fitness, finance, travel and auto, crafts), registry lookup only",
+      "totals": {
+        "names": 90,
+        "registered": 81,
+        "free": 9,
+        "registeredLast12Months": 32
+      },
+      "rows": [
+        {
+          "name": "petfoodmath",
+          "status": "free"
+        },
+        {
+          "name": "pettally",
+          "status": "registered",
+          "registered": "2025-09-10"
+        },
+        {
+          "name": "dogfoodmath",
+          "status": "registered",
+          "registered": "2026-10-14"
+        },
+        {
+          "name": "kibblemath",
+          "status": "registered",
+          "registered": "2026-07-05"
+        },
+        {
+          "name": "pawtally",
+          "status": "registered",
+          "registered": "2026-04-29"
+        },
+        {
+          "name": "petportionmath",
+          "status": "free"
+        },
+        {
+          "name": "aquariummath",
+          "status": "registered",
+          "registered": "2026-03-16"
+        },
+        {
+          "name": "fishtankmath",
+          "status": "registered",
+          "registered": "2026-04-26"
+        },
+        {
+          "name": "tanktally",
+          "status": "registered",
+          "registered": "2025-10-11"
+        },
+        {
+          "name": "pupmath",
+          "status": "registered",
+          "registered": "2025-09-27"
+        },
+        {
+          "name": "catfoodmath",
+          "status": "free"
+        },
+        {
+          "name": "petdosemath",
+          "status": "free"
+        },
+        {
+          "name": "kibblecalc",
+          "status": "registered",
+          "registered": "2026-10-16"
+        },
+        {
+          "name": "pawmath",
+          "status": "registered",
+          "registered": "2025-11-29"
+        },
+        {
+          "name": "petcalcs",
+          "status": "registered",
+          "registered": "2025-12-31"
+        },
+        {
+          "name": "recipetally",
+          "status": "registered",
+          "registered": "2023-06-02"
+        },
+        {
+          "name": "doughmath",
+          "status": "registered",
+          "registered": "2026-07-10"
+        },
+        {
+          "name": "bakemath",
+          "status": "registered",
+          "registered": "2026-03-15"
+        },
+        {
+          "name": "kitchentally",
+          "status": "registered",
+          "registered": "2026-11-07"
+        },
+        {
+          "name": "recipemath",
+          "status": "registered",
+          "registered": "2013-04-11"
+        },
+        {
+          "name": "portionmath",
+          "status": "free"
+        },
+        {
+          "name": "servingmath",
+          "status": "free"
+        },
+        {
+          "name": "bakingtally",
+          "status": "free"
+        },
+        {
+          "name": "cookmath",
+          "status": "registered",
+          "registered": "2025-08-01"
+        },
+        {
+          "name": "ovenmath",
+          "status": "registered",
+          "registered": "2026-05-30"
+        },
+        {
+          "name": "mealtally",
+          "status": "registered",
+          "registered": "2026-02-12"
+        },
+        {
+          "name": "breadmath",
+          "status": "registered",
+          "registered": "2020-05-29"
+        },
+        {
+          "name": "brewtally",
+          "status": "registered",
+          "registered": "2018-10-16"
+        },
+        {
+          "name": "brewmath",
+          "status": "registered",
+          "registered": "2023-02-11"
+        },
+        {
+          "name": "pizzamath",
+          "status": "registered",
+          "registered": "2003-11-21"
+        },
+        {
+          "name": "macromath",
+          "status": "registered",
+          "registered": "2004-02-02"
+        },
+        {
+          "name": "macrotally",
+          "status": "registered",
+          "registered": "2024-11-12"
+        },
+        {
+          "name": "pacemath",
+          "status": "registered",
+          "registered": "2014-10-28"
+        },
+        {
+          "name": "runmath",
+          "status": "registered",
+          "registered": "2004-05-27"
+        },
+        {
+          "name": "liftmath",
+          "status": "registered",
+          "registered": "2025-09-05"
+        },
+        {
+          "name": "repmath",
+          "status": "registered",
+          "registered": "2026-03-29"
+        },
+        {
+          "name": "stepmath",
+          "status": "registered",
+          "registered": "2011-07-01"
+        },
+        {
+          "name": "caloriemath",
+          "status": "registered",
+          "registered": "2005-04-10"
+        },
+        {
+          "name": "proteinmath",
+          "status": "registered",
+          "registered": "2025-02-01"
+        },
+        {
+          "name": "bmimath",
+          "status": "registered",
+          "registered": "2016-01-29"
+        },
+        {
+          "name": "gymtally",
+          "status": "registered",
+          "registered": "2024-02-07"
+        },
+        {
+          "name": "fittally",
+          "status": "registered",
+          "registered": "2020-10-15"
+        },
+        {
+          "name": "hydramath",
+          "status": "free"
+        },
+        {
+          "name": "sleepmath",
+          "status": "registered",
+          "registered": "2017-09-16"
+        },
+        {
+          "name": "stridemath",
+          "status": "registered",
+          "registered": "2026-05-16"
+        },
+        {
+          "name": "loanmath",
+          "status": "registered",
+          "registered": "2022-09-14"
+        },
+        {
+          "name": "debttally",
+          "status": "registered",
+          "registered": "2025-11-15"
+        },
+        {
+          "name": "mortgagemath",
+          "status": "registered",
+          "registered": "2000-01-19"
+        },
+        {
+          "name": "budgettally",
+          "status": "registered",
+          "registered": "2022-03-10"
+        },
+        {
+          "name": "savingsmath",
+          "status": "registered",
+          "registered": "2026-10-19"
+        },
+        {
+          "name": "interestmath",
+          "status": "registered",
+          "registered": "2026-03-17"
+        },
+        {
+          "name": "payoffmath",
+          "status": "registered",
+          "registered": "2026-04-25"
+        },
+        {
+          "name": "taxtally",
+          "status": "registered",
+          "registered": "1999-07-16"
+        },
+        {
+          "name": "rentmath",
+          "status": "registered",
+          "registered": "2024-05-16"
+        },
+        {
+          "name": "salarymath",
+          "status": "registered",
+          "registered": "2026-01-24"
+        },
+        {
+          "name": "retiremath",
+          "status": "registered",
+          "registered": "2024-09-13"
+        },
+        {
+          "name": "investmath",
+          "status": "registered",
+          "registered": "2024-08-08"
+        },
+        {
+          "name": "tipmath",
+          "status": "registered",
+          "registered": "2025-11-02"
+        },
+        {
+          "name": "billmath",
+          "status": "registered",
+          "registered": "2026-02-19"
+        },
+        {
+          "name": "paymath",
+          "status": "registered",
+          "registered": "2019-03-26"
+        },
+        {
+          "name": "tripmath",
+          "status": "registered",
+          "registered": "2008-09-12"
+        },
+        {
+          "name": "triptally",
+          "status": "registered",
+          "registered": "2008-08-26"
+        },
+        {
+          "name": "fuelmath",
+          "status": "registered",
+          "registered": "2024-05-22"
+        },
+        {
+          "name": "mileagemath",
+          "status": "registered",
+          "registered": "2015-03-21"
+        },
+        {
+          "name": "roadtripmath",
+          "status": "registered",
+          "registered": "2026-11-20"
+        },
+        {
+          "name": "gasmath",
+          "status": "registered",
+          "registered": "2026-04-06"
+        },
+        {
+          "name": "evmath",
+          "status": "registered",
+          "registered": "2013-09-28"
+        },
+        {
+          "name": "chargemath",
+          "status": "registered",
+          "registered": "2026-03-21"
+        },
+        {
+          "name": "towmath",
+          "status": "registered",
+          "registered": "2026-08-10"
+        },
+        {
+          "name": "tiremath",
+          "status": "registered",
+          "registered": "2026-03-16"
+        },
+        {
+          "name": "flightmath",
+          "status": "registered",
+          "registered": "2013-03-11"
+        },
+        {
+          "name": "luggagemath",
+          "status": "free"
+        },
+        {
+          "name": "routemath",
+          "status": "registered",
+          "registered": "2026-04-09"
+        },
+        {
+          "name": "packmath",
+          "status": "registered",
+          "registered": "2021-01-26"
+        },
+        {
+          "name": "drivemath",
+          "status": "registered",
+          "registered": "2025-06-13"
+        },
+        {
+          "name": "knitmath",
+          "status": "registered",
+          "registered": "2013-01-06"
+        },
+        {
+          "name": "yarnmath",
+          "status": "registered",
+          "registered": "2021-06-10"
+        },
+        {
+          "name": "quiltmath",
+          "status": "registered",
+          "registered": "2020-04-29"
+        },
+        {
+          "name": "sewmath",
+          "status": "registered",
+          "registered": "2011-11-17"
+        },
+        {
+          "name": "fabricmath",
+          "status": "registered",
+          "registered": "2026-02-02"
+        },
+        {
+          "name": "stitchmath",
+          "status": "registered",
+          "registered": "2025-07-28"
+        },
+        {
+          "name": "resinmath",
+          "status": "registered",
+          "registered": "2026-10-28"
+        },
+        {
+          "name": "candlemath",
+          "status": "registered",
+          "registered": "2026-04-28"
+        },
+        {
+          "name": "soapmath",
+          "status": "registered",
+          "registered": "2025-07-28"
+        },
+        {
+          "name": "beadmath",
+          "status": "registered",
+          "registered": "2026-12-04"
+        },
+        {
+          "name": "woodmath",
+          "status": "registered",
+          "registered": "2025-11-28"
+        },
+        {
+          "name": "lathemath",
+          "status": "registered",
+          "registered": "2026-11-05"
+        },
+        {
+          "name": "printmath",
+          "status": "registered",
+          "registered": "2026-03-17"
+        },
+        {
+          "name": "filamentmath",
+          "status": "registered",
+          "registered": "2026-03-07"
+        },
+        {
+          "name": "claymath",
+          "status": "registered",
+          "registered": "2003-05-31"
+        }
+      ]
+    }
+  }
+}

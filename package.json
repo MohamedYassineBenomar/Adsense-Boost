@@ -13,6 +13,7 @@
     "audit": "node src/audit.mjs",
     "plan": "node src/plan.mjs",
     "new": "node src/new.mjs",
+    "niche": "node src/niche-check.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "repository": {

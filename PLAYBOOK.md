@@ -47,7 +47,17 @@ Advertisers bid more where a customer is worth more. Google publishes its own es
 
 These are Google's estimates per 1,000 pageviews, retrieved 11 Dec 2026, and Google says they are not a guarantee. The full table is in `data/adsense-rpm-estimates.json`, and `npm run plan` turns it into the traffic you need. See **[STRATEGY.md](STRATEGY.md)** for what this means for your choice.
 
-**Pick a niche where three things overlap:** the category pays, you can build something better than what currently ranks, and people have to *use* the page rather than just read an answer (see "Why tools" below).
+**Pick a niche where four things overlap:** the category pays, people search for it, it is not already being copied, and you have something a copy would lack (your own data, local knowledge, customers or an audience). People should also have to *use* the page rather than just read an answer (see "Why tools" below).
+
+### Check the crowd before you buy a domain
+
+The best-paying category is public, so it attracts the most copies. On 11 Dec 2026, 15 of 31 obvious .com names for a home-project calculator site already hosted one, 13 of them on domains registered in 2026 (details in [STRATEGY.md](STRATEGY.md)). Run the same check on your own idea:
+
+```bash
+npm run niche -- name1 name2 name3   # 20 or more obvious brand names for the idea, without ".com"
+```
+
+It shows which names are registered, when, and whether they already host a live site with AdSense code. Many recent registrations with live look-alike sites means you would start as one more copy.
 
 ### Readers' country matters as much as the topic
 
@@ -67,6 +77,8 @@ Free tools also suit AdSense for older reasons:
 - other sites link to them naturally, which builds the authority every new domain lacks;
 - Google itself presents a calculator site (Omni Calculator: from 20,000 to over 18 million monthly visits) as an AdSense success story;
 - they are genuinely useful, provided each tool page also carries real explanatory content. AdSense does not allow ads on screens with "low-value content".
+
+A tool alone is no longer an edge: a calculator site can now be built in a day, and many are (see the check above). The tool has to rest on something a copy would lack.
 
 Pair every tool with 5–10 supporting articles that answer related questions and link back to it. Add new tools to `src/assets/tools.js`.
 

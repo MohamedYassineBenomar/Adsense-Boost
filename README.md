@@ -3,7 +3,7 @@
 A fast, SEO-ready static site built to **get approved for Google AdSense and earn a high RPM**, plus the tools and plan to grow it:
 
 - **[ADSENSE-SETUP.md](ADSENSE-SETUP.md)**: create your AdSense account correctly, step by step (including the settings you can't change later).
-- **[STRATEGY.md](STRATEGY.md)**: the evidence. What Google's own numbers and current studies say AdSense pays, what still works, and the recommended niche, with sources.
+- **[STRATEGY.md](STRATEGY.md)**: the evidence. What Google's own numbers and current studies say AdSense pays, how long the first payout takes, which ideas fail and why, and the four checks to pass before buying a domain, with sources.
 - **[PLAYBOOK.md](PLAYBOOK.md)**: the strategy. Which niches pay, the 90-day launch plan, how to get approved, how to place ads, and what gets accounts banned.
 - **The site generator**: write Markdown, get a lightweight, policy-compliant site with ads placed where they earn without hurting the reader.
 - **`npm run audit`**: an AdSense readiness check that tells you exactly what will get you rejected before you apply.
@@ -33,8 +33,9 @@ Then:
 | `npm run build` | Production build into `dist/`. |
 | `npm run audit` | Production build, then the AdSense readiness audit. Exits non-zero if something would block approval. |
 | `npm run plan -- --goal 1000` | Pageviews and pages needed for a monthly income goal, using Google's own RPM estimates by category and region (`data/adsense-rpm-estimates.json`). Options: `--goal`, `--category`, `--region` (AMER, EMEA, APAC), `--rpm` (your real RPM), `--views` (monthly pageviews per page), `--rate` (pages/week). |
+| `npm run niche -- name1 name2 …` | Crowding check for a niche idea: which of its obvious .com names are registered, when, and whether they already host a live site with AdSense code. Options: `--file names.txt`, `--json`, `--no-probe`. Needs `curl`. |
 | `npm run new -- "Title" --category X [--tool name]` | Creates a draft article with a structure that ranks. |
-| `npm test` | Tests for the calculators, ad placement, build and audit. |
+| `npm test` | Tests for the calculators, ad placement, build, audit and niche check. |
 
 ## What the site does for you
 
@@ -120,7 +121,8 @@ public/                copied to the site root (favicon, images)
 src/build.mjs          static site generator
 src/audit.mjs          AdSense readiness audit
 src/plan.mjs           revenue planner
-data/                  Google's official RPM estimates (snapshot)
+src/niche-check.mjs    crowding check for a niche idea
+data/                  snapshots: Google's official RPM estimates, niche crowding check
 src/new.mjs            article scaffolder
 src/serve.mjs          dev server
 src/assets/tools.js    calculators (shared by the build and the browser)

@@ -1,14 +1,14 @@
 # Strategy check: what the official data says
 
-Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing and published studies. Every number below has a source in the last section.
+Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing, published studies and the .com registry. Every number below has a source in the last section.
 
 ## Verdict
 
 - **Fast money from AdSense is not possible.** Google's own numbers rule it out: a typical site earns about $2–5 per 1,000 pageviews, and Google's own review, verification and payment steps put the first payout at least two months after the start.
 - **A trends or news site is the wrong vehicle.** News is the lowest-paying category, and repeating what others published is not allowed to carry ads.
-- **AdSense can still pay, slowly, with one kind of site:** free tools in the best-paying category.
-- **Recommended:** a site of home-project calculators (Google category *Home & Garden*), in US English first, then your other languages.
-- **Cost:** a domain is about $10 a year. The real investment is months of building before meaningful income.
+- **A home-project calculator site is no longer recommended.** It pays best on paper, and for that reason it is being copied at scale: 15 of 31 obvious names for such a site already host one, 13 of them launched in 2026. This reverses the recommendation made earlier the same day.
+- **Do not buy a domain yet.** AdSense rewards a newcomer only for something others cannot copy in a weekend. Choose the niche with the four checks below.
+- **For money this week, sell what already exists:** BookCi.
 
 ## The evidence
 
@@ -31,40 +31,52 @@ Checked on 11 December 2026 against Google's own pages, Alphabet's SEC filing an
 | 15 | At $10 of earnings Google mails a PIN letter, which "usually takes 3 weeks" to arrive. No payment is sent until the PIN is entered. | AdSense Help |
 | 16 | No ads are allowed on screens "with embedded or copied content from others without additional commentary, curation, or otherwise adding value to that content". | Google Publisher Policies |
 | 17 | News is the lowest-paying of Google's 25 categories in the Americas (**$0.89** per 1,000 pageviews) and in Europe/Middle East/Africa (**$0.84**). | AdSense calculator data |
+| 18 | Of 31 obvious .com names for a home-project calculator site, **all 31 are registered, 21 of them in the last 12 months. 15 already host such a site, 13 of them on domains registered in 2026**, and 6 carry AdSense code. Spanish, French and German names show the same wave. In six unrelated niches, 36% of similar names were registered in the last 12 months, against 68% here. | .com registry and the sites themselves, 11 Dec 2026 |
 
 ## What it means
 
 - **AdSense pays little per visit, so it needs large traffic.** $1,000 a month takes about 75,000 pageviews in the best case (Home & Garden, Americas) and about 400,000 in a typical category.
 - **Article sites are the wrong bet now.** AI answers absorb informational clicks (6, 7), and new pages rarely rank in their first year (5).
 - **Don't expect rates to rise.** The publisher side of Google's ad business is flat while Google's own properties grow (8).
-- **The opening that remains is pages people must use, not read:** tools, in the best-paying category (1, 6, 11).
-- **Your edge:** you are a developer with a product already running in 7 languages. Tools are code, and localised tools (metric units, local materials) are real work that most competitors skip.
-- **For comparison:** one BookCi subscriber pays €120 a year, about what 9,000 (US) to 23,000 (Europe) Home & Garden pageviews earn.
+- **Tools were the right idea, and everyone had it.** Pages people must use, not just read, are less exposed to AI answers (6, 11). But the best-paying category is public data (1) and a calculator site can now be built in a day, so the niche fills with near-identical sites (18). A new one starts as one more copy.
+- **What still works is what cannot be copied:** first-hand data, local knowledge, real customers, an audience.
+- **For comparison:** one BookCi subscriber pays €120 a year, about what 9,000 (Americas rate) to 23,000 (Europe rate) Home & Garden pageviews earn.
 
-## Recommended strategy
+## The plan
 
-| Decision | Choice | Why |
+| | Track 1: money this week | Track 2: AdSense |
 |---|---|---|
-| Site | Free home-project calculators (paint, tile, concrete, flooring, mulch, gravel, wallpaper, decking and more), each with a visual result and a real guide | Highest official RPM (1); tool pages (6); needs content around each tool (4) |
-| First market | US English | $13.37 per 1,000 pageviews (1) |
-| Next markets | Spanish, German, French, Danish, Catalan, Arabic, with local units | $5.16 in Europe (1), less competition, and you already run 7 languages |
-| Timing | Launch in December–January | Pages need time to be indexed before the spring ramp (12) |
-| AdSense | Apply at about 30 strong pages; start with Auto ads | No traffic minimum (3) |
-| Extra traffic | Pinterest | A strong channel for home and garden content |
-| Hosting | Cloudflare Pages (free); no VPS needed | Fast worldwide, and your BookCi server stays untouched |
+| What | Sell BookCi, which is built and running | One site, started only after an idea passes the four checks |
+| First step | Offer the businesses already on BookCi a discounted yearly plan; pitch local salons, barbers and clinics with same-day setup | List what you know or can reach that most people cannot (your city, your trade, your customers), then test each idea |
+| $100 takes | One yearly plan | About 7,500 to 120,000 pageviews, depending on the category (1, 17) |
+| First money | Possible within days, not guaranteed | Best case late February 2027, realistically months later (see "When the money can arrive") |
+| Cost | Your time | A domain, about $10 a year, bought only after the checks pass |
 
-## What it can earn
+Keep the AdSense account open meanwhile: answer any identity-verification request within 45 days, and finish account setup, which includes connecting a site, within Google's 6-month limit (13).
 
-Pageviews × Google's estimated RPM (fact 1). These are estimates, not promises.
+### The four checks before buying a domain
 
-| Monthly pageviews | Mostly US visitors ($13.37) | Mostly European visitors ($5.16) |
+| Check | How | Pass mark |
+|---|---|---|
+| 1. It pays | `npm run plan -- --category "…" --region …` | Above Google's median for the region where the visitors live (1) |
+| 2. People search for it | Google Ads → Keyword Planner | Real monthly searches for the exact pages planned |
+| 3. It is not being copied | `npm run niche -- name1 name2 …` with 20 or more obvious names | Few registrations in the last 12 months and few live look-alikes |
+| 4. You have an edge | Your own data, local knowledge, customers or audience | One sentence saying what you have that a copy would lack |
+
+The home-project calculator idea passes check 1 and fails checks 3 and 4.
+
+## What pageviews are worth
+
+Pageviews × Google's estimated RPM for the best-paying category, Home & Garden (1). These are estimates, not promises, and other categories pay a third of this or less.
+
+| Monthly pageviews | Americas rate ($13.37) | Europe rate ($5.16) |
 |---|---|---|
 | 10,000 | $134 | $52 |
 | 50,000 | $669 | $258 |
 | 100,000 | $1,337 | $516 |
 | 500,000 | $6,685 | $2,580 |
 
-A realistic path is first dollars 2–3 months after launch and hundreds of dollars a month within 6–12 months **if** the pages rank. Many new sites never get there (5).
+Most new sites never reach these numbers (5).
 
 ## When the money can arrive
 
@@ -72,7 +84,7 @@ Google's own steps set the pace. No site type can skip them.
 
 | Step | Official timing | Best case if we start now |
 |---|---|---|
-| Build about 30 strong pages and put them online | Our work | Late December 2026 |
+| Build about 30 strong pages and put them online | Our work | Late December 2026, if a niche were already chosen |
 | Identity check if Google asks, then site review; no ads before approval (13) | A few days, sometimes 2–4 weeks | January 2027 |
 | Earn $10; PIN letter mailed and entered (15) | Usually 3 weeks by post | February 2027 |
 | Balance reaches $100; earnings finalized (14) | The 3rd of the following month | 3 February 2027 |
@@ -81,7 +93,7 @@ Google's own steps set the pace. No site type can skip them.
 
 - **$100 from AdSense in the first week is impossible** for a new account, whatever the site.
 - The best case needs $100 earned by 31 January, which is very unlikely for a new site with no visitors yet.
-- **Realistic first payout: spring to summer 2027**, and only if the pages rank (5).
+- **Realistic first payout: months later**, and only if the pages rank (5).
 
 ## Why not a trends or news site
 
@@ -96,18 +108,37 @@ The instinct is right: money follows attention. The vehicle is wrong for AdSense
 
 **What to keep from the idea:** follow what a high-paying audience searches for. In Home & Garden that demand is seasonal and predictable (12), so each season's calculators get built before the season starts. Trend data decides what to build; it is not content to copy.
 
+## Why not the calculator site
+
+Each list of obvious brand names was written first and looked up afterwards.
+
+| Names checked (.com) | Registered | Registered in the last 12 months | Live calculator sites | Of those, on domains from 2026 |
+|---|---|---|---|---|
+| English, 31 | 31 | 21 | 15 | 13 |
+| Spanish, 30 | 19 | 13 | 12 | 8 |
+| French, 20 | 7 | 5 | 4 | 3 |
+| German, 20 | 8 | 5 | 3 | 3 |
+| Control: six other niches, 90 | 81 | 32 | not checked | not checked |
+
+- **The sites are near-copies of each other**, and of what this project was about to build: material calculators with waste allowances, cost estimates and guides. One French site on a domain registered on 8 December 2026 already listed 93 pages in 7 languages three days later.
+- **Other languages are not a refuge.** The wave reached Spanish names in spring 2026 and French names in autumn. French and German sites also use .fr and .de, which were not checked, so those rows understate.
+- **The cause is the data itself.** Google publishes which category pays best (1), so everyone who asks the same question gets the same answer.
+- A registered name is not proof of traffic. It shows how many people are attempting the same site.
+
 ## Risks that remain
 
-- **Competition:** Omni Calculator, Inch Calculator, calculator.net and the big retailers already rank for the main searches. A new site has to win specific, long-tail calculators first.
-- **Google answering directly:** simple calculations can be done inside search results. Calculators with visual plans, material lists and cut lists are harder to replace.
-- **RPM:** Google's figure is a regional average, and "Americas" includes Latin America. Your real RPM may be higher or lower.
+- **Copying:** any niche chosen from public data can fill up the same way. Re-run check 3 before every investment.
+- **Established leaders:** Omni Calculator, Inch Calculator, calculator.net and the big retailers already hold the main calculator searches.
+- **Google answering directly:** simple calculations and facts are answered inside search results.
+- **RPM:** Google's figure is a regional average, and "Americas" includes Latin America. Real RPM may be higher or lower.
 - **Approval:** AdSense approval is never guaranteed.
-- **Season:** home and garden demand is weaker in winter.
 
 ## Not verified
 
 - No study measures calculator sites specifically under AI Overviews. The claim that tools are less exposed is an inference from fact 6.
-- Search volume for each calculator. Check each one in Google Ads → Keyword Planner before building it.
+- Whether the new calculator sites get visitors or income. Only their existence, page counts and ad code were checked.
+- Search volumes. No keyword tool was available here; check 2 has to be done in Google Ads → Keyword Planner.
+- BookCi's numbers. The price comes from its public site; how many of its businesses pay is not known here.
 - Why Google Network revenue fell. The filing's table was read; its explanation section was not.
 - How many visitors a new trends site could get from Google Discover or social media. No official figure was found; the verdict on trend sites rests on pay rate (17) and policy (16).
 
@@ -130,3 +161,4 @@ The instinct is right: money follows attention. The vehicle is wrong for AdSense
 15. [Address (PIN) verification overview](https://support.google.com/adsense/answer/157667?hl=en)
 16. [Google Publisher Policies](https://support.google.com/adsense/answer/10502938?hl=en), section "Google-served ads on screens with replicated content"
 17. Same data file as source 1 (category *News*)
+18. .com registry lookups ([Verisign RDAP](https://rdap.verisign.com/com/v1/domain/example.com)) and the home page of each registered name, 11 Dec 2026. Results are saved in `data/niche-crowding-2026-12-11.json`; repeat the check with `npm run niche`.
