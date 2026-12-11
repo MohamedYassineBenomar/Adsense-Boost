@@ -40,6 +40,10 @@ On the AdSense **Home** page, open the task to enter your payment information (a
 
 Then **verify your phone number** with the code Google sends.
 
+**Identity verification:** since June 2026, Google may ask you to verify your identity before your account can show ads or be paid. Watch the bell icon and your email. You have 45 days from the day Google first asks; after that, activation of the account is paused. You need a current government-issued photo ID, and the name must match your payee name.
+
+**Deadline:** Google gives you 6 months to complete account setup (your payment information and connecting a site, Steps 3–5). After that the account is deactivated.
+
 ## Step 3: Put your publisher ID into the site
 
 1. In AdSense, open **Account → Settings → Account information** and copy your **Publisher ID** (`pub-` followed by 16 digits). The ID isn't secret: it appears in the source of every page that shows your ads.
@@ -69,7 +73,7 @@ The review judges the site as it is at that moment, so don't rush it. Before you
 - [ ] 20–30 substantial, original pages are live, and Search Console shows some of them indexed
 - [ ] the About page is real and the contact email works
 
-Review usually takes from a few days to a few weeks. While it runs:
+Google says the review "usually takes a few days, but in some cases it can take 2-4 weeks". No ads show until the site is approved. While it runs:
 
 - keep the site online and the domain unchanged;
 - keep publishing;
@@ -82,10 +86,10 @@ The status shows under **Sites**. If the review comes back as **Needs attention*
 - [ ] **Ads → Auto ads:** turn on Auto ads for your site, including the anchor and vignette formats.
 - [ ] **Privacy & messaging:** create and publish a **European regulations** consent message. Google requires a certified consent message for visitors from the EEA, UK and Switzerland, and this one is free. If you get US visitors, look at the **US state regulations** message too.
 - [ ] **Payments → Payments info → Settings → Tax info:** submit your US tax information. Google asks every publisher for it. Most individuals outside the US use form **W-8BEN**. Answer its questions carefully, and if you're unsure about your situation, ask a local tax adviser.
-- [ ] **Identity verification:** if AdSense asks, upload an ID document. The name must match your payee name.
-- [ ] **Address PIN:** once your earnings reach about $10, Google mails a PIN letter, which can take 2–4 weeks or longer abroad. Enter it under **Payments → Verifications**. If it doesn't arrive, request a new one there. Don't let this slide: ads stop showing if the PIN isn't verified within about 4 months.
-- [ ] **Payment method:** when AdSense prompts you, add a bank account **in your payee name**. The available methods depend on your country.
-- [ ] **Getting paid:** once your balance passes the payment threshold (US$100 or the local equivalent), payment is issued the following month, normally around the 21st.
+- [ ] **Identity verification:** if AdSense has asked and you haven't done it yet, do it now (see Step 2). Google doesn't mail your PIN until it's done.
+- [ ] **Address PIN:** once your earnings reach $10, Google mails a PIN letter to your payments address. It usually takes 3 weeks; after that you can request a replacement. Enter it under **Payments → Verifications**. Google sends no payment until you do. Ads stop if the address isn't verified within 4 months, or after 3 wrong entries.
+- [ ] **Payment method:** once your earnings reach $10, AdSense lets you add one. Add a bank account **in your payee name**. The available methods depend on your country.
+- [ ] **Getting paid:** the payment threshold is US$100 (or the local equivalent). Each month's earnings are finalized on the 3rd of the next month. If your balance has reached the threshold and nothing is on hold by the 20th, payment is issued between the 21st and the 26th. A bank transfer then takes up to 7 business days and a wire transfer up to 15.
 
 ## Mistakes that get accounts rejected or closed
 
