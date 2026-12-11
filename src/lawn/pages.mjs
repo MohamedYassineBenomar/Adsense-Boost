@@ -4,6 +4,7 @@ import path from 'node:path';
 import { esc, slugify, writeFile, isoDate } from '../lib/util.mjs';
 import { layout, crumbs, breadcrumbLd } from '../lib/templates.mjs';
 import { adUnit } from '../lib/ads.mjs';
+import { useIcon, seasonName } from '../lib/art.mjs';
 import { doy, label } from './model.mjs';
 import { schedule, seasonGdd, dateOf, windowFor, seasonOf, gddSpread } from './schedule.mjs';
 import { ics, gddChart, rangeLabel } from './render-parts.mjs';
@@ -77,7 +78,7 @@ function scheduleTable(plan, area) {
     .map(({ rule, win, status }) => {
       const when = win ? rangeLabel(win) : '—';
       const basis = !win ? '' : win.basis === 'observed' ? 'this season' : win.basis === 'forecast' ? 'forecast' : 'typical year';
-      return `<tr><th scope="row"><a href="${rule.guide}">${esc(rule.title)}</a></th><td>${esc(when)}${basis ? `<br><small>${basis}</small>` : ''}</td><td><span class="${STATUS_CLASS[status.key]}">${esc(status.text)}</span></td></tr>`;
+      return `<tr><th scope="row">${useIcon(rule.icon)}<a href="${rule.guide}">${esc(rule.title)}</a></th><td>${esc(when)}${basis ? `<br><small>${basis}</small>` : ''}</td><td><span class="${STATUS_CLASS[status.key]}">${esc(status.text)}</span></td></tr>`;
     })
     .join('');
   return `<div class="table-wrap"><table class="plan"><caption class="sr">Lawn care schedule for ${esc(area.name)}</caption><thead><tr><th scope="col">Task</th><th scope="col">Best window</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -95,7 +96,7 @@ function nowBox(m, now) {
   const fetched = m.season?.fetched ? new Date(m.season.fetched) : null;
   const fresh = fetched ? `Weather data updated ${esc(fetched.toUTCString().slice(5, 16))}.` : 'Typical dates from 25 years of records.';
   if (!n) return `<div class="now"><p><strong>Nothing due right now.</strong> The next season's dates appear here as soon as they are known.</p><p class="now__src">${fresh}</p></div>`;
-  return `<div class="now now--${n.status.key}"><p class="now__label">${n.status.key === 'open' ? 'Right now' : 'Next up'} · ${esc(GRASS[m.grass].name)}</p><p class="now__task"><a href="${n.rule.guide}">${esc(n.rule.title)}</a>: <strong>${esc(n.status.text)}</strong></p><p class="now__src">Window ${esc(rangeLabel(n.win))} (${n.win.basis === 'typical' ? 'typical year' : n.win.basis === 'forecast' ? 'from the forecast' : 'this season'}). ${fresh}</p></div>`;
+  return `<div class="now now--${n.status.key}"><p class="now__label">${n.status.key === 'open' ? 'Right now' : 'Next up'} · ${esc(GRASS[m.grass].name)}</p><p class="now__task">${useIcon(n.rule.icon, 'ic ic--lg')}<a href="${n.rule.guide}">${esc(n.rule.title)}</a>: <strong>${esc(n.status.text)}</strong></p><p class="now__src">Window ${esc(rangeLabel(n.win))} (${n.win.basis === 'typical' ? 'typical year' : n.win.basis === 'forecast' ? 'from the forecast' : 'this season'}). ${fresh}</p></div>`;
 }
 
 /** Short answers to the questions people search for, from this area's typical dates. */
@@ -277,12 +278,13 @@ export function lawnHome(ctx, models, now) {
     .slice(0, 24);
   const states = [...new Set(models.map((m) => m.state))].sort((a, b) => stateNames[a].localeCompare(stateNames[b]));
   const guides = ctx.articles.slice(0, 12);
-  const main = `<section class="hero"><h1>${esc(site.headline)}</h1><p class="lede">${esc(site.intro)}</p>
-<form class="finder finder--big" data-zip-finder><label for="zip">Your ZIP code</label><div class="finder__row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215" required><button type="submit">Show my dates</button></div><button type="button" class="linkish" data-geo>Use my location</button><p class="finder__msg" data-zip-msg aria-live="polite"></p></form></section>
+  const main = `<section class="hero hero--art"><h1>${esc(site.headline)}</h1><p class="lede">${esc(site.intro)}</p>
+<form class="finder finder--big" data-zip-finder><label for="zip">Your ZIP code</label><div class="finder__row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215" required><button type="submit">Show my dates</button></div><button type="button" class="linkish" data-geo>Use my location</button><p class="finder__msg" data-zip-msg aria-live="polite"></p></form>
+<figure class="art art--hero"><img src="/img/season-${seasonName(now)}.svg" alt="Illustration: a house and lawn in ${seasonName(now)}" width="1200" height="420" decoding="async"></figure></section>
 ${open.length ? `<section><h2>Open now (${esc(now.toUTCString().slice(5, 16))})</h2><ul class="opennow">${open.map(({ m, s }) => `<li><a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>: ${esc(s.rule.short)}</li>`).join('')}</ul><p><a href="/this-week/">Everything open this week, by task →</a></p></section>` : '<section><p><a href="/this-week/">This week in lawn care →</a></p></section>'}
 ${adUnit(cfg, 'listing', ctx)}
 <section><h2>Browse by state</h2><p class="chips">${states.map((s) => `<a href="/states/${stateSlug(s, stateNames)}/">${esc(stateNames[s])}</a>`).join('')}</p></section>
-${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) => `<li class="card"><a href="${a.url}"><strong>${esc(a.title)}</strong><span>${esc(a.description)}</span></a></li>`).join('')}</ul></section>` : ''}`;
+${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) => `<li class="card"><a href="${a.url}">${a.art ? useIcon(a.art.split(/\s+/)[1], 'ic ic--chip') : ''}<strong>${esc(a.title)}</strong><span>${esc(a.description)}</span></a></li>`).join('')}</ul></section>` : ''}`;
   return layout(ctx, {
     path: '/',
     title: site.name,
@@ -319,7 +321,7 @@ export function weekPage(ctx, models, now) {
   const link = ({ m, s }) => `<a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>${s.status.key === 'upcoming' ? ` <small>(in ${s.status.days} d)</small>` : ''}`;
   const sections = [...groups.values()]
     .sort((a, b) => b.open.length + b.soon.length - (a.open.length + a.soon.length))
-    .map((g) => `<section><h2>${esc(g.rule.short)}</h2>
+    .map((g) => `<section><h2>${useIcon(g.rule.icon, 'ic ic--lg')}${esc(g.rule.short)}</h2>
 ${g.open.length ? `<p><strong>Open now in ${g.open.length} ${g.open.length === 1 ? 'area' : 'areas'}:</strong> ${g.open.map(link).join(', ')}.</p>` : ''}
 ${g.soon.length ? `<p><strong>Opens within 7 days in ${g.soon.length}:</strong> ${g.soon.map(link).join(', ')}.</p>` : ''}
 <p class="small"><a href="${g.rule.guide}">How ${esc(g.rule.short.toLowerCase())} timing works</a></p></section>`)

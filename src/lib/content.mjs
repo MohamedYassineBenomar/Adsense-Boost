@@ -32,6 +32,7 @@ function readDoc(file, vars) {
     noindex: Boolean(data.noindex),
     noads: Boolean(data.noads),
     image: data.image ? String(data.image) : '',
+    art: data.art ? String(data.art) : '',
     faq,
     body,
     words: countWords(body) + faq.reduce((n, f) => n + countWords(f.q) + countWords(f.a), 0),

@@ -4,6 +4,7 @@ seoTitle: "When to Aerate Your Lawn: Best Time by Grass Type"
 description: When to core aerate a cool-season or warm-season lawn, how it fits with overseeding, and typical aeration windows for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: fall aerate
 tags: [aeration, fall, overseeding]
 faq:
   - q: "Should I aerate in spring or fall?"

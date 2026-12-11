@@ -4,6 +4,7 @@ seoTitle: "When to Apply Crabgrass Preventer: Dates by City"
 description: When to put down crabgrass preventer, from soil temperature and growing degree days, with typical dates for 20 US cities and a live date for your ZIP code.
 date: 2026-12-11
 category: Lawn timing
+art: spring shield
 tags: [crabgrass, pre-emergent, spring]
 featured: true
 faq:

@@ -4,6 +4,7 @@ seoTitle: "When to Dethatch Your Lawn: Best Time by Grass Type"
 description: When to dethatch a cool-season or warm-season lawn, how to tell if it needs it, and typical dethatching windows for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: fall rake
 tags: [dethatching, thatch, fall]
 faq:
   - q: "How do I know if my lawn needs dethatching?"

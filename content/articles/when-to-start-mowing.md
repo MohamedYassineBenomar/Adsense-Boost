@@ -4,6 +4,7 @@ seoTitle: "When to Start Mowing in Spring and Stop in Fall"
 description: When to make the first mowing of spring and the last mowing of fall, for cool-season and warm-season lawns, with typical dates for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: spring mower
 tags: [mowing, spring, fall]
 faq:
   - q: "When should I mow my lawn for the first time in spring?"

@@ -13,6 +13,7 @@ import { articlePage, homePage, categoryPage, staticPage, notFoundPage } from '.
 import { writeFile, copyDir, esc, isoDate } from './lib/util.mjs';
 import { loadLawn, buildLawn, expandLawnTables } from './lawn/pages.mjs';
 import { STATES } from './lawn/lib.mjs';
+import { scene, sceneAlt, SEASON_NAMES } from './lib/art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -59,7 +60,19 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   const lawn = loadLawn(root);
   const lawnJs = lawn ? fs.readFileSync(path.join(root, 'src', 'assets', 'lawn.js')) : null;
   const lawnSrc = lawn ? `/assets/lawn.${crypto.createHash('sha256').update(lawnJs).digest('hex').slice(0, 10)}.js` : null;
-  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES };
+  const pub = (p) => fs.existsSync(path.join(root, 'public', p));
+  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png') };
+  // Artwork: a guide with `art: <season> <icon>` gets an illustration, and its share image if one was made (npm run art).
+  for (const a of articles) {
+    if (a.art) {
+      const [season, icon] = a.art.split(/\s+/);
+      a.artSvg = scene({ season, icon });
+      a.artUrl = `/img/${a.slug}.svg`;
+      a.artAlt = sceneAlt({ season, icon });
+    }
+    if (!a.image && pub(`og/${a.slug}.png`)) a.image = `/og/${a.slug}.png`;
+  }
+  if (!cfg.site.image && pub('og/default.png')) cfg.site.image = '/og/default.png';
   if (lawn) {
     const taken = new Set([...articles, ...pages].map((x) => x.slug));
     const clash = lawn.areas.find((a) => taken.has(a.slug));
@@ -69,6 +82,8 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   fs.rmSync(outDir, { recursive: true, force: true });
   copyDir(path.join(root, 'public'), outDir);
   writeFile(path.join(outDir, toolsSrc), toolsJs);
+  for (const a of articles) if (a.artSvg) writeFile(path.join(outDir, a.artUrl), a.artSvg);
+  for (const season of SEASON_NAMES) writeFile(path.join(outDir, 'img', `season-${season}.svg`), scene({ season, icon: 'calendar' }));
   if (lawn) writeFile(path.join(outDir, lawnSrc), lawnJs);
 
   const out = (p, html) => writeFile(path.join(outDir, p, p.endsWith('.html') ? '' : 'index.html'), html);

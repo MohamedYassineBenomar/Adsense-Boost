@@ -4,6 +4,7 @@ seoTitle: "When to Apply Grub Control: Preventive and Curative Timing"
 description: When to apply preventive or curative grub control, timed to Japanese beetle emergence by degree days, with typical dates for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: summer bug
 tags: [grubs, insects, summer]
 faq:
   - q: "Is it too late to apply grub preventer?"

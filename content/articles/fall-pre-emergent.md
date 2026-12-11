@@ -4,6 +4,7 @@ seoTitle: "Fall Pre-Emergent: When to Apply for Winter Weeds"
 description: When to apply fall pre-emergent to stop annual bluegrass and other winter weeds in a southern lawn, with typical dates for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: fall shield
 tags: [pre-emergent, weeds, annual bluegrass, fall]
 faq:
   - q: "What temperature should it be to apply fall pre-emergent?"

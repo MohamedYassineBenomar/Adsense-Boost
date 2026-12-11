@@ -10,7 +10,9 @@ img { max-width: 100%; height: auto; }
 
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header__in { max-width: var(--max); margin: auto; padding: .8rem 1rem; display: flex; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; }
-.logo { font-weight: 800; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+.logo svg { flex: none; border-radius: 7px; }
+.logo b { color: var(--accent); font-weight: inherit; }
 .nav { display: flex; gap: 1.1rem; overflow-x: auto; white-space: nowrap; font-size: .95rem; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--fg); }
@@ -82,6 +84,18 @@ th { background: var(--soft); font-weight: 600; }
 
 /* Lists and cards */
 .hero { margin-bottom: 1rem; }
+.ic { width: 1.2em; height: 1.2em; flex: none; color: var(--accent); vertical-align: -.22em; margin-right: .45em; }
+.ic--lg { width: 1.35em; height: 1.35em; vertical-align: -.28em; }
+.ic--chip { display: block; width: 2.4rem; height: 2.4rem; padding: .5rem; margin: 0 0 .6rem; border-radius: 10px; background: var(--accent-soft); }
+.art { margin: 0 0 1.5rem; }
+.art img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.art--hero { margin: 1.5rem 0 0; max-width: var(--measure); }
+@media (min-width: 960px) {
+  .hero--art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 0 3rem; align-items: center; }
+  .hero--art > * { grid-column: 1; }
+  .hero--art > .art--hero { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .art--hero img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 50%; }
+}
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); padding: 0; list-style: none; }
 .card a { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); color: var(--fg); text-decoration: none; }
 .card a:hover { border-color: var(--accent); }

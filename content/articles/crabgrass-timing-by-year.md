@@ -4,6 +4,7 @@ seoTitle: "Crabgrass Preventer Timing: 25 Years of Data, 193 Cities"
 description: The right date for crabgrass preventer moves by a median of 22 days between early and late springs. Data for 193 US areas from 25 years of NOAA records.
 date: 2026-12-11
 category: Lawn timing
+art: spring chart
 tags: [crabgrass, data, spring]
 faq:
   - q: "Why can't I apply crabgrass preventer on the same date every year?"

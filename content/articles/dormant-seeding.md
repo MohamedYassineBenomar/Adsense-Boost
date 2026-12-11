@@ -4,6 +4,7 @@ seoTitle: "Dormant Seeding: When to Plant Grass Seed in Winter"
 description: How dormant seeding works, how cold the soil must be, what a university trial found, and typical dormant seeding windows for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: winter snow
 tags: [seeding, winter, overseeding]
 faq:
   - q: "Can I put grass seed down in winter?"

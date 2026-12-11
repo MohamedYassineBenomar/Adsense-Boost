@@ -12,6 +12,7 @@
 //   early     gdd only: earlier windows for warm-winter climates, where extension calendars apply sooner
 //   applies   (climate) => boolean: where the rule's model is valid
 //   naText    what to show where the rule gives no window
+//   icon      the task's icon (src/lib/art.mjs)
 // Calibration against published extension calendars: see STRATEGY.md and the guide pages.
 
 export const GRASS = {
@@ -93,6 +94,7 @@ export const SOURCES = SRC;
 export const RULES = [
   {
     id: 'crabgrass-preventer',
+    icon: 'shield',
     title: 'Crabgrass preventer (pre-emergent)',
     short: 'Crabgrass preventer',
     grass: 'all',
@@ -115,6 +117,7 @@ export const RULES = [
   },
   {
     id: 'spring-fertilizer-cool',
+    icon: 'bag',
     question: 'When should I fertilize my lawn in spring in {city}?',
     title: 'Spring fertilizer (light feeding)',
     short: 'Spring fertilizer',
@@ -128,6 +131,7 @@ export const RULES = [
   },
   {
     id: 'fall-fertilizer-cool',
+    icon: 'bag',
     question: 'When should I fertilize my lawn in fall in {city}?',
     title: 'Fall fertilizer (main feeding)',
     short: 'Fall fertilizer',
@@ -141,6 +145,7 @@ export const RULES = [
   },
   {
     id: 'first-fertilizer-warm',
+    icon: 'bag',
     question: 'When should I fertilize my lawn in spring in {city}?',
     title: 'First fertilizer after green-up',
     short: 'First fertilizer',
@@ -154,6 +159,7 @@ export const RULES = [
   },
   {
     id: 'last-fertilizer-warm',
+    icon: 'bag',
     question: 'When should I stop fertilizing my lawn in {city}?',
     title: 'Last fertilizer of the year',
     short: 'Last fertilizer',
@@ -166,6 +172,7 @@ export const RULES = [
   },
   {
     id: 'seed-cool',
+    icon: 'sprout',
     question: 'When should I plant grass seed in {city}?',
     title: 'Seeding and overseeding',
     short: 'Grass seed',
@@ -178,6 +185,7 @@ export const RULES = [
   },
   {
     id: 'seed-warm',
+    icon: 'sprout',
     question: 'When should I plant grass seed in {city}?',
     title: 'Seeding or sodding',
     short: 'Grass seed or sod',
@@ -191,6 +199,7 @@ export const RULES = [
   },
   {
     id: 'grub-preventive',
+    icon: 'bug',
     question: 'When should I apply grub control in {city}?',
     title: 'Preventive grub control',
     short: 'Grub control',
@@ -206,6 +215,7 @@ export const RULES = [
   },
   {
     id: 'aerate-cool',
+    icon: 'aerate',
     question: 'When should I aerate my lawn in {city}?',
     title: 'Core aeration',
     short: 'Aeration',
@@ -219,6 +229,7 @@ export const RULES = [
   },
   {
     id: 'aerate-warm',
+    icon: 'aerate',
     question: 'When should I aerate my lawn in {city}?',
     title: 'Core aeration',
     short: 'Aeration',
@@ -232,6 +243,7 @@ export const RULES = [
   },
   {
     id: 'dormant-seed-cool',
+    icon: 'snow',
     question: 'When can I dormant seed my lawn in {city}?',
     title: 'Dormant seeding (for thin or bare lawns)',
     short: 'Dormant seeding',
@@ -248,6 +260,7 @@ export const RULES = [
   },
   {
     id: 'broadleaf-spring-cool',
+    icon: 'spray',
     question: 'When should I spray dandelions in spring in {city}?',
     title: 'Spring weed killer (dandelions, clover)',
     short: 'Spring weed killer',
@@ -267,6 +280,7 @@ export const RULES = [
   },
   {
     id: 'broadleaf-fall-cool',
+    icon: 'spray',
     question: 'When is the best time to kill dandelions and clover in {city}?',
     title: 'Fall weed killer (best time of year)',
     short: 'Fall weed killer',
@@ -280,6 +294,7 @@ export const RULES = [
   },
   {
     id: 'dethatch-cool',
+    icon: 'rake',
     question: 'When should I dethatch my lawn in {city}?',
     title: 'Dethatching (power raking)',
     short: 'Dethatching',
@@ -293,6 +308,7 @@ export const RULES = [
   },
   {
     id: 'dethatch-warm',
+    icon: 'rake',
     question: 'When should I dethatch my lawn in {city}?',
     title: 'Dethatching (vertical mowing)',
     short: 'Dethatching',
@@ -310,6 +326,7 @@ export const RULES = [
     // falls to 75°F; the mean is used because it also holds in dry climates with cool nights.
     // The four weeks before that crossing: Atlanta Aug 13 - Sep 10, Albany (GA) Sep 1 - Sep 29.
     id: 'preemergent-fall-warm',
+    icon: 'shield',
     question: 'When should I apply fall pre-emergent in {city}?',
     title: 'Fall weed preventer (annual bluegrass)',
     short: 'Fall weed preventer',
@@ -327,6 +344,7 @@ export const RULES = [
   {
     // Purdue and Nebraska: begin mowing in April, as soon as the lawn greens up and grows.
     id: 'mow-first-cool',
+    icon: 'mower',
     question: 'When should I start mowing my lawn in {city}?',
     title: 'First mowing of spring',
     short: 'First mowing',
@@ -341,6 +359,7 @@ export const RULES = [
   {
     // Iowa State: cool-season grass stops growing when daytime highs stay below 50°F.
     id: 'mow-last-cool',
+    icon: 'mower',
     question: 'When should I stop mowing my lawn in {city}?',
     title: 'Last mowing of the year',
     short: 'Last mowing',
@@ -354,6 +373,7 @@ export const RULES = [
   },
   {
     id: 'mow-first-warm',
+    icon: 'mower',
     question: 'When should I start mowing my lawn in {city}?',
     title: 'First mowing (at green-up)',
     short: 'First mowing',
@@ -370,6 +390,7 @@ export const RULES = [
     // NC State: raise the height several weeks before the first expected frost
     // (mid to late September in the piedmont, late September to mid-October on the coastal plain).
     id: 'mow-raise-warm',
+    icon: 'mower',
     question: 'When should I raise my mowing height for winter in {city}?',
     title: 'Raise the mowing height for winter',
     short: 'Raise mowing height',

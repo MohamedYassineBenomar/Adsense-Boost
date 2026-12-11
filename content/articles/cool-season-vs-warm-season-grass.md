@@ -4,6 +4,7 @@ seoTitle: "Cool-Season vs Warm-Season Grass: Which Do You Have?"
 description: How to tell cool-season grass from warm-season grass, where each grows in the US, and why your grass type changes every lawn care date.
 date: 2026-12-11
 category: Lawn timing
+art: summer grass
 tags: [grass types, transition zone]
 faq:
   - q: "How can I tell if my grass is warm-season or cool-season?"

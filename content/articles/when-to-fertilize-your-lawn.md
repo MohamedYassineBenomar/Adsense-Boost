@@ -4,6 +4,7 @@ seoTitle: "When to Fertilize Your Lawn: Spring and Fall Dates for Your Grass"
 description: When to fertilize a cool-season or warm-season lawn, with frost-based dates from extension services and typical windows for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: spring bag
 tags: [fertilizer, spring, fall]
 featured: true
 faq:

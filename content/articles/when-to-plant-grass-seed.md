@@ -4,6 +4,7 @@ seoTitle: "When to Plant Grass Seed: Best Dates by Grass Type"
 description: The best time to plant grass seed or overseed, from frost dates and soil temperature, with typical seeding windows for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: fall sprout
 tags: [grass seed, overseeding, fall]
 faq:
   - q: "Is it better to plant grass seed in spring or fall?"

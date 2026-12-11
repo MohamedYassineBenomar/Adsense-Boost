@@ -18,7 +18,8 @@
     "lawn:prepare": "node src/lawn/prepare.mjs",
     "lawn:climate": "node src/lawn/climate.mjs",
     "lawn:season": "node src/lawn/season.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "art": "node src/make-art.mjs"
   },
   "repository": {
     "type": "git",

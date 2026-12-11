@@ -50,6 +50,7 @@ Then:
 | `npm run plan -- --goal 1000` | Pageviews and pages needed for a monthly income goal, using Google's own RPM estimates by category and region (`data/adsense-rpm-estimates.json`). Options: `--goal`, `--category`, `--region` (AMER, EMEA, APAC), `--rpm` (your real RPM), `--views` (monthly pageviews per page), `--rate` (pages/week). |
 | `npm run niche -- name1 name2 …` | Crowding check for a niche idea: which of its obvious .com names are registered, when, and whether they already host a live site with AdSense code. Options: `--file names.txt`, `--json`, `--no-probe`. Needs `curl`. |
 | `npm run new -- "Title" --category X [--tool name]` | Creates a draft article with a structure that ranks. |
+| `npm run art` | Renders the favicons and the 1200×630 share images into `public/` from the drawings in `src/lib/art.mjs`. Needs Playwright with Chromium, so run it locally and commit the result; rerun after adding a guide with `art:` or changing its title. |
 | `npm test` | Tests for the calculators, ad placement, build, audit and niche check. |
 
 ## What the site does for you
@@ -107,6 +108,7 @@ featured: true               # optional
 draft: true                  # optional: only visible in npm run dev
 noads: true                  # optional: no manual ad units on this page
 image: /images/cover.jpg     # optional: social/Discover image (1200px+ wide)
+art: spring shield           # optional: banner drawn at build time, as <season> <icon>; see src/lib/art.mjs
 faq:                         # optional: rendered on the page and as FAQPage schema
   - q: A question people ask?
     a: A direct answer. **Markdown** and [links](/other-page/) work.

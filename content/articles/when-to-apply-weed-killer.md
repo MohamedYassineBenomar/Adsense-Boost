@@ -4,6 +4,7 @@ seoTitle: "When to Spray Dandelions: Weed Killer Timing by City"
 description: The best time to spray dandelions, clover and other broadleaf weeds in a lawn, in fall and in spring, with typical dates for 20 US cities.
 date: 2026-12-11
 category: Lawn timing
+art: spring spray
 tags: [weeds, dandelions, fall, spring]
 faq:
   - q: "Is spring or fall better for killing dandelions?"

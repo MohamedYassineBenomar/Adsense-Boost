@@ -1,6 +1,7 @@
 import { esc, formatDate, isoDate, jsonLd } from './util.mjs';
 import { adHead, adUnit, AD_PUSH_SCRIPT } from './ads.mjs';
 import { renderInline } from './markdown.mjs';
+import { logoMark, iconSprite, useIcon } from './art.mjs';
 
 const FOOTER_ORDER = ['about', 'contact', 'privacy-policy', 'terms', 'disclaimer'];
 
@@ -56,6 +57,7 @@ export function layout(ctx, page) {
 ${image ? `<meta property="og:image" content="${esc(abs(cfg, image))}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 <meta name="theme-color" content="${esc(site.themeColor || '#0b6e4f')}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${ctx.icons ? '<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">' : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="/feed.xml">
 ${verification(cfg)}
 <style>${ctx.css}</style>
@@ -65,7 +67,8 @@ ${analytics(cfg)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="site-header__in"><a class="logo" href="/">${esc(site.name)}</a><nav class="nav" aria-label="Main">${nav.join('')}</nav></div></header>
+${iconSprite(page.main)}
+<header class="site-header"><div class="site-header__in"><a class="logo" href="/">${logoMark({ size: 28 })}<span>${wordmark(site.name)}</span></a><nav class="nav" aria-label="Main">${nav.join('')}</nav></div></header>
 ${ctx.dev ? '<div class="devbar">Dev preview: dashed boxes show where ad units will render once your publisher and slot IDs are set.</div>' : ''}
 <div class="wrap${page.sidebar ? ' wrap--sidebar' : ''}">
 <main id="main">${page.main}</main>
@@ -91,8 +94,15 @@ function sidebarHtml(ctx) {
   return `${toolList}${cats}<div class="sidebar__sticky">${adUnit(ctx.cfg, 'sidebar', ctx)}</div>`;
 }
 
-function card(a) {
-  return `<li class="card"><a href="${a.url}">${a.tool ? '<span class="badge">Free tool</span>' : ''}<h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></a></li>`;
+/** "LawnWindow" -> Lawn + Window in the accent color; any other name is shown as it is. */
+function wordmark(name) {
+  const m = /^([A-Z][a-z]+)([A-Z][a-z]+)$/.exec(name);
+  return m ? `${esc(m[1])}<b>${esc(m[2])}</b>` : esc(name);
+}
+
+export function card(a) {
+  const icon = a.art ? useIcon(a.art.split(/\s+/)[1], 'ic ic--chip') : '';
+  return `<li class="card"><a href="${a.url}">${icon}${a.tool ? '<span class="badge">Free tool</span>' : ''}<h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></a></li>`;
 }
 
 function postList(ctx, articles) {
@@ -152,6 +162,7 @@ export function articlePage(ctx, a, rendered, relatedArticles, toolHtml) {
 ${crumbs(trail)}
 <h1>${esc(a.title)}</h1>
 <p class="meta">By <a href="${esc(author.url)}">${esc(author.name)}</a> · ${wasUpdated ? 'Updated' : 'Published'} <time datetime="${isoDate(shownDate)}">${formatDate(shownDate, site.locale)}</time> · ${minutes} min read</p>
+${a.artUrl ? `<figure class="art"><img src="${esc(a.artUrl)}" alt="${esc(a.artAlt)}" width="1200" height="420" decoding="async"></figure>` : ''}
 ${toolHtml}
 ${toc}
 <div class="prose">${rendered.html}</div>
