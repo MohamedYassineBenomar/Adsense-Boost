@@ -32,15 +32,22 @@ Since 2024 AdSense pays publishers **per impression**, not per click. Even in th
 
 ## 1. Choose the niche: this sets your RPM
 
-Advertisers bid more where a customer is worth more. The same 10,000 pageviews can earn $20 or $300 depending on the topic and where the readers live.
+Advertisers bid more where a customer is worth more. Google publishes its own estimate of earnings per 1,000 pageviews for 25 content categories and 3 regions (the calculator on adsense.google.com/start). By those numbers, the same 10,000 pageviews earn about **$9** (News) or about **$134** (Home & Garden, Americas).
 
-| RPM tier | Niches (examples) | Notes |
-|---|---|---|
-| **High** | personal finance, loans, insurance, mortgages, credit, investing, legal, B2B software/SaaS, business tools | Biggest payouts. "Your money or your life" topics: Google expects accuracy and real expertise. |
-| **Medium** | home improvement, real estate, travel, careers/education, tech how-tos, cars, health & fitness (non-medical) | Good balance of competition and RPM. |
-| **Low** | entertainment, celebrity, gaming, memes, lyrics, general news, free downloads | Huge traffic needed. Avoid for AdSense unless you already have the audience. |
+| Category | Americas | Europe, Middle East, Africa | Asia Pacific |
+|---|---|---|---|
+| **Home & Garden** | **$13.37** | **$5.16** | $4.11 |
+| Finance | $3.34 | $4.29 | $5.29 |
+| Computers & Electronics | $4.34 | $2.60 | $4.04 |
+| Health | $3.41 | $3.25 | $3.23 |
+| Business & Industrial | $3.39 | $2.32 | $3.28 |
+| Travel & Transportation | $2.95 | $3.25 | $2.08 |
+| Median of all 25 categories | $2.66 | $2.28 | $2.18 |
+| Sports / Books / News | about $1 | about $1 | $0.81–$1.66 |
 
-**Pick a niche where three things overlap:** advertisers pay well, you know the subject (or will genuinely research it), and you can create something better than what currently ranks.
+These are Google's estimates per 1,000 pageviews, retrieved 11 Dec 2026, and Google says they are not a guarantee. The full table is in `data/adsense-rpm-estimates.json`, and `npm run plan` turns it into the traffic you need. See **[STRATEGY.md](STRATEGY.md)** for what this means for your choice.
+
+**Pick a niche where three things overlap:** the category pays, you can build something better than what currently ranks, and people have to *use* the page rather than just read an answer (see "Why tools" below).
 
 ### Readers' country matters as much as the topic
 
@@ -50,14 +57,16 @@ RPM follows the **visitor's country**, not yours. Traffic from the US, UK, Canad
 
 In **Google Ads → Keyword Planner** (free with a Google Ads account, no need to run ads), look at **"Top of page bid (high range)"** for your target keywords. High CPC topics produce high RPM pages. If the bids are pennies, the ads on that page will pay pennies too.
 
-### Why this starter ships with calculators
+### Why tools, not articles
 
-Free tools are the best page type for AdSense:
+Since Google's AI Overviews, articles that only answer a question lose a large share of their clicks. In a 2026 randomized study (Agarwal & Sen), AI Overviews cut clicks to websites by 39.8% on searches where they appeared; informational searches drove the loss, and the effect on transactional and navigational searches was too small to measure. A tool page is something the visitor has to *use*, so it is less exposed, although no study has measured calculator sites directly.
 
-- they target high-intent, high-CPC searches (*"car loan calculator with trade in"*);
-- people use them repeatedly and spend time on the page, so more impressions are viewable;
+Free tools also suit AdSense for older reasons:
+
+- people use them repeatedly and stay on the page, so more ad impressions are actually seen;
 - other sites link to them naturally, which builds the authority every new domain lacks;
-- they are genuinely useful, which gets through AdSense review.
+- Google itself presents a calculator site (Omni Calculator: from 20,000 to over 18 million monthly visits) as an AdSense success story;
+- they are genuinely useful, provided each tool page also carries real explanatory content. AdSense does not allow ads on screens with "low-value content".
 
 Pair every tool with 5–10 supporting articles that answer related questions and link back to it. Add new tools to `src/assets/tools.js`.
 
@@ -140,7 +149,7 @@ Then, in Auto ads, reduce the in-page ad load and keep the anchor and vignette f
 
 ## 5. Other channels that pay into the same AdSense account
 
-- **YouTube Partner Program:** ad revenue sharing opens at 1,000 subscribers plus 4,000 public watch hours in a year, or 10 million Shorts views in 90 days. Videos about your niche can send viewers to your tools, and both pay through AdSense.
+- **YouTube Partner Program:** ad revenue sharing opens at 1,000 subscribers plus 4,000 qualified watch hours in 12 months, or 10 million qualified Shorts views in 90 days. **From 1 February 2027 the bar for new creators rises to 8,000 hours or 20 million Shorts views.** Mass-produced or templated AI content is not eligible. Videos about your niche can send viewers to your tools, and both pay through AdSense.
 
 ## 6. Getting paid
 
@@ -153,4 +162,4 @@ Then, in Auto ads, reduce the in-page ad load and keep the anchor and vignette f
 
 ## Realistic expectations
 
-A new domain usually needs **3–9 months** before search traffic becomes steady, and most first-year sites earn modest amounts while the content compounds. The sites that win publish genuinely useful pages consistently for a year, in a niche that pays, and keep improving what already works. This repo handles the technical side (speed, SEO, policy pages, ad placement, readiness checks). The content and the consistency are yours.
+A new domain usually needs **3–9 months** before search traffic becomes steady, and most first-year sites earn modest amounts while the content compounds. Ahrefs found that only 1.74% of new pages reached Google's top 10 within a year (6.11% among pages with real English content), so plan for many pages and for patience. The sites that win publish genuinely useful pages consistently for a year, in a niche that pays, and keep improving what already works. This repo handles the technical side (speed, SEO, policy pages, ad placement, readiness checks). The content and the consistency are yours.

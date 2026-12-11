@@ -1,0 +1,163 @@
+{
+  "source": "Google AdSense revenue calculator, https://adsense.google.com/start/ (data file /start/calculator-data.json)",
+  "retrieved": "2026-12-11",
+  "unit": "Google's estimated earnings in USD per 1,000 monthly pageviews (the calculator shows pageviews / 1000 x value x 12 as yearly earnings)",
+  "disclaimer": "Google: 'There's no guarantee or commitment that you'll earn this amount.' Actual revenue depends on advertiser demand, user location, device, seasonality, ad formats and number of ads.",
+  "regions": {
+    "AMER": "Americas",
+    "EMEA": "Europe, Middle East and Africa",
+    "APAC": "Asia and Pacific Countries"
+  },
+  "estimates": [
+    {
+      "category": "Arts & Entertainment",
+      "AMER": 1.57,
+      "APAC": 1.8,
+      "EMEA": 1.52
+    },
+    {
+      "category": "Autos & Vehicles",
+      "EMEA": 2.28,
+      "APAC": 2.18,
+      "AMER": 2.66
+    },
+    {
+      "category": "Beauty & Fitness",
+      "EMEA": 3.01,
+      "APAC": 2.15,
+      "AMER": 2.55
+    },
+    {
+      "category": "Books & Literature",
+      "APAC": 0.81,
+      "EMEA": 1.07,
+      "AMER": 1.28
+    },
+    {
+      "category": "Business & Industrial",
+      "APAC": 3.28,
+      "EMEA": 2.32,
+      "AMER": 3.39
+    },
+    {
+      "category": "Computers & Electronics",
+      "EMEA": 2.6,
+      "AMER": 4.34,
+      "APAC": 4.04
+    },
+    {
+      "category": "Finance",
+      "AMER": 3.34,
+      "EMEA": 4.29,
+      "APAC": 5.29
+    },
+    {
+      "category": "Food & Drink",
+      "APAC": 1.9,
+      "AMER": 2.62,
+      "EMEA": 1.94
+    },
+    {
+      "category": "Games",
+      "APAC": 1.55,
+      "EMEA": 1.8,
+      "AMER": 1.21
+    },
+    {
+      "category": "Health",
+      "AMER": 3.41,
+      "APAC": 3.23,
+      "EMEA": 3.25
+    },
+    {
+      "category": "Hobbies & Leisure",
+      "AMER": 2.69,
+      "APAC": 2.36,
+      "EMEA": 2.81
+    },
+    {
+      "category": "Home & Garden",
+      "EMEA": 5.16,
+      "APAC": 4.11,
+      "AMER": 13.37
+    },
+    {
+      "category": "Internet & Telecom",
+      "AMER": 2.68,
+      "EMEA": 2.44,
+      "APAC": 3.09
+    },
+    {
+      "category": "Jobs & Education",
+      "EMEA": 1.86,
+      "AMER": 3.16,
+      "APAC": 1.69
+    },
+    {
+      "category": "Law & Government",
+      "EMEA": 2.59,
+      "AMER": 3.05,
+      "APAC": 4.39
+    },
+    {
+      "category": "News",
+      "EMEA": 0.84,
+      "APAC": 1.66,
+      "AMER": 0.89
+    },
+    {
+      "category": "Online Communities",
+      "EMEA": 1.79,
+      "AMER": 1.8,
+      "APAC": 4.81
+    },
+    {
+      "category": "People & Society",
+      "APAC": 1.61,
+      "EMEA": 1.48,
+      "AMER": 1.67
+    },
+    {
+      "category": "Pets & Animals",
+      "APAC": 2.51,
+      "AMER": 2.48,
+      "EMEA": 2.29
+    },
+    {
+      "category": "Real Estate",
+      "APAC": 2.99,
+      "EMEA": 2.03,
+      "AMER": 2.71
+    },
+    {
+      "category": "Reference",
+      "AMER": 2.4,
+      "EMEA": 1.97,
+      "APAC": 1.73
+    },
+    {
+      "category": "Science",
+      "APAC": 2.02,
+      "AMER": 2.36,
+      "EMEA": 1.78
+    },
+    {
+      "category": "Shopping",
+      "AMER": 2.82,
+      "APAC": 2.63,
+      "EMEA": 2.88
+    },
+    {
+      "category": "Sports",
+      "AMER": 1.05,
+      "APAC": 1.63,
+      "EMEA": 1.08
+    },
+    {
+      "category": "Travel & Transportation",
+      "APAC": 2.08,
+      "EMEA": 3.25,
+      "AMER": 2.95
+    }
+  ]
+}
