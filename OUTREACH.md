@@ -9,6 +9,8 @@ Links from real sites are what move a new site up in Google. This is the honest 
 | The study | https://www.lawnwindow.com/crabgrass-timing-by-year/ | 25 years of NOAA data for 193 areas. A local number for almost any northern city. |
 | The data file | https://www.lawnwindow.com/data/crabgrass-timing-2001-2025.csv | Free to reuse with a link. |
 | A city page | https://www.lawnwindow.com/chicago-il/ (any city) | This year's dates, updated daily. |
+| The live map | https://www.lawnwindow.com/map/ | Shows at a glance where each lawn job is open today. Easy to embed as a screenshot with a link. |
+| A state calendar | https://www.lawnwindow.com/states/illinois/ (any state) | Every area in the state, earliest to latest, on one page. Best for statewide outlets and extension offices. |
 
 ## Rules
 
@@ -55,6 +57,9 @@ Fill the brackets from the study table. Example values are for Chicago.
 >
 > Chicago's page shows this year's date, updated every day from the forecast:
 > https://www.lawnwindow.com/chicago-il/
+>
+> And a live map shows where the window is open across the country:
+> https://www.lawnwindow.com/map/
 >
 > You are welcome to use the numbers with a link as the source. I am happy to answer questions.
 >
