@@ -41,6 +41,8 @@ All of this happened on 11 December 2026, in one Claude Code cloud session worki
 | 12 | Design | Logo icon, favicons, 12 task icons, a drawn illustration per guide, share images. | `8967da4` |
 | 13 | Privacy | Byline changed to the pen name "Lawn Farmer". | `5dca04a` |
 | 14 | Photos | A credited, freely licensed photo on every guide and city page, set up for image results in search. | `f1d35e0` |
+| 15 | Handover | This guide and `CLAUDE.md`. | `24876a6` |
+| 16 | State pages | The 51 state pages rebuilt as full calendars answering "when to … in <state>" searches. | see `git log` |
 
 ---
 
@@ -199,7 +201,7 @@ Guards (`applies`) hide a rule where it does not fit the climate, with a note (`
 |---|---|---|
 | Home | 1 | ZIP finder, "open now" list, states, guides, seasonal illustration |
 | City/area (`/chicago-il/`) | 403 | Schedule for both grass types, live status, crabgrass chart, frost dates, Q&A, grass photo, calendar buttons |
-| State (`/states/illinois/`) | 51 | Links to its areas |
+| State (`/states/illinois/`) | 51 | "Ohio lawn care calendar": one answer per searched question ("When should I plant grass seed in Ohio?") with the state's earliest and latest areas, a city-by-city table of the main jobs, frost dates. Targets state searches, the biggest local slice of demand (about 31% of suggestions name a state, 9% a city). |
 | This week (`/this-week/`) | 1 | Jobs open now or within 7 days, across all areas |
 | Guides | 12 | One per task, with sources, a date table for big cities, a photo |
 | Legal | 5 | About, Contact, Privacy Policy, Terms, Disclaimer |

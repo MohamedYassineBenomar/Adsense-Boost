@@ -215,35 +215,125 @@ ${others.length ? `<section><h2>Other areas in ${esc(stateNames[m.state])}</h2><
 export function statePage(ctx, state, areas, now) {
   const { cfg, stateNames } = ctx;
   const name = stateNames[state];
+  const { year } = seasonOf(now);
   const url = `/states/${stateSlug(state, stateNames)}/`;
   const trail = [{ name: 'Home', url: '/' }, { name, url }];
   const crab = RULES.find((r) => r.id === 'crabgrass-preventer');
-  const rows = areas
+  const typical = (id, m) => {
+    const r = RULES.find((x) => x.id === id);
+    return r && (r.grass === 'all' || r.grass === m.grass) ? windowFor(r, m.climate, null) : null;
+  };
+  const cell = (w, early = false) => (w && !w.tooWarm ? esc(rangeLabel(w)) : w?.tooWarm && early ? 'Before mid-February' : '—');
+  const grassShort = { cool: 'Cool', warm: 'Warm' };
+
+  const jobRows = areas
     .map((m) => {
-      const w = windowFor(crab, m.climate, null);
-      const f = m.climate.frost;
-      const fd = (x) => (x ? label(doy(x)) : '—');
-      return `<tr><th scope="row"><a href="/${m.slug}/">${esc(m.name)}</a></th><td>${w && !w.tooWarm ? esc(rangeLabel(w)) : 'Before mid-February'}</td><td>${fd(f.lastSpring.median)}</td><td>${fd(f.firstFall.median)}</td></tr>`;
+      const feed = typical(m.grass === 'warm' ? 'first-fertilizer-warm' : 'spring-fertilizer-cool', m);
+      const seed = typical(m.grass === 'warm' ? 'seed-warm' : 'seed-cool', m);
+      return `<tr><th scope="row"><a href="/${m.slug}/">${esc(m.name)}</a></th><td data-label="Main grass">${grassShort[m.grass]}</td><td data-label="Crabgrass preventer">${cell(windowFor(crab, m.climate, null), true)}</td><td data-label="Spring fertilizer">${cell(feed)}</td><td data-label="Grass seed">${cell(seed)}</td><td data-label="Grub control">${cell(typical('grub-preventive', m))}</td></tr>`;
     })
     .join('');
+  const frostRows = areas
+    .map((m) => {
+      const f = m.climate.frost;
+      const fd = (x) => (x ? label(doy(x)) : '—');
+      return `<tr><th scope="row"><a href="/${m.slug}/">${esc(m.name)}</a></th><td data-label="Last spring frost">${fd(f.lastSpring.median)}</td><td data-label="First fall frost">${fd(f.firstFall.median)}</td></tr>`;
+    })
+    .join('');
+
   const main = `<article class="article">
 ${crumbs(trail)}
-<h1>Lawn care timing in ${esc(name)}</h1>
-<p class="lede">Crabgrass preventer windows and frost dates for ${areas.length} ${areas.length === 1 ? 'area' : 'areas'} in ${esc(name)}, from NOAA weather records. Open your city for the full schedule, updated daily.</p>
+<h1>${esc(name)} lawn care calendar ${year}</h1>
+<p class="lede">When to put down pre-emergent, fertilize, plant grass seed, aerate and treat for grubs in ${esc(name)}: typical dates for ${areas.length} ${areas.length === 1 ? 'area' : 'areas'}, worked out from 25 years of NOAA weather records. Open your city for its full schedule, updated daily.</p>
 ${stateSummary(name, areas, crab)}
 <form class="finder" data-zip-finder><label for="zip-s">Your ZIP code</label><div class="finder__row"><input id="zip-s" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215"><button type="submit">Show my dates</button></div><p class="finder__msg" data-zip-msg aria-live="polite"></p></form>
-<div class="table-wrap"><table class="plan"><thead><tr><th scope="col">Area</th><th scope="col">Crabgrass preventer (typical)</th><th scope="col">Last spring frost</th><th scope="col">First fall frost</th></tr></thead><tbody>${rows}</tbody></table></div>
+${stateQuestions(name, areas)}
+${adUnit(cfg, 'inArticle', ctx)}
+<section>
+<h2 id="by-city">Main lawn jobs by city</h2>
+<p class="small">Typical-year windows for each area's main grass type. Each city's page shows this season's dates, updated daily from observed temperatures and the National Weather Service forecast.</p>
+<div class="table-wrap"><table class="plan plan--labels"><thead><tr><th scope="col">Area</th><th scope="col">Grass</th><th scope="col">Crabgrass preventer</th><th scope="col">Spring fertilizer</th><th scope="col">Grass seed</th><th scope="col">Grub control</th></tr></thead><tbody>${jobRows}</tbody></table></div>
+</section>
+<section>
+<h2 id="frost">Frost dates in ${esc(name)}</h2>
+<p class="small">Middle dates of the last spring frost and first fall frost (32°F) at each area's NOAA station.</p>
+<div class="table-wrap"><table class="plan plan--labels"><thead><tr><th scope="col">Area</th><th scope="col">Last spring frost</th><th scope="col">First fall frost</th></tr></thead><tbody>${frostRows}</tbody></table></div>
+</section>
 ${adUnit(cfg, 'afterContent', ctx)}
+<section class="method">
+<h2 id="method">Where these dates come from</h2>
+<p class="small">Each area uses its nearest NOAA weather station with a long, complete record. The timing rules come from university extension and turfgrass programs: ${sourceLinks()}. Local conditions vary; always follow the product label.</p>
+</section>
 </article>`;
+  const desc = `When to apply pre-emergent, fertilize, seed, aerate and treat grubs in ${name}: typical dates for ${areas.length} ${areas.length === 1 ? 'area' : 'areas'} from 25 years of NOAA data, plus a daily-updated schedule for each city.`;
   return layout(ctx, {
     path: url,
-    title: `${name} Lawn Care Calendar: Crabgrass Preventer & Frost Dates by City`,
-    description: `Typical crabgrass preventer windows and frost dates for ${areas.length} areas in ${name}, from NOAA data, with a daily-updated lawn schedule for each city.`,
+    title: `${name} Lawn Care Calendar ${year}`,
+    fullTitle: `${name} Lawn Care Calendar ${year}: Pre-Emergent, Fertilizer & Grass Seed Dates`,
+    description: desc,
     main,
     sidebar: false,
     hasLawnJs: true,
-    ld: { '@context': 'https://schema.org', '@graph': [breadcrumbLd(cfg, trail)] },
+    ld: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebPage', name: `${name} lawn care calendar ${year}`, description: desc },
+        breadcrumbLd(cfg, trail),
+      ],
+    },
   });
+}
+
+/**
+ * One short section per question people search for ("When should I plant grass seed in Ohio?"),
+ * answered with the state's own spread of typical dates, earliest area to latest.
+ */
+function stateQuestions(name, areas) {
+  const mixed = new Set(areas.map((m) => m.grass)).size > 1;
+  const groups = new Map();
+  for (const rule of RULES) {
+    if (!rule.question) continue;
+    const members = areas.filter((m) => rule.grass === 'all' || rule.grass === m.grass);
+    if (!members.length) continue;
+    const wins = members.map((m) => ({ m, w: windowFor(rule, m.climate, null) }));
+    const dated = wins.filter((x) => x.w && !x.w.tooWarm).sort((a, b) => a.w.start - b.w.start);
+    const tooWarm = wins.filter((x) => x.w?.tooWarm);
+    const none = wins.filter((x) => !x.w);
+    if (!dated.length && !tooWarm.length) continue;
+    const parts = [];
+    const n = members.length;
+    if (dated.length === 1) {
+      parts.push(`In a typical year the window is ${rangeLabel(dated[0].w)} in ${dated[0].m.name}.`);
+    } else if (dated.length) {
+      const first = dated[0];
+      const last = dated[dated.length - 1];
+      if (last.w.start - first.w.start >= 3) {
+        parts.push(`In a typical year the window opens earliest in ${first.m.name} (${rangeLabel(first.w)}) and latest in ${last.m.name} (${rangeLabel(last.w)}).`);
+      } else {
+        parts.push(`In a typical year the window runs about ${rangeLabel(dated[Math.floor(dated.length / 2)].w)} across ${dated.length === n ? `all ${n}` : dated.length} areas.`);
+      }
+    }
+    if (tooWarm.length) {
+      const names = tooWarm.slice(0, 3).map((x) => x.m.name).join(', ');
+      parts.push(`In ${tooWarm.length === 1 ? names : `${tooWarm.length} areas (${names}${tooWarm.length > 3 ? ' and others' : ''})`}, winters are warm enough that it opens before mid-February.`);
+    }
+    if (none.length && rule.naText) {
+      const why = rule.naText.replace(/^Not timed here:\s*/i, '').replace(/\.?$/, '.');
+      parts.push(`No date for ${none.length} of ${n} areas. ${why.charAt(0).toUpperCase()}${why.slice(1)}`);
+    }
+    const question = rule.question.replace('{city}', name);
+    const text = parts.join(' ');
+    const line = mixed && rule.grass !== 'all' ? `${GRASS[rule.grass].name}: ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text;
+    if (!groups.has(question)) groups.set(question, { guide: rule.guide, lines: [] });
+    groups.get(question).lines.push(line);
+  }
+  if (!groups.size) return '';
+  const sections = [...groups.entries()].map(([q, g]) => {
+    const more = ` <a href="${g.guide}">How this is timed</a>.`;
+    const body = g.lines.length > 1 ? `<ul>${g.lines.map((l, i) => `<li>${esc(l)}${i === g.lines.length - 1 ? more : ''}</li>`).join('')}</ul>` : `<p>${esc(g.lines[0])}${more}</p>`;
+    return `<h3>${esc(q)}</h3>${body}`;
+  });
+  return `<section><h2 id="when">When to do each lawn job in ${esc(name)}</h2>${sections.join('\n')}</section>`;
 }
 
 /** One paragraph of facts that differ from state to state: earliest and latest windows, frost spread. */
@@ -268,7 +358,8 @@ function stateSummary(name, areas, crab) {
   }
   const warm = areas.filter((m) => defaultGrass(m.climate) === 'warm').length;
   parts.push(warm === areas.length ? `Lawns across ${name} are mostly warm-season grass.` : warm === 0 ? `Lawns across ${name} are mostly cool-season grass.` : `${name} spans both: ${warm} of these areas are mostly warm-season grass, the rest cool-season.`);
-  return `<p>${esc(parts.join(' '))} That spread is why one calendar for the whole state gets the timing wrong.</p>`;
+  const spread = areas.length > 1 && (wins.length >= 2 && wins[wins.length - 1].w.start - wins[0].w.start >= 3);
+  return `<p>${esc(parts.join(' '))}${spread ? ' That spread is why one calendar for the whole state gets the timing wrong.' : ''}</p>`;
 }
 
 /** Home page body for the lawn site: ZIP finder, what is open now, states. */

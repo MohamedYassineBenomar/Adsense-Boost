@@ -148,6 +148,7 @@ th { background: var(--soft); font-weight: 600; }
 .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .plan { width: 100%; border-collapse: collapse; }
 .plan th, .plan td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.plan--labels td { white-space: nowrap; }
 .plan thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .st { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .85rem; white-space: nowrap; }
 .st--open { background: var(--accent); color: #fff; }
@@ -180,5 +181,8 @@ th { background: var(--soft); font-weight: 600; }
   .plan tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .plan th, .plan td { display: block; border: 0; padding: 0; background: none; }
   .plan th[scope="row"] { grid-column: 1 / -1; }
+  .plan--labels tr { grid-template-columns: auto 1fr; }
+  .plan--labels td::before { content: attr(data-label); display: inline-block; min-width: 9.5rem; color: var(--muted); font-size: .85rem; }
+  .plan--labels td { grid-column: 1 / -1; }
   .gdd text { font-size: 18px; }
 }
