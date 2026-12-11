@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { esc, slugify, writeFile, isoDate } from '../lib/util.mjs';
-import { layout, crumbs, breadcrumbLd } from '../lib/templates.mjs';
+import { layout, crumbs, breadcrumbLd, photoFigure } from '../lib/templates.mjs';
 import { adUnit } from '../lib/ads.mjs';
 import { useIcon, seasonName } from '../lib/art.mjs';
 import { doy, label } from './model.mjs';
@@ -144,6 +144,7 @@ export function areaPage(ctx, m, others, now) {
   const current = m.season?.year === year ? seasonGdd(c, m.season, 32, doy(crab.when.start), today) : null;
   const also = m.cities.slice(1);
   const station = c.station;
+  const photo = ctx.photos?.[`grass-${m.grass}`] || null;
 
   const panels = Object.entries(GRASS)
     .map(([g, info]) => `<div data-grass-panel="${g}"${g === m.grass ? '' : ' hidden'}><p class="small">${esc(info.examples)}.</p>${scheduleTable(m.plans[g], m)}<p class="cal">${calendarLinks(cfg, m, g)}</p></div>`)
@@ -159,6 +160,7 @@ ${nowBox(m, now)}
 <div class="switch" data-grass-switch role="group" aria-label="Grass type">${Object.entries(GRASS).map(([g, info]) => `<button type="button" data-grass="${g}" aria-pressed="${g === m.grass}">${esc(info.name)}</button>`).join('')}</div>
 ${panels}
 <p class="small">Not sure which grass you have? This page starts with ${esc(GRASS[m.grass].name.toLowerCase())}, the better fit for ${esc(m.name)}'s climate. See <a href="/cool-season-vs-warm-season-grass/">how to tell them apart</a>.</p>
+${photo ? photoFigure(photo, { cls: 'art--inline', sizes: '(min-width: 620px) 560px, 100vw' }) : ''}
 </section>
 ${adUnit(cfg, 'inArticle', ctx)}
 <section>
@@ -199,10 +201,11 @@ ${others.length ? `<section><h2>Other areas in ${esc(stateNames[m.state])}</h2><
     main,
     sidebar: false,
     hasLawnJs: true,
+    image: photo?.url,
     ld: {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'WebPage', name: `${m.name}, ${m.state} lawn care schedule ${year}`, description: desc, dateModified: isoDate(now), about: n ? n.rule.title : 'Lawn care timing' },
+        { '@type': 'WebPage', name: `${m.name}, ${m.state} lawn care schedule ${year}`, description: desc, dateModified: isoDate(now), about: n ? n.rule.title : 'Lawn care timing', ...(photo ? { image: photo.images.map((u) => cfg.site.url + u) } : {}) },
         breadcrumbLd(cfg, trail),
       ],
     },

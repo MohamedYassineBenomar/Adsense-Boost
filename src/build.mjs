@@ -18,10 +18,24 @@ import { scene, sceneAlt, SEASON_NAMES } from './lib/art.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function sitemap(cfg, entries) {
+  const image = (u) => `<image:image><image:loc>${esc(cfg.site.url + u)}</image:loc></image:image>`;
   const urls = entries
-    .map((e) => `<url><loc>${esc(cfg.site.url + e.path)}</loc>${e.lastmod ? `<lastmod>${isoDate(e.lastmod)}</lastmod>` : ''}</url>`)
+    .map((e) => `<url><loc>${esc(cfg.site.url + e.path)}</loc>${e.lastmod ? `<lastmod>${isoDate(e.lastmod)}</lastmod>` : ''}${(e.images || []).map(image).join('')}</url>`)
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
+}
+
+/** Photos listed in data/photos.json whose crops exist in public/photos/ (made by `npm run art`). */
+function loadPhotos(root, pub) {
+  const file = path.join(root, 'data', 'photos.json');
+  if (!fs.existsSync(file)) return {};
+  const photos = {};
+  for (const [key, p] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
+    const url = (suffix) => `/photos/${key}-${suffix}.jpg`;
+    if (!pub(url('1200').slice(1)) || !pub(url('640').slice(1))) continue;
+    photos[key] = { ...p, key, url: url('1200'), small: url('640'), images: ['sq', '43', '1200'].map(url).filter((u) => pub(u.slice(1))) };
+  }
+  return photos;
 }
 
 function rss(cfg, articles) {
@@ -61,7 +75,7 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   const lawnJs = lawn ? fs.readFileSync(path.join(root, 'src', 'assets', 'lawn.js')) : null;
   const lawnSrc = lawn ? `/assets/lawn.${crypto.createHash('sha256').update(lawnJs).digest('hex').slice(0, 10)}.js` : null;
   const pub = (p) => fs.existsSync(path.join(root, 'public', p));
-  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png') };
+  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub) };
   // Artwork: a guide with `art: <season> <icon>` gets an illustration, and its share image if one was made (npm run art).
   for (const a of articles) {
     if (a.art) {
@@ -70,6 +84,9 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
       a.artUrl = `/img/${a.slug}.svg`;
       a.artAlt = sceneAlt({ season, icon });
     }
+    // A photo beats the drawn share image: search engines show it next to the result.
+    a.photo = ctx.photos[a.photoKey || a.slug] || null;
+    if (!a.image && a.photo) { a.image = a.photo.url; a.images = a.photo.images; }
     if (!a.image && pub(`og/${a.slug}.png`)) a.image = `/og/${a.slug}.png`;
   }
   if (!cfg.site.image && pub('og/default.png')) cfg.site.image = '/og/default.png';
@@ -108,7 +125,7 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
 
   const entries = [
     { path: '/', lastmod: articles[0]?.updated },
-    ...articles.filter((a) => !a.noindex).map((a) => ({ path: a.url, lastmod: a.updated })),
+    ...articles.filter((a) => !a.noindex).map((a) => ({ path: a.url, lastmod: a.updated, images: a.photo ? [a.photo.url] : [] })),
     ...categories.map((c) => ({ path: c.url, lastmod: c.articles.reduce((d, a) => (a.updated > d ? a.updated : d), c.articles[0].updated) })),
     ...pages.filter((p) => !p.noindex).map((p) => ({ path: p.url })),
     ...(lawnOut ? lawnOut.entries : []),

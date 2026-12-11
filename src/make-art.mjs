@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Renders the artwork that has to exist as image files: the favicons and the share images
-// (the picture a link shows in search results, chat apps and social networks).
+// Renders the artwork that has to exist as image files: the favicons, the share images
+// (the picture a link shows in chat apps and social networks) and the crops of each photo
+// listed in data/photos.json (the picture search engines show next to a result).
 //
 //   npm run art
 //
@@ -63,5 +64,25 @@ for (const a of articles) {
   if (!a.art) continue;
   const [season, icon] = a.art.split(/\s+/);
   await png(pub('og', `${a.slug}.png`), shareHtml({ title: a.title, season, icon }), 1200, 630);
+}
+// Photos: photos-src/<key>.jpg is the original; data/photos.json holds its credit and focus point.
+const PHOTO_SIZES = [['1200', 1200, 675], ['640', 640, 360], ['43', 1200, 900], ['sq', 900, 900]];
+const photoFile = path.join(root, 'data', 'photos.json');
+const photos = fs.existsSync(photoFile) ? JSON.parse(fs.readFileSync(photoFile, 'utf8')) : {};
+if (Object.keys(photos).length) console.log('Photos');
+for (const [key, p] of Object.entries(photos)) {
+  const src = ['jpg', 'jpeg', 'png', 'webp'].map((ext) => path.join(root, 'photos-src', `${key}.${ext}`)).find((f) => fs.existsSync(f));
+  if (!src) { console.log(`  ${key}: no file in photos-src/, skipped`); continue; }
+  const data = `data:image/${path.extname(src).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(src).toString('base64')}`;
+  for (const [suffix, width, height] of PHOTO_SIZES) {
+    const file = pub('photos', `${key}-${suffix}.jpg`);
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+    await page.setContent(`<body style="margin:0"><img src="${data}" style="display:block;width:${width}px;height:${height}px;object-fit:cover;object-position:${(suffix === 'sq' && p.focusSquare) || p.focus || '50% 50%'}"></body>`);
+    await page.waitForFunction(() => document.images[0].complete && document.images[0].naturalWidth > 0);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    await page.screenshot({ path: file, type: 'jpeg', quality: 70 });
+    await page.close();
+    console.log(`  ${path.relative(root, file)}  ${Math.round(fs.statSync(file).size / 1024)} KB`);
+  }
 }
 await browser.close();

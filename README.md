@@ -50,7 +50,7 @@ Then:
 | `npm run plan -- --goal 1000` | Pageviews and pages needed for a monthly income goal, using Google's own RPM estimates by category and region (`data/adsense-rpm-estimates.json`). Options: `--goal`, `--category`, `--region` (AMER, EMEA, APAC), `--rpm` (your real RPM), `--views` (monthly pageviews per page), `--rate` (pages/week). |
 | `npm run niche -- name1 name2 …` | Crowding check for a niche idea: which of its obvious .com names are registered, when, and whether they already host a live site with AdSense code. Options: `--file names.txt`, `--json`, `--no-probe`. Needs `curl`. |
 | `npm run new -- "Title" --category X [--tool name]` | Creates a draft article with a structure that ranks. |
-| `npm run art` | Renders the favicons and the 1200×630 share images into `public/` from the drawings in `src/lib/art.mjs`. Needs Playwright with Chromium, so run it locally and commit the result; rerun after adding a guide with `art:` or changing its title. |
+| `npm run art` | Renders the favicons and the 1200×630 share images into `public/` from the drawings in `src/lib/art.mjs`, and crops every photo in `photos-src/` into `public/photos/`. Needs Playwright with Chromium, so run it locally and commit the result; rerun after adding a guide with `art:`, changing its title, or adding a photo. |
 | `npm test` | Tests for the calculators, ad placement, build, audit and niche check. |
 
 ## What the site does for you
@@ -109,6 +109,7 @@ draft: true                  # optional: only visible in npm run dev
 noads: true                  # optional: no manual ad units on this page
 image: /images/cover.jpg     # optional: social/Discover image (1200px+ wide)
 art: spring shield           # optional: banner drawn at build time, as <season> <icon>; see src/lib/art.mjs
+photo: grass-cool            # optional: use this photo from data/photos.json (default: the one named like the article)
 faq:                         # optional: rendered on the page and as FAQPage schema
   - q: A question people ask?
     a: A direct answer. **Markdown** and [links](/other-page/) work.
@@ -116,6 +117,14 @@ faq:                         # optional: rendered on the page and as FAQPage sch
 ```
 
 Articles dated in the future aren't published until a build runs on or after that date (the daily rebuild publishes them on the day). Files in `public/` are copied as-is, so put images in `public/images/`.
+
+**Adding a photo:** search engines often show a page's photo next to its result, so each guide has one. Only use photos you are allowed to publish (your own, public domain, or Creative Commons with credit).
+
+1. Save the original as `photos-src/<article-slug>.jpg`, at least 1200 pixels wide.
+2. Add an entry with the same name to `data/photos.json`: `alt`, `author`, `license`, `licenseUrl`, `source` (the page it came from), `changes` (usually `cropped`), an optional `caption`, and `focus` (the part to keep when cropping, such as `50% 40%`).
+3. Run `npm run art` and commit `public/photos/`.
+
+The build then shows the photo at the top of the guide with its credit line, uses it as the share image, and lists it in the structured data and the sitemap. `grass-cool` and `grass-warm` are the photos shown on the city pages. A guide without a photo falls back to its `art:` drawing.
 
 **Adding a calculator:** add an entry to `TOOLS` in `src/assets/tools.js` (fields, outputs and a `present` function), then use `tool: your-name` in an article. The build validates it and server-renders its default result.
 
@@ -135,11 +144,12 @@ site.config.json       your settings
 content/articles/      articles and tool pages (Markdown)
 content/pages/         About, Contact, Privacy Policy, Terms, Disclaimer
 public/                copied to the site root (favicon, images)
+photos-src/            original photos; `npm run art` crops them into public/photos/
 src/build.mjs          static site generator
 src/audit.mjs          AdSense readiness audit
 src/plan.mjs           revenue planner
 src/niche-check.mjs    crowding check for a niche idea
-data/                  snapshots: Google's official RPM estimates, niche crowding check
+data/                  snapshots: Google's official RPM estimates, niche crowding check; photos.json: photo credits
 src/new.mjs            article scaffolder
 src/serve.mjs          dev server
 src/assets/tools.js    calculators (shared by the build and the browser)

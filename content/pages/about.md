@@ -25,6 +25,10 @@ description: Who runs {{site.name}}, where its lawn care dates come from, and ho
 
 {{site.name}} is free and supported by advertising. Ads never change the dates we show. See our [privacy policy](/privacy-policy/) and [disclaimer](/disclaimer/).
 
+## Photos
+
+Each photo is credited underneath, with a link to its source and license. Most come from Wikimedia Commons. Where a photo's license is share-alike (CC BY-SA), our cropped version can be reused under that same license. The drawings and icons are our own.
+
 ## Contact
 
 Corrections, a city we're missing, or questions about the data: email [{{site.contactEmail}}](mailto:{{site.contactEmail}}) or use our [contact page](/contact/).

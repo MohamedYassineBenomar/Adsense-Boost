@@ -89,6 +89,10 @@ th { background: var(--soft); font-weight: 600; }
 .ic--chip { display: block; width: 2.4rem; height: 2.4rem; padding: .5rem; margin: 0 0 .6rem; border-radius: 10px; background: var(--accent-soft); }
 .art { margin: 0 0 1.5rem; }
 .art img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.art--photo img { aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); }
+.art figcaption { margin-top: .4rem; font-size: .8rem; color: var(--muted); }
+.art figcaption a { color: inherit; }
+.art--inline { max-width: 560px; margin: 1.25rem 0 0; }
 .art--hero { margin: 1.5rem 0 0; max-width: var(--measure); }
 @media (min-width: 960px) {
   .hero--art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 0 3rem; align-items: center; }

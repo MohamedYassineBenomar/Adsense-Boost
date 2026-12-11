@@ -22,6 +22,13 @@ function verification(cfg) {
   ].filter(Boolean).join('\n');
 }
 
+/** A credited photo: the picture with its author and license underneath. */
+export function photoFigure(p, { cls = '', eager = false, sizes = '(min-width: 800px) 720px, 100vw' } = {}) {
+  const license = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener">${esc(p.license)}</a>` : esc(p.license);
+  const credit = `Photo: <a href="${esc(p.source)}" rel="noopener">${esc(p.author)}</a>, ${license}${p.changes ? `, ${esc(p.changes)}` : ''}.`;
+  return `<figure class="art art--photo${cls ? ` ${cls}` : ''}"><img src="${esc(p.url)}" srcset="${esc(p.small)} 640w, ${esc(p.url)} 1200w" sizes="${esc(sizes)}" alt="${esc(p.alt)}" width="1200" height="675" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption>${p.caption ? `${esc(p.caption)} ` : ''}<span class="credit">${credit}</span></figcaption></figure>`;
+}
+
 /** Full HTML document around a page's main content. */
 export function layout(ctx, page) {
   const { cfg } = ctx;
@@ -162,7 +169,7 @@ export function articlePage(ctx, a, rendered, relatedArticles, toolHtml) {
 ${crumbs(trail)}
 <h1>${esc(a.title)}</h1>
 <p class="meta">By <a href="${esc(author.url)}">${esc(author.name)}</a> · ${wasUpdated ? 'Updated' : 'Published'} <time datetime="${isoDate(shownDate)}">${formatDate(shownDate, site.locale)}</time> · ${minutes} min read</p>
-${a.artUrl ? `<figure class="art"><img src="${esc(a.artUrl)}" alt="${esc(a.artAlt)}" width="1200" height="420" decoding="async"></figure>` : ''}
+${a.photo ? photoFigure(a.photo, { eager: true }) : a.artUrl ? `<figure class="art"><img src="${esc(a.artUrl)}" alt="${esc(a.artAlt)}" width="1200" height="420" decoding="async"></figure>` : ''}
 ${toolHtml}
 ${toc}
 <div class="prose">${rendered.html}</div>
@@ -183,7 +190,7 @@ ${a.noads ? '' : adUnit(cfg, 'afterContent', ctx)}`;
       author: { '@type': 'Person', name: author.name, url: abs(cfg, author.url) },
       publisher: { '@type': 'Organization', name: site.name, url: site.url },
       mainEntityOfPage: abs(cfg, a.url),
-      ...(a.image ? { image: abs(cfg, a.image) } : {}),
+      ...(a.images?.length ? { image: a.images.map((u) => abs(cfg, u)) } : a.image ? { image: abs(cfg, a.image) } : {}),
     },
     breadcrumbLd(cfg, trail),
   ];

@@ -1,0 +1,126 @@
+{
+  "when-to-start-mowing": {
+    "alt": "A push mower cutting a green lawn",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mowing_a_lush_green_lawn_on_a_sunny_day_in_a_residential_garden.jpg",
+    "changes": "cropped",
+    "focus": "50% 62%"
+  },
+  "when-to-apply-weed-killer": {
+    "alt": "A dandelion with toothed leaves and a yellow flower growing in a lawn",
+    "caption": "A dandelion, the most familiar broadleaf lawn weed.",
+    "author": "Harry Rose",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_plant10_%2816189311200%29.jpg",
+    "changes": "cropped",
+    "focus": "60% 55%"
+  },
+  "when-to-apply-crabgrass-preventer": {
+    "alt": "A clump of crabgrass growing at the edge of a driveway",
+    "caption": "Crabgrass in July: the plant a spring preventer stops.",
+    "author": "Richard Arthur Norton",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Crabgrass.JPG",
+    "changes": "cropped",
+    "focus": "45% 50%"
+  },
+  "crabgrass-timing-by-year": {
+    "alt": "Close-up of a large crabgrass stem with stiff hairs",
+    "caption": "Large crabgrass: the stiff hairs on the stem help identify it.",
+    "author": "NY State IPM Program at Cornell University",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_crabgrass_%2818652831260%29.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%"
+  },
+  "dormant-seeding": {
+    "alt": "Blades of grass coated in clear ice",
+    "author": "Lukas A.",
+    "license": "public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_on_grass.jpg",
+    "changes": "cropped",
+    "focus": "50% 45%"
+  },
+  "fall-pre-emergent": {
+    "alt": "Yellow and red maple leaves lying on a green lawn",
+    "author": "Rosendahl",
+    "license": "public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_leaves_on_grass.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%"
+  },
+  "when-to-apply-grub-control": {
+    "alt": "A white grub, the larva of a scarab beetle, on a white background",
+    "caption": "A white grub: the C-shaped larva of a scarab beetle.",
+    "author": "Joachim K. Löckener",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Engerling.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%",
+    "focusSquare": "78% 50%"
+  },
+  "when-to-aerate-your-lawn": {
+    "alt": "Rows of aeration holes in closely mown turf",
+    "caption": "Aeration holes in closely mown turf.",
+    "author": "Votpuske",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Golf_course_green_restoration_-_aeration_holes.jpg",
+    "changes": "cropped",
+    "focus": "50% 60%"
+  },
+  "when-to-dethatch-your-lawn": {
+    "alt": "The underside of an electric dethatcher, showing its row of blades",
+    "caption": "The blades of an electric dethatcher, seen from below.",
+    "author": "Stehfun",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vertikutierer_unten.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%"
+  },
+  "grass-cool": {
+    "alt": "Close-up of Kentucky bluegrass blades",
+    "caption": "Kentucky bluegrass, a common cool-season lawn grass.",
+    "author": "Pilot138-17",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kentucky_Blue_Grass.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%"
+  },
+  "grass-warm": {
+    "alt": "Close-up of St. Augustine grass blades",
+    "caption": "St. Augustine grass, a common warm-season lawn grass.",
+    "author": "Alex Abair",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stenotaphrum_secundatum_285692204.jpg",
+    "changes": "cropped",
+    "focus": "50% 40%"
+  },
+  "when-to-fertilize-your-lawn": {
+    "alt": "Close-up of green lawn grass covered in morning dew",
+    "author": "MichaelPloujnikov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lawn_grass.jpg",
+    "changes": "cropped",
+    "focus": "50% 50%"
+  },
+  "when-to-plant-grass-seed": {
+    "alt": "Young blades of grass against a dark background",
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grass_dsc08672-nevit.jpg",
+    "changes": "cropped",
+    "focus": "50% 60%"
+  }
+}
