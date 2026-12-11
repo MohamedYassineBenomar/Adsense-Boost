@@ -42,7 +42,8 @@ All of this happened on 11 December 2026, in one Claude Code cloud session worki
 | 13 | Privacy | Byline changed to the pen name "Lawn Farmer". | `5dca04a` |
 | 14 | Photos | A credited, freely licensed photo on every guide and city page, set up for image results in search. | `f1d35e0` |
 | 15 | Handover | This guide and `CLAUDE.md`. | `24876a6` |
-| 16 | State pages | The 51 state pages rebuilt as full calendars answering "when to … in <state>" searches. | see `git log` |
+| 16 | State pages | The 51 state pages rebuilt as full calendars answering "when to … in <state>" searches. | `0b78857` |
+| 17 | Live map | `/map/`: every area as a dot, coloured by whether each job is open, opening soon, later or done. Rebuilt daily. Link bait for news and forums. | see `git log` |
 
 ---
 
@@ -76,6 +77,7 @@ All accounts belong to the owner. Claude has no login to any of them; it works t
 | **Node.js 22** (`.nvmrc`) | Runs everything. ES modules (`.mjs`). |
 | **marked** | Markdown to HTML. |
 | **gray-matter** | Front matter at the top of each article. |
+| **us-atlas, d3-geo, topojson-client** (dev only) | Only for `npm run lawn:map`: Census state shapes and the map projection. |
 | **Playwright + Chromium** | Only for `npm run art` (renders favicons, share images and photo crops). Run locally; the results are committed because the Cloudflare build has no browser. |
 | **node:test** | Tests (`npm test`). |
 | **GitHub Actions** | `.github/workflows/daily-rebuild.yml`. |
@@ -118,6 +120,7 @@ content/
 data/
   lawn/areas.json         the 405 areas: cities, NOAA station, forecast URL (committed)
   lawn/zips.json          ZIP code → area, for the ZIP finder (committed)
+  lawn/us-map.json        each area's position on the US map (committed)
   lawn/climate/*.json     per-area frost dates, normals, degree-day curves (committed)
   lawn/season/            this season's weather, fetched at each build (NOT committed)
   photos.json             photo credits, licenses and crop focus points
@@ -132,6 +135,7 @@ src/
   lib/                    templates, markdown, ads, content loading, artwork (art.mjs), utilities
   lawn/
     prepare.mjs           builds areas.json and zips.json (once a year)
+    map-prepare.mjs       builds the US base map and area positions (after prepare)
     climate.mjs           builds climate/*.json from 25 years of NOAA data (once a year, in January)
     season.mjs            fetches this season's weather and the forecast (every build)
     rules.mjs             every timing rule, with its source and guards
@@ -168,6 +172,7 @@ dist/                     build output (NOT committed)
 npm run lawn:prepare   (yearly)   Census + ACIS + NWS  →  data/lawn/areas.json, zips.json
 npm run lawn:climate   (yearly)   25 years of NOAA     →  data/lawn/climate/<area>.json
 npm run lawn:season    (daily)    this season + NWS     →  data/lawn/season/<area>.json
+npm run lawn:map       (yearly)   Census state shapes   →  public/img/us-base.svg, data/lawn/us-map.json
 npm run build                     everything above      →  dist/
 ```
 
@@ -203,6 +208,7 @@ Guards (`applies`) hide a rule where it does not fit the climate, with a note (`
 | City/area (`/chicago-il/`) | 403 | Schedule for both grass types, live status, crabgrass chart, frost dates, Q&A, grass photo, calendar buttons |
 | State (`/states/illinois/`) | 51 | "Ohio lawn care calendar": one answer per searched question ("When should I plant grass seed in Ohio?") with the state's earliest and latest areas, a city-by-city table of the main jobs, frost dates. Targets state searches, the biggest local slice of demand (about 31% of suggestions name a state, 9% a city). |
 | This week (`/this-week/`) | 1 | Jobs open now or within 7 days, across all areas |
+| Map (`/map/`) | 1 | Live US map: 10 job buttons, dots coloured open / within 14 days / later / done / no date. In the header menu. |
 | Guides | 12 | One per task, with sources, a date table for big cities, a photo |
 | Legal | 5 | About, Contact, Privacy Policy, Terms, Disclaimer |
 | Also | — | `ads.txt`, `sitemap.xml` (with images), `robots.txt`, `feed.xml`, `.ics` calendar files, `404.html` |
@@ -364,6 +370,6 @@ Then check the Cloudflare Pages check-run on the commit (`gh api repos/<owner>/<
 | `npm test` | Run the tests |
 | `npm run audit` | AdSense readiness audit |
 | `npm run art` | Favicons, share images, photo crops (needs Playwright) |
-| `npm run lawn:prepare` / `lawn:climate` / `lawn:season` | Data steps |
+| `npm run lawn:prepare` / `lawn:climate` / `lawn:season` / `lawn:map` | Data steps |
 | `npm run plan -- --goal 400 --category "Home & Garden" --region AMER` | Traffic needed for an income goal |
 | `npm run niche -- name1 name2 …` | Is a niche already being copied? |

@@ -20,6 +20,7 @@ The repository is set up as **LawnWindow**: lawn care dates for every US city. F
 | Cities, NOAA stations, ZIP finder, forecast URLs | `npm run lawn:prepare` | Once a year | `data/lawn/areas.json`, `data/lawn/zips.json` (committed) |
 | 25 years of daily temperatures per station: frost dates, normals, GDD curves | `npm run lawn:climate` | Once a year, in January | `data/lawn/climate/*.json` (committed) |
 | This season's observed temperatures and the 7-day forecast | `npm run lawn:season` | Every day, before the build | `data/lawn/season/*.json` (not committed) |
+| US base map and each area's position, for `/map/` | `npm run lawn:map` | After `lawn:prepare` | `public/img/us-base.svg`, `data/lawn/us-map.json` (committed). Uses the dev packages `us-atlas`, `d3-geo`, `topojson-client`; the site build does not. |
 
 Sources: US Census (cities, ZIP areas), NOAA station records through the Regional Climate Centers' ACIS service, and the National Weather Service API. All are public and free to reuse. Timing rules are in `src/lawn/rules.mjs`, each with its source.
 

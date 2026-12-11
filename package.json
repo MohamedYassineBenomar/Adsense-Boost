@@ -18,6 +18,7 @@
     "lawn:prepare": "node src/lawn/prepare.mjs",
     "lawn:climate": "node src/lawn/climate.mjs",
     "lawn:season": "node src/lawn/season.mjs",
+    "lawn:map": "node src/lawn/map-prepare.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "art": "node src/make-art.mjs"
   },
@@ -28,5 +29,10 @@
   "dependencies": {
     "gray-matter": "^4.0.3",
     "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   }
 }

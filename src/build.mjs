@@ -75,7 +75,7 @@ export function build({ root = ROOT, outDir = path.join(root, 'dist'), dev = fal
   const lawnJs = lawn ? fs.readFileSync(path.join(root, 'src', 'assets', 'lawn.js')) : null;
   const lawnSrc = lawn ? `/assets/lawn.${crypto.createHash('sha256').update(lawnJs).digest('hex').slice(0, 10)}.js` : null;
   const pub = (p) => fs.existsSync(path.join(root, 'public', p));
-  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub) };
+  const ctx = { cfg, articles, pages, categories, dev, css, toolsSrc, lawnSrc, stateNames: STATES, icons: pub('apple-touch-icon.png'), photos: loadPhotos(root, pub), extraNav: lawn?.map ? [{ name: 'Map', url: '/map/' }] : [] };
   // Artwork: a guide with `art: <season> <icon>` gets an illustration, and its share image if one was made (npm run art).
   for (const a of articles) {
     if (a.art) {

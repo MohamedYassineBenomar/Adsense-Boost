@@ -26,7 +26,9 @@ export function loadLawn(root) {
     .map((a, index) => ({ ...a, index, climate: read('climate', a.slug), season: read('season', a.slug) }))
     .filter((a) => a.climate);
   const zips = JSON.parse(fs.readFileSync(path.join(dir, 'zips.json'), 'utf8')).zips;
-  return { areas: list, zips, generated };
+  const mapFile = path.join(dir, 'us-map.json');
+  const map = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, 'utf8')) : null;
+  return { areas: list, zips, generated, map };
 }
 
 export const stateSlug = (state, names) => slugify(names[state]);
@@ -375,7 +377,7 @@ export function lawnHome(ctx, models, now) {
   const main = `<section class="hero hero--art"><h1>${esc(site.headline)}</h1><p class="lede">${esc(site.intro)}</p>
 <form class="finder finder--big" data-zip-finder><label for="zip">Your ZIP code</label><div class="finder__row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 43215" required><button type="submit">Show my dates</button></div><button type="button" class="linkish" data-geo>Use my location</button><p class="finder__msg" data-zip-msg aria-live="polite"></p></form>
 <figure class="art art--hero"><img src="/img/season-${seasonName(now)}.svg" alt="Illustration: a house and lawn in ${seasonName(now)}" width="1200" height="420" decoding="async"></figure></section>
-${open.length ? `<section><h2>Open now (${esc(now.toUTCString().slice(5, 16))})</h2><ul class="opennow">${open.map(({ m, s }) => `<li><a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>: ${esc(s.rule.short)}</li>`).join('')}</ul><p><a href="/this-week/">Everything open this week, by task →</a></p></section>` : '<section><p><a href="/this-week/">This week in lawn care →</a></p></section>'}
+${open.length ? `<section><h2>Open now (${esc(now.toUTCString().slice(5, 16))})</h2><ul class="opennow">${open.map(({ m, s }) => `<li><a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>: ${esc(s.rule.short)}</li>`).join('')}</ul><p><a href="/this-week/">Everything open this week, by task →</a> · <a href="/map/">See it on the map →</a></p></section>` : '<section><p><a href="/this-week/">This week in lawn care →</a> · <a href="/map/">Lawn care map →</a></p></section>'}
 ${adUnit(cfg, 'listing', ctx)}
 <section><h2>Browse by state</h2><p class="chips">${states.map((s) => `<a href="/states/${stateSlug(s, stateNames)}/">${esc(stateNames[s])}</a>`).join('')}</p></section>
 ${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) => `<li class="card"><a href="${a.url}">${a.art ? useIcon(a.art.split(/\s+/)[1], 'ic ic--chip') : ''}<strong>${esc(a.title)}</strong><span>${esc(a.description)}</span></a></li>`).join('')}</ul></section>` : ''}`;
@@ -398,6 +400,100 @@ ${guides.length ? `<section><h2>Guides</h2><ul class="cards">${guides.map((a) =>
 }
 
 /** Nationwide view: for each task, the areas where its window is open now or opens within 7 days. */
+/** Tasks on the map: one per job, taking whichever rule fits each area's main grass. */
+const MAP_TASKS = [
+  { key: 'crabgrass', name: 'Crabgrass preventer', ids: ['crabgrass-preventer'] },
+  { key: 'feed', name: 'Spring fertilizer', ids: ['spring-fertilizer-cool', 'first-fertilizer-warm'] },
+  { key: 'weeds', name: 'Spring weed killer', ids: ['broadleaf-spring-cool'] },
+  { key: 'mow', name: 'First mowing', ids: ['mow-first-cool', 'mow-first-warm'] },
+  { key: 'grubs', name: 'Grub control', ids: ['grub-preventive'] },
+  { key: 'seed', name: 'Grass seed', ids: ['seed-cool', 'seed-warm'] },
+  { key: 'aerate', name: 'Aeration', ids: ['aerate-cool', 'aerate-warm'] },
+  { key: 'fallfeed', name: 'Fall fertilizer', ids: ['fall-fertilizer-cool'] },
+  { key: 'fallweeds', name: 'Fall weed killer', ids: ['broadleaf-fall-cool'] },
+  { key: 'dormant', name: 'Dormant seeding', ids: ['dormant-seed-cool'] },
+];
+const MAP_STATES = [
+  ['o', 'Open now'],
+  ['s', 'Opens within 14 days'],
+  ['l', 'Later this season'],
+  ['d', 'Done for this year'],
+  ['n', 'No date here'],
+];
+
+/** The /map/ page: every area as a dot, coloured by where it stands for the chosen job. Rebuilt daily. */
+export function mapPage(ctx, models, map, now) {
+  const { cfg } = ctx;
+  const day = now.toUTCString().slice(5, 16);
+  const code = (m, task) => {
+    const s = m.plans[m.grass].find((x) => task.ids.includes(x.rule.id) && x.win);
+    if (!s || s.win.tooWarm) return 'n';
+    if (s.status.key === 'open') return 'o';
+    if (s.status.key === 'upcoming') return s.status.days <= 14 ? 's' : 'l';
+    return s.status.key === 'passed' ? 'd' : 'n';
+  };
+  const placed = models.filter((m) => map.points[m.slug]);
+  const codes = new Map(placed.map((m) => [m.slug, MAP_TASKS.map((t) => code(m, t)).join('')]));
+  const counts = MAP_TASKS.map((t, i) => Object.fromEntries(MAP_STATES.map(([k]) => [k, placed.filter((m) => codes.get(m.slug)[i] === k).length])));
+  // Open on the job that is most active right now.
+  let first = 0;
+  counts.forEach((c, i) => { if (c.o * 2 + c.s > counts[first].o * 2 + counts[first].s) first = i; });
+  const dots = placed
+    .sort((a, b) => a.population - b.population)
+    .map((m) => {
+      const [x, y] = map.points[m.slug];
+      const z = m.population > 1000000 ? 3 : m.population > 300000 ? 2 : 1;
+      const c = codes.get(m.slug);
+      return `<a href="/${m.slug}/"><circle class="z${z}" cx="${x}" cy="${y}" r="${3.5 + z}" data-s="${c}" data-st="${c[first]}"><title>${esc(m.name)}, ${esc(m.state)}</title></circle></a>`;
+    })
+    .join('');
+  const legend = MAP_STATES.map(([k, label]) => `<li><span class="usmap__key" data-st="${k}"></span>${esc(label)} <b data-count="${k}">${counts[first][k]}</b></li>`).join('');
+  const buttons = MAP_TASKS.map((t, i) => `<button type="button" data-task="${i}" aria-pressed="${i === first}">${esc(t.name)}</button>`).join('');
+  const summary = MAP_TASKS.map((t, i) => {
+    const open = placed.filter((m) => codes.get(m.slug)[i] === 'o').sort((a, b) => b.population - a.population);
+    const soon = placed.filter((m) => codes.get(m.slug)[i] === 's').sort((a, b) => b.population - a.population);
+    const names = (list) => list.slice(0, 8).map((m) => `<a href="/${m.slug}/">${esc(m.name)}, ${esc(m.state)}</a>`).join(', ') + (list.length > 8 ? ' and others' : '');
+    const bits = [];
+    if (open.length) bits.push(`open now in ${open.length} ${open.length === 1 ? 'area' : 'areas'} (${names(open)})`);
+    if (soon.length) bits.push(`opening within 14 days in ${soon.length} (${names(soon)})`);
+    const later = counts[i].l;
+    if (!bits.length) bits.push(later ? `not open anywhere yet; opens later this season in ${later} areas` : 'not open anywhere right now');
+    return `<li><strong>${esc(t.name)}:</strong> ${bits.join('; ')}.</li>`;
+  }).join('');
+  const main = `<article class="article article--wide">
+${crumbs([{ name: 'Home', url: '/' }, { name: 'Map', url: '/map/' }])}
+<h1>Lawn care map: what to do now across the US</h1>
+<p class="lede">Where each lawn job's window is open today, opening soon or done, for ${placed.length} US areas and each area's main grass type. Worked out from 25 years of NOAA records, this season's temperatures and the National Weather Service forecast. Updated ${esc(day)}.</p>
+<div class="switch switch--wrap" data-map-switch role="group" aria-label="Lawn job">${buttons}</div>
+<figure class="usmap" data-map>
+<p class="usmap__now">Showing: <strong data-map-task>${esc(MAP_TASKS[first].name)}</strong></p>
+<div class="usmap__frame"><img src="/img/us-base.svg" alt="" width="${map.width}" height="${map.height}"><svg viewBox="0 0 ${map.width} ${map.height}" role="img" aria-label="Map of US areas coloured by lawn job status">${dots}</svg></div>
+<figcaption><ul class="usmap__legend">${legend}</ul><p class="small">Tap a dot to open that area's full schedule. Dot size follows city population.</p></figcaption>
+</figure>
+<script type="application/json" data-map-counts>${JSON.stringify({ counts, names: MAP_TASKS.map((t) => t.name) })}</script>
+${adUnit(cfg, 'inArticle', ctx)}
+<section>
+<h2 id="today">Today, job by job</h2>
+<ul>${summary}</ul>
+<p><a href="/this-week/">This week in lawn care, by task →</a></p>
+</section>
+<section class="method">
+<h2 id="method">How the map works</h2>
+<p class="small">Each dot is one area: the cities within ${cfg.lawn?.maxKm || 40} km of a NOAA weather station with a long record. Its colour comes from the same dates as the area's own page, for the grass type that fits its climate best, so a cool-season job shows no date where lawns are mostly warm-season grass. Base map: US Census Bureau cartographic boundaries. Timing rules: ${sourceLinks()}.</p>
+</section>
+${adUnit(cfg, 'afterContent', ctx)}
+</article>`;
+  return layout(ctx, {
+    path: '/map/',
+    title: 'Lawn Care Map: What to Do Now Across the US',
+    fullTitle: 'Lawn Care Map: When to Apply Pre-Emergent, Fertilize and Seed, Live by City',
+    description: `Live US map of lawn care timing for ${placed.length} areas: where crabgrass preventer, fertilizer, grass seed, grub control and aeration windows are open now or opening soon. Updated daily.`,
+    main,
+    sidebar: false,
+    hasLawnJs: true,
+  });
+}
+
 export function weekPage(ctx, models, now) {
   const { cfg } = ctx;
   const day = now.toUTCString().slice(0, 16);
@@ -423,7 +519,7 @@ ${g.soon.length ? `<p><strong>Opens within 7 days in ${g.soon.length}:</strong> 
   const main = `<article class="article">
 ${crumbs([{ name: 'Home', url: '/' }, { name: 'This week', url: '/this-week/' }])}
 <h1>This week in lawn care</h1>
-<p class="lede">Lawn jobs whose window is open now or opens in the next 7 days, across ${models.length} US areas, for each area's main grass type. Updated ${esc(day)} from NOAA data and the National Weather Service forecast.</p>
+<p class="lede">Lawn jobs whose window is open now or opens in the next 7 days, across ${models.length} US areas, for each area's main grass type. Updated ${esc(day)} from NOAA data and the National Weather Service forecast. <a href="/map/">See it on the map</a>.</p>
 ${sections || '<p>No lawn windows are open anywhere right now: most lawns are dormant. The spring windows start opening in the South in February.</p>'}
 ${adUnit(cfg, 'afterContent', ctx)}
 </article>`;
@@ -474,6 +570,10 @@ export function buildLawn({ ctx, lawn, outDir, now, out }) {
 
   out('/this-week/', weekPage(ctx, models, now));
   entries.push({ path: '/this-week/', lastmod: now });
+  if (lawn.map) {
+    out('/map/', mapPage(ctx, models, lawn.map, now));
+    entries.push({ path: '/map/', lastmod: now });
+  }
 
   // ZIP finder data: /zip/<first 3 digits>.json -> { zip: [slug, km] }, and /zip/areas.json for geolocation.
   const shards = {};

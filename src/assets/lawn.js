@@ -64,6 +64,32 @@
   });
 })();
 
+// Lawn care map: the job buttons recolour the dots and update the legend counts.
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-map-switch]');
+  var map = document.querySelector('[data-map]');
+  if (!root || !map) return;
+  var data = { counts: [], names: [] };
+  try { data = JSON.parse(document.querySelector('[data-map-counts]').textContent); } catch (e) { /* keep server colours */ }
+  var label = map.querySelector('[data-map-task]');
+  var buttons = root.querySelectorAll('button[data-task]');
+  var dots = map.querySelectorAll('circle[data-s]');
+  function show(i) {
+    Array.prototype.forEach.call(dots, function (d) { d.setAttribute('data-st', d.getAttribute('data-s').charAt(i)); });
+    Array.prototype.forEach.call(buttons, function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-task')) === i)); });
+    var c = data.counts[i] || {};
+    if (label && data.names[i]) label.textContent = data.names[i];
+    Array.prototype.forEach.call(map.querySelectorAll('[data-count]'), function (el) { el.textContent = c[el.getAttribute('data-count')] || 0; });
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(Number(b.getAttribute('data-task'))); });
+  });
+  // On narrow screens the buttons scroll sideways: bring the selected one into view.
+  var on = root.querySelector('button[aria-pressed="true"]');
+  if (on && root.scrollWidth > root.clientWidth) root.scrollLeft = Math.max(0, on.offsetLeft - root.offsetLeft - 16);
+})();
+
 // Grass-type switch on area pages: shows the schedule for cool-season or warm-season grass.
 (function () {
   'use strict';

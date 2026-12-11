@@ -37,6 +37,7 @@ export function layout(ctx, page) {
   const fullTitle = page.fullTitle || `${page.title} | ${site.name}`;
   const image = page.image || site.image;
   const nav = ctx.categories.slice(0, 6).map((c) => `<a href="${c.url}">${esc(c.name)}</a>`);
+  for (const x of ctx.extraNav || []) nav.push(`<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   if (ctx.pages.some((p) => p.slug === 'about')) nav.push('<a href="/about/">About</a>');
   const rank = (p) => (FOOTER_ORDER.includes(p.slug) ? FOOTER_ORDER.indexOf(p.slug) : FOOTER_ORDER.length);
   const footerLinks = [...ctx.pages]
